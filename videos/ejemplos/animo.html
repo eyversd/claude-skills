@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- Estilo ánimo. node render.mjs ejemplos/animo.html out.mp4 --size 1080x1920 --fps 60 -->
+<html lang="es"><head><meta charset="utf-8"><title>ánimo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;600;900&family=Caveat:wght@700&display=block">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #0b1533; font-family: Figtree; }
+#todo, #mundo, #brote, .tit { position: absolute; inset: 0; } svg { position: absolute; overflow: visible; }
+.tit { text-align: center; padding-top: 300px; color: #fff; } .tit .f { font: 300 108px/1 Figtree; letter-spacing: -.04em; } .tit .g { font: 900 330px/.95 Figtree; letter-spacing: -.06em; }
+#isla { position: absolute; left: 0; top: 0; width: 290px; height: 92px; margin: -46px 0 0 -145px; border-radius: 50px; background: #fff; color: #0b1533; font: 600 36px/92px Figtree; text-align: center; }
+#flecha { position: absolute; left: 820px; top: 760px; width: 190px; height: 190px; border-radius: 54px; background: #ffffff26; border: 2px solid #ffffff40; } #flecha svg { inset: 45px; width: 96px; height: 96px; }
+.tarea { position: absolute; left: 150px; width: 780px; height: 116px; border-radius: 34px; background: #fffffff2; color: #14210a; font: 600 42px/116px Figtree; padding-left: 122px; box-shadow: 0 18px 40px #0c1c0440; }
+.tarea i { position: absolute; left: 32px; top: 30px; width: 56px; height: 56px; border-radius: 50%; background: #4d8c12; } .tarea svg { left: 13px; top: 14px; width: 30px; height: 30px; }
+#pix i { position: absolute; width: 34px; height: 34px; background: #14210a; }
+#mano { position: absolute; left: 0; width: 100%; top: 520px; text-align: center; } #mano span { position: relative; display: inline-block; padding: 0 44px 20px; font: 700 250px/1 Caveat; } #mano b { position: absolute; inset: 36px 0 6px; border-radius: 26px; background: #c8f169; transform-origin: 0 50%; } #mano em { position: relative; font-style: normal; }
+#url { position: absolute; top: 1826px; width: 100%; text-align: center; color: #fff; font: 600 40px/1 Figtree; }
+</style></head><body><div id="todo">
+<div id="mundo"></div><div id="brote"></div>
+<svg id="cables" width="1080" height="1920" fill="none" stroke-width="5"><path pathLength="1" d="M540 1500C300 1500 340 1180-20 1120"/><path pathLength="1" d="M540 1540C240 1560 260 1400-20 1420"/><path pathLength="1" d="M540 1500C800 1500 760 1230 1100 1180"/><path pathLength="1" d="M540 1540C840 1570 820 1460 1100 1480"/></svg>
+<div class="tit" id="t1"><div class="f">tu planta</div><div class="g">habla</div></div>
+<div class="tit" id="t2"><div class="f">y hoy tiene</div><div class="g">sed</div></div>
+<div class="tit" id="t3"><div class="f">la app te</div><div class="g">avisa</div></div>
+<div class="tit" id="t4"><div class="f">y por fin</div></div><div id="mano"><span><b></b><em>respira</em></span></div>
+<div id="pix"></div><svg id="aro" width="1080" height="1920"><circle cx="540" cy="1130" fill="none" stroke="#eaffc2"/></svg>
+<svg id="planta" width="1080" height="1920"></svg>
+<div id="flecha"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M8 5h11v11"/></svg></div>
+<div id="tareas"></div><div id="isla"></div><div id="url">savia.ejemplo</div></div>
+<script src="../base.js"></script>
+<script>
+$('#tareas').innerHTML = ['Regar hoy', 'Girar hacia la luz', 'Limpiar las hojas', 'Abonar el viernes', 'Revisar la tierra'].map((s, i) => `<div class="tarea" style="top:${770 + i * 142}px"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg></i>${s}</div>`).join('');
+const az = azar(7), PIX = Array.from({ length: 26 }, () => [Math.floor(az() * 29) * 36 + 10, Math.floor(az() * 15) * 36 + 210, az()]);
+$('#pix').innerHTML = PIX.map(([x, y]) => `<i style="left:${x}px;top:${y}px"></i>`).join('');
+// Protagonista: una planta con un solo mando, m (0 firme, 1 mustia). [ángulo, tamaño, altura en el tallo]
+const HOJAS = [[-74, 1, .2], [70, 1, .28], [-58, 1.14, .46], [54, 1.16, .52], [-36, 1.2, .72], [34, 1.22, .78], [-4, 1.34, 1]];
+const planta = (m, t) => {
+  const sx = 540 + Math.sin(t * 1.5) * 8 + m * 70, sy = 960 + m * 120;
+  const v = `color-mix(in srgb, #8a5a2b ${m * 75}%, #3f9b46)`, w = `color-mix(in srgb, #6e451f ${m * 75}%, #2c7a3b)`;
+  const hojas = HOJAS.map(([a, e, u], i) => {
+    const q = 1 - u, x = (q * q + 2 * q * u) * 540 + u * u * sx, y = q * q * 1500 + 2 * q * u * 1230 + u * u * sy;
+    const g = a + (a < 0 ? -1 : 1) * m * (i === 6 ? -150 : 78) + Math.sin(t * 1.8 + i) * 3;
+    return `<g transform="translate(${x} ${y}) rotate(${g}) scale(${e * (1 - m * .12)})"><path d="M0 0C-105-70-96-230 0-320C96-230 105-70 0 0Z" fill="${i % 2 ? v : w}"/><path d="M0-8V-290M0-90l-46-44M0-90l46-44M0-160l-46-44M0-160l46-44" stroke="#ffffff38" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+  }).join('');
+  return `<path d="M540 1500Q540 1230 ${sx} ${sy}" stroke="${w}" stroke-width="20" fill="none" stroke-linecap="round"/>${hojas}<path d="M372 1480H708L670 1760Q666 1784 640 1784H440Q414 1784 410 1760Z" fill="#e9dccb"/><path d="M590 1480H708L670 1760Q666 1784 640 1784H560Q600 1640 590 1480Z" fill="#0000001c"/><rect x="350" y="1450" width="380" height="66" rx="18" fill="#f6ecdf"/>`;
+};
+
+const ROJO = 2.05, VERDE = 3.45, TAREAS = 4.3, GOLPE = 5.5, NOCHE = 5.75;
+const MUNDO = {
+  noche: { fondo: 'radial-gradient(circle at 50% 55%, #27458f, #0b1533 70%)', base: '#0b1533', cable: '#5f86e8', texto: '#fff' },
+  rojo: { fondo: 'radial-gradient(circle at 50% 60%, #ff5a3c, #8f0f12 78%)', base: '#8f0f12', cable: '#ffd0c4', texto: '#fff' },
+  verde: { fondo: 'radial-gradient(circle at 50% 58%, #e3ff9c, #9bd53a 80%)', base: '#9bd53a', cable: '#5c9417', texto: '#14210a' },
+};
+window.DUR = 8.6;
+window.EVENTS = [{ name: 'barrido', t: ROJO - .05 }, { name: 'giro', t: 2.3 }, { name: 'estalla', t: VERDE }, ...[0, 1, 2, 3, 4].map((i) => ({ name: 'tarjeta', t: TAREAS + i * .07 })), { name: 'golpe', t: GOLPE }, { name: 'golpe', t: GOLPE + .14 }, { name: 'subraya', t: 6.2 }];
+window.render = (t) => {
+  const nombre = t < ROJO || t >= NOCHE ? 'noche' : t < VERDE ? 'rojo' : 'verde', M = MUNDO[nombre];
+  // Cámara: abre desde muy cerca, barre tirada por la isla y barre otra vez al volver
+  const abre = expo(P(t, 0, .8)), golpe = (t > GOLPE && t < GOLPE + .06) || (t > GOLPE + .14 && t < GOLPE + .2);
+  const va = entra(P(t, ROJO - .14, .14)) * (t < ROJO), llega = t < ROJO ? 0 : t < NOCHE ? 1 - sale(P(t, ROJO, .3)) : 1 - sale(P(t, NOCHE, .3));
+  pon('#todo', { transform: `translateX(${(llega - va) * 1080}px) scale(${lerp(1.9, 1, abre) * (golpe ? 1.12 : 1)})` });
+  borra($('#todo'), 65 * (va + llega));
+  if (abre < .97) pon('#todo', { filter: `blur(${(1 - abre) * 26}px)` });
+  if (golpe) pon('#todo', { filter: 'grayscale(1) contrast(9)' });                   // tres cuadros en blanco y negro
+  pon('body', { background: M.base }); pon('#mundo', { background: M.fondo });
+  for (const [id, a, z] of [['#t1', -1, ROJO], ['#t2', ROJO, VERDE], ['#t3', VERDE, NOCHE], ['#t4', NOCHE, 99]]) {
+    const k = sale(P(t, a, .4)); pon(id, { display: t >= a && t < z ? 'block' : 'none', opacity: k, transform: `translateY(${(1 - k) * 90}px)`, color: M.texto });
+  }
+  // El protagonista no se corta nunca: cae en rojo y se endereza en verde
+  const mustia = mueve(P(t, 2.2, .6)) - (t > VERDE ? Math.min(1, muelle(t - VERDE, .8, 6)) : 0);
+  $('#planta').innerHTML = planta(Math.max(0, mustia), t);
+  pon('#planta', { transform: `translateY(${t < NOCHE ? mueve(P(t, TAREAS - .15, .35)) * 980 : 60}px)` });
+  $$('#cables path').forEach((c, i) => pon(c, { stroke: M.cable, strokeDasharray: '.16 .09', strokeDashoffset: -t * .35 * (i % 2 ? 1 : .8) })); pon('#cables', { opacity: t > TAREAS - .15 && t < NOCHE ? 0 : .75 });
+  // La isla se suelta de la maceta, rodea el cuadro y tira de la cámara; en el plano siguiente trae otro dato
+  const p = mueve(P(t, 1.05, .95)), ang = Math.PI / 2 - p * 2.6; $('#isla').textContent = t < ROJO ? 'Agua 82 %' : 'Agua 9 %';
+  pon('#isla', t < ROJO ? { display: 'block', transform: `translate(${540 + Math.cos(ang) * 400}px, ${1100 + Math.sin(ang) * 540}px)` } : { display: t < VERDE ? 'block' : 'none', transform: `translate(${lerp(-250, 260, sale(P(t, ROJO, .45)))}px, 855px)` });
+  pon('#flecha', { display: t > ROJO && t < VERDE ? 'block' : 'none', transform: `scale(${muelle(t - ROJO - .05, 1, 9)})` }); pon('#flecha svg', { transform: `rotate(${90 * muelle(t - 2.3, .9, 7)}deg)` });
+  // Aro que estalla y deja el mundo verde; pixeles que chispean junto al texto
+  const a = expo(P(t, VERDE - .18, .6)); $('#aro circle').setAttribute('r', a * 1300); pon('#brote', { display: t < VERDE ? 'block' : 'none', background: MUNDO.verde.fondo, clipPath: `circle(${a * 1300}px at 540px 1130px)` }); $('#aro circle').setAttribute('stroke-width', lerp(260, 20, a)); pon('#aro', { opacity: t > VERDE - .18 ? 1 - P(t, VERDE + .12, .3) : 0, filter: 'blur(10px)' });
+  $$('#pix i').forEach((e, i) => { const q = t - VERDE - .15 - PIX[i][2] * .5; e.style.opacity = nombre === 'verde' && q > 0 && q < .45 && Math.floor(q * 14) % 3 !== 2 ? .85 : 0; });
+  $$('.tarea').forEach((e, i) => { const q = t - TAREAS - i * .07, k = muelle(q, 1.1, 8); pon(e, { display: q > 0 && t < NOCHE ? 'block' : 'none', transform: `translateY(${i ? (1 - k) * -140 : 0}px) scale(${lerp(.8, 1, k)})` }); pon($('i', e), { transform: `scale(${muelle(t - 4.75 - i * .1, 1.3, 8)})` }); });
+  // Cierre: palabra a mano con resaltador
+  pon('#t4', { paddingTop: '370px' }); pon('#mano', { display: t >= NOCHE ? 'block' : 'none' });
+  pon('#mano span', { transform: `rotate(-4deg) scale(${lerp(.8, 1, muelle(t - NOCHE - .12, 1, 7))})` }); pon('#mano b', { transform: `scaleX(${curva(.6, 0, .1, 1)(P(t, 6.2, .45))})` }); pon('#mano em', { color: tinte('#fff', '#0b1533', P(t, 6.32, .16)) });
+  pon('#url', { opacity: t >= NOCHE ? P(t, 6.8, .4) : 0 }); if (t >= NOCHE) pon('#planta', { transformOrigin: '540px 1784px', transform: 'scale(.76)' });
+};
+window.listo = Promise.all(['300 46px Figtree', '600 46px Figtree', '900 46px Figtree', '700 46px Caveat'].map((f) => document.fonts.load(f)).concat(document.fonts.ready));
+</script></body></html>

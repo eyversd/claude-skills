@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Estilo brisa. node render.mjs ejemplos/brisa.html out.mp4 --size 1080x1920 --fps 60 -->
+<html lang="es"><head><meta charset="utf-8"><title>brisa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=block">
+<style>
+:root { --acento: #2fb39a; --texto: #14211f; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #f4f7f6; font-family: 'Plus Jakarta Sans'; color: var(--texto); }
+.f, #mancha, #vent { position: absolute; inset: 0; } svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+#mancha { background: radial-gradient(closest-side, #a5ecdc, #f4f7f600); width: 1500px; height: 1500px; left: -210px; top: 900px; }
+.t { position: absolute; width: 100%; text-align: center; font: 600 104px/1.16 'Plus Jakarta Sans'; letter-spacing: -.045em; }
+.ven { position: absolute; left: 50%; top: 50%; border: 3px solid #b9cbc7; border-radius: 34px; background: #ffffffb0; } .ven::before { content: ''; position: absolute; left: 26px; top: 26px; width: 18px; height: 18px; border-radius: 50%; background: #ffb4a2; box-shadow: 32px 0 #ffd9a0, 64px 0 #bfe6d6; } .ven i { position: absolute; left: 28px; height: 14px; border-radius: 7px; background: #dbe6e3; }
+.av { position: absolute; width: 620px; height: 170px; border-radius: 44px; background: #fff; box-shadow: 0 24px 60px #14332d1c; padding: 34px 40px 0 160px; font: 600 40px/1.25 'Plus Jakarta Sans'; } .av span { display: block; font-weight: 400; font-size: 32px; opacity: .55; } .av i { position: absolute; left: 34px; top: 38px; width: 94px; height: 94px; border-radius: 28px; color: #fff; } .av svg { width: 54px; margin: 20px; }
+#gota { position: absolute; left: 0; top: 0; width: 210px; height: 210px; margin: -105px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #fff 0 8%, #c8fff1 30%, #56dcc0 68%, #2fb39a); box-shadow: 0 0 110px 40px #7fe9d4a0, inset -14px -18px 40px #138a7360; }
+#esc3 { position: absolute; inset: 0; perspective: 2400px; } #tel { position: absolute; left: 270px; top: 480px; width: 540px; height: 1120px; transform-style: preserve-3d; } #tel > * { position: absolute; inset: 0; border-radius: 88px; } .ca { background: #20312e; }
+.pa { border: 14px solid #0f1a18; background: #f9fbfb; overflow: hidden; backface-visibility: hidden; transform: translateZ(26px); } .pa .h { margin-top: 92px; text-align: center; font: 600 112px/1 'Plus Jakarta Sans'; letter-spacing: -.05em; } .pa .d { text-align: center; font: 500 28px/2 'Plus Jakarta Sans'; opacity: .6; } .mini { position: absolute; left: 24px; right: 24px; height: 112px; border-radius: 30px; background: #fff; box-shadow: 0 8px 24px #14332d1f; font: 600 27px/1.3 'Plus Jakarta Sans'; padding: 22px 20px 0 104px; } .mini span { display: block; font-weight: 400; opacity: .55; font-size: 23px; } .mini i { position: absolute; left: 22px; top: 23px; width: 64px; height: 64px; border-radius: 20px; }
+.do { background: linear-gradient(150deg, #43cdb2, #1f8f79); backface-visibility: hidden; transform: rotateY(180deg) translateZ(26px); color: #fff; } .do b { position: absolute; left: 44px; top: 44px; width: 190px; height: 190px; border-radius: 60px; background: #0f5f50; } .do b::before, .do b::after { content: ''; position: absolute; width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #4d6b65, #071311 60%); border: 5px solid #2a8573; left: 18px; top: 18px; } .do b::after { left: 98px; top: 98px; } .do svg { position: absolute; left: 190px; top: 480px; width: 160px; }
+#calma { background: linear-gradient(#e3fbf4, #8fe3cf); } .ola { position: absolute; left: 50%; top: 640px; border-radius: 50%; border: 3px solid #1f8f7955; transform: translate(-50%, -50%); }
+#url { position: absolute; top: 1130px; width: 100%; text-align: center; font: 500 46px/1 'Plus Jakarta Sans'; opacity: .7; }
+</style></head><body>
+<div id="mancha"></div><div id="vent"></div>
+<div class="t" id="a" style="top:760px"></div><div class="t" id="b" style="top:850px;font-size:150px;font-weight:700"></div>
+<div id="av"></div>
+<div class="f" id="dos"><div class="t" id="c" style="top:760px">Todo es urgente</div><div class="t" id="d" style="top:960px">Casi nada lo es</div><div id="gota"></div></div>
+<div id="esc3"><div class="t" id="e" style="top:220px;font-size:88px"></div><div id="tel"></div></div>
+<div class="t" id="g" style="top:800px;font-size:210px;font-weight:700"></div><div id="url">brisa.ejemplo</div>
+<script src="../base.js"></script>
+<script>
+const IC = { correo: 'M3 6h18v12H3zM3 7l9 7 9-7', chat: 'M4 5h16v11H10l-5 4v-4H4z', cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', campana: 'M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4' };
+const ico = (d) => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+$('#a').innerHTML = trozos('Abres los ojos', '') + '<br>' + trozos('y ya hay'); $('#b').innerHTML = trozos('37 avisos'); $('#e').innerHTML = trozos('Que esperen *ellos'); $('#g').innerHTML = trozos('brisa');
+const VEN = [[-300, -640, 420, 300, 1], [270, -700, 360, 420, .6], [-380, 420, 340, 400, 1.3], [300, 380, 460, 320, .9], [40, 720, 400, 260, 1.5]];
+$('#vent').innerHTML = VEN.map(([, , w, h]) => `<div class="ven" style="width:${w}px;height:${h}px;margin:${-h / 2}px 0 0 ${-w / 2}px">${[90, 122, 154].map((y, j) => `<i style="top:${y}px;width:${[70, 50, 62][j]}%"></i>`).join('')}</div>`).join('');
+const AV = [['correo', 'Correo', 'Re: Re: Re: una duda', '#ef7d5b'], ['chat', 'Grupo del edificio', '¿Quién dejó la puerta?', '#4aa3df'], ['cal', 'Calendario', 'Reunión en 5 minutos', '#f0b13c'], ['campana', 'Promoción', 'Solo por hoy, otra vez', '#b07be0'], ['chat', 'Trabajo', '¿Tienes un segundo?', '#2fb39a'], ['correo', 'Boletín', 'Lo que te perdiste', '#e0608a']];
+$('#av').innerHTML = AV.map(([i, n, s, c]) => `<div class="av"><i style="background:${c}">${ico(IC[i])}</i>${n}<span>${s}</span></div>`).join('');
+$('#tel').innerHTML = Array.from({ length: 14 }, (_, i) => `<div class="ca" style="transform:translateZ(${-26 + i * 4}px)"></div>`).join('') + `<div class="do"><b></b>${ico('M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h7')}</div><div class="pa"><div class="h">7:02</div><div class="d">martes, 6 de mayo</div><div id="ruido">${AV.map(([, n, s, c], i) => `<div class="mini" style="top:${320 + i * 124}px"><i style="background:${c}"></i>${n}<span>${s}</span></div>`).join('')}</div><div id="calma" style="position:absolute;inset:0"><div class="ola"></div><div class="ola"></div><div class="ola"></div><div style="position:absolute;top:590px;width:100%;text-align:center;font:600 52px/1.2 'Plus Jakarta Sans';letter-spacing:-.03em">en calma<br><span style="font:400 30px 'Plus Jakarta Sans'">hasta las 9:00</span></div></div></div>`;
+
+const B = 1.45, DESF = 2.5, DOS = 4.15, GOTA = 5, TEL = 6.35, VUELTA = 7.7, FIN = 10;
+window.DUR = 12.4;
+window.EVENTS = [{ name: 'atraviesa', t: 2.15 }, ...AV.map((_, i) => ({ name: 'aviso', t: DESF + i * .2 })), { name: 'gota', t: GOTA }, { name: 'sube', t: TEL }, { name: 'vuelta', t: VUELTA + .2 }, { name: 'destello', t: FIN + .6 }];
+const niebla = (el, q) => pon(el, { opacity: q, filter: q < 1 ? `blur(${(1 - q) * 18}px)` : 'none', transform: `translateY(${(1 - q) * 26}px)` });
+window.render = (t) => {
+  pon('#mancha', { transform: `translate(${Math.sin(t * .5) * 130}px, ${Math.cos(t * .4) * 120 - mueve(P(t, GOTA, 1.6)) * 420}px) scale(${1 + .1 * Math.sin(t * .8)})`, opacity: lerp(.35, 1, P(t, GOTA, 1)) });
+  // Problema: texto corto y ventanas que flotan cada una a su distancia
+  pon('#vent', { display: t < DESF ? 'block' : 'none' });
+  $$('.ven').forEach((e, i) => { const [x, y, , , z] = VEN[i], q = sale(P(t, .25 + i * .12, .6)), f = 1 + entra(P(t, 2, .5)) * 2.2 * z; pon(e, { opacity: q * (1 - P(t, 2.15, .3)), transform: `translate(${x * f + Math.sin(t + i) * 12}px, ${y * f - t * 34 * z + 40}px) scale(${lerp(.7, 1, q) * f}) rotate(${Math.sin(t * .8 + i * 2) * 3}deg)`, filter: z > 1.2 ? 'blur(5px)' : z < .7 ? 'blur(2px)' : 'none' }); });
+  pon('#a', { display: t < B + .2 ? 'block' : 'none', transform: `translateY(${-entra(P(t, B - .1, .3)) * 120}px)`, opacity: 1 - P(t, B - .05, .2) }); tine('#a', t, .05, { paso: .032, dur: .4, y: .25 });
+  // La cifra crece y atraviesa la cámara
+  const cruza = entra(P(t, 2.05, .5)); pon('#b', { display: t > B && t < DESF + .06 ? 'block' : 'none', transformOrigin: '50% 50%', transform: `scale(${lerp(.9, 1.08, sale(P(t, B, .6))) + cruza * 9})`, filter: cruza > .05 ? `blur(${cruza * 12}px)` : 'none', opacity: 1 - P(t, 2.38, .16) }); tine('#b', t, B, { paso: .03, dur: .35, y: .3 });
+  // Desfile de avisos
+  $$('.av').forEach((e, i) => { const l = t - DESF + .12 - i * .2, q = sale(P(l, 0, .45)), z = entra(P(l, .62, .42)); pon(e, { display: l > 0 && z < 1 ? 'block' : 'none', left: '230px', top: 420 + i * 178 + 'px', transform: `translateX(${(1 - q) * (i % 2 ? -900 : 900) + z * (i % 2 ? 1000 : -1000)}px) rotate(${(1 - q) * (i % 2 ? -9 : 9)}deg)` }); });
+  // La gota cruza y borra una frase, la otra se queda y sube a su sitio
+  pon('#dos', { display: t > DOS && t < TEL + .25 ? 'block' : 'none', opacity: 1 - P(t, TEL, .22) });
+  const g = mueve(P(t, GOTA, 1)), gx = lerp(1240, -180, g), q1 = sale(P(t, DOS, .4)), q2 = sale(P(t, DOS + .3, .4));
+  pon('#c', { opacity: q1, transform: `translateY(${(1 - q1) * 40}px)`, maskImage: `linear-gradient(90deg, #000 ${gx - 70}px, transparent ${gx + 30}px)` }); pon('#d', { opacity: q2, transform: `translateY(${(1 - q2) * 40 - mueve(P(t, GOTA + .65, .55)) * 100}px)`, color: tinte('#9fb0ac', '#14211f', P(t, GOTA + .3, .5)) });
+  pon('#gota', { opacity: g > 0 && g < 1 ? 1 : 0, transform: `translate(${gx}px, ${820 + Math.sin(g * 7) * 26}px) scale(${1 + .22 * Math.sin(g * Math.PI)}, ${1 - .1 * Math.sin(g * Math.PI)})` });
+  // Solución: el teléfono da una vuelta completa y vuelve con otra pantalla
+  const s = expo(P(t, TEL, 1)), r = curva(.6, 0, .15, 1)(P(t, VUELTA, 1.15)), baja = entra(P(t, FIN - .35, .4));
+  pon('#esc3', { display: t > TEL && t < FIN + .1 ? 'block' : 'none' }); pon('#tel', { transform: `translateY(${(1 - s) * 1500 + baja * 1700}px) rotateX(${(1 - s) * 30}deg) rotateY(${-14 + r * 374 + Math.sin(t * 1.3) * 3}deg) scale(${lerp(.9, 1.04, r)})` });
+  const vuelta = r > .5; pon('#ruido', { opacity: vuelta ? 0 : 1 }); pon('#calma', { opacity: vuelta ? 1 : 0 });
+  $$('.mini').forEach((e, i) => { const q = muelle(t - TEL - .45 - i * .09, 1.2, 8); pon(e, { opacity: P(t, TEL + .45 + i * .09, .08), transform: `scale(${lerp(.7, 1, q)}) translateX(${t < VUELTA ? Math.sin(t * 38 + i * 2) * 3 : 0}px)` }); });
+  $$('.ola').forEach((e, i) => { const l = ((t * .4 + i / 3) % 1); pon(e, { width: 200 + l * 420 + 'px', height: 200 + l * 420 + 'px', opacity: Math.sin(l * Math.PI) }); });
+  reparte('#e', t, VUELTA + .55, .035, .45, (el, q) => { niebla(el, q); if (el.classList.contains('acento')) el.style.color = 'var(--acento)'; }); if (baja) pon('#e', { opacity: 1 - baja }); else pon('#e', { opacity: 1 });
+  // Cierre: un destello recorre las letras
+  pon('#g', { display: t > FIN ? 'block' : 'none' }); reparte('#g', t, FIN, .07, .55, (el, q, i) => { niebla(el, q); el.style.color = tinte('#14211f', '#2fd0b0', Math.max(0, 1 - Math.abs(t - FIN - .75 - i * .11) / .22)); }); aparece('#url', t, FIN + .6, { y: 24 });
+};
+window.listo = Promise.all(['400', '500', '600', '700'].map((p) => document.fonts.load(p + " 46px 'Plus Jakarta Sans'")).concat(document.fonts.ready));
+</script></body></html>

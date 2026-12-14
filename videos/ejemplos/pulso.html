@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Estilo pulso. node render.mjs ejemplos/pulso.html out.mp4 --size 1920x1080 --fps 60 -->
+<html lang="es"><head><meta charset="utf-8"><title>pulso</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&display=block">
+<style>
+:root { --hondo: #0b2431; --claro: #e3f1f2; --acento: #ffb224; --texto: #fff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1920px; height: 1080px; overflow: hidden; background: var(--hondo); font-family: 'Red Hat Display'; color: var(--texto); }
+.f { position: absolute; inset: 0; } .osc { background: radial-gradient(circle at 50% 45%, #134056, var(--hondo) 70%); } .cla { background: var(--claro); color: var(--hondo); }
+svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; display: block; } .t { font: 700 170px/1.15 'Red Hat Display'; letter-spacing: -.05em; white-space: nowrap; }
+.fila { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 44px; }
+.cinta { width: 250px; height: 170px; overflow: visible; color: var(--acento); } .cinta path { stroke-width: 15; }
+.sat { position: absolute; left: 0; top: 0; width: 128px; height: 128px; border-radius: 40px; background: #ffffff14; border: 2px solid #ffffff24; } .sat svg { width: 72px; margin: 26px; }
+.onda { position: absolute; left: 960px; top: 540px; border: 3px solid var(--acento); border-radius: 50%; transform: translate(-50%, -50%); } #nucleo { position: absolute; left: 960px; top: 540px; border-radius: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; font: 700 62px/1 'Red Hat Display'; letter-spacing: -.03em; text-align: center; }
+.disco { width: 230px; height: 230px; border-radius: 50%; background: var(--acento); display: grid; place-items: center; color: var(--hondo); flex: none; } .disco svg { width: 140px; }
+#mesa { position: absolute; inset: 0; perspective: 1600px; } .car { position: absolute; left: 785px; top: 300px; width: 350px; height: 480px; border-radius: 48px; background: #fff; box-shadow: 0 34px 70px #0b243126; color: var(--hondo); text-align: center; font: 700 46px/1 'Red Hat Display'; transform-origin: 50% 130%; } .car svg { width: 190px; margin: 90px auto 60px; }
+#pista { position: absolute; left: 0; top: 440px; display: flex; gap: 60px; color: #0b243150; } #pista svg { width: 200px; flex: none; } #pild { position: absolute; left: 960px; top: 540px; height: 260px; border-radius: 130px; background: var(--hondo); color: #fff; transform: translate(-50%, -50%); overflow: hidden; font: 700 150px/250px 'Red Hat Display'; letter-spacing: -.05em; text-align: center; white-space: nowrap; } #pild i { position: absolute; inset: 0; font-style: normal; }
+.eco { position: absolute; left: 0; width: 100%; top: 400px; text-align: center; font: 900 300px/.93 'Red Hat Display'; letter-spacing: -.05em; -webkit-text-stroke: 3px var(--acento); color: transparent; } .eco.pl { color: var(--acento); }
+#mundo { position: absolute; left: 0; top: 0; width: 4600px; height: 1080px; } #mundo .t { position: absolute; left: 420px; top: 430px; } #ava { position: absolute; left: 0; top: 0; border-radius: 50%; background: var(--acento); overflow: hidden; color: var(--hondo); } #hilo { position: absolute; width: 4600px; height: 1080px; overflow: visible; } #mon { position: absolute; left: 3330px; top: 390px; width: 300px; height: 300px; border-radius: 50%; background: var(--acento); color: var(--hondo); box-shadow: 0 0 120px #ffb22470; } #mon svg { width: 180px; margin: 60px; } #sube { position: absolute; left: 3690px; top: 455px; font: 700 130px/1.2 'Red Hat Display'; letter-spacing: -.04em; white-space: nowrap; }
+#lema { position: absolute; top: 700px; width: 100%; text-align: center; font: 500 58px/1.2 'Red Hat Display'; } #inv { position: absolute; inset: 0; background: var(--claro); color: var(--hondo); }
+</style></head><body>
+<div class="f osc" id="a"><div class="fila"><svg class="cinta" viewBox="0 0 250 170"></svg><div class="t"></div></div></div>
+<div class="f osc" id="b"><div id="ondas"></div><div id="sats"></div><div id="nucleo"><span>tu barrio</span></div></div>
+<div class="f cla" id="c"><div class="fila t"><span>Un</span><div class="disco"></div><span>para todos</span></div></div>
+<div class="f cla" id="d"><div id="mesa"></div></div>
+<div class="f cla" id="e"><div id="pista"></div><div id="pild"><i>Presta</i><i>Pide</i><i>Devuelve</i></div></div>
+<div class="f osc" id="g"></div>
+<div class="f osc" id="h"><div id="mundo"><svg id="hilo" viewBox="0 0 4600 1080"><path pathLength="1" stroke="var(--acento)" stroke-width="9"/></svg><div class="t">y cada vecin<span id="la">o</span></div><div id="ava"></div><div id="mon"></div><div id="sube">gana un favor</div></div></div>
+<div class="f" id="z"><div id="inv"><div class="fila" style="bottom:120px"><svg class="cinta" viewBox="0 0 250 170"></svg><div class="t">trueque</div></div><div id="lema"></div></div></div>
+<script src="../base.js"></script>
+<script>
+const IC = { taladro: 'M3 6h12v6H3zM15 8h6M6 12l-1 8h5l1-8M15 7v4', escalera: 'M8 3L5 21M16 3l3 18M7.500 7h9M6.800 12h10.400M6 17h12', libro: 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14', olla: 'M4 10h16v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM2 12h2M20 12h2M6 7h12M12 7V5', bici: 'M6 20a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 20a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM6 16l4-8h5l3 8M9 10l4 6 3-6M15 8V5h2', carpa: 'M12 4L2 20h20zM12 11l-4 9M12 11l4 9', balon: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c4 5 4 13 0 18M12 3c-4 5-4 13 0 18', planta: 'M12 13c0-5 3-8 8-8 0 5-3 8-8 8zM12 15c0-4-3-6-7-6 0 4 3 6 7 6zM12 12v5M7 17h10l-1 4H8z' };
+const N = Object.keys(IC), ico = (k) => `<svg viewBox="0 0 24 24"><path d="${IC[k]}"/></svg>`;
+const CINTA = '<path pathLength="1" d="M20 85C20 10 100 10 125 85S230 160 230 85 150 10 125 85 20 160 20 85Z"/>';
+$$('.cinta').forEach((c) => { c.innerHTML = CINTA; }); $('#a .t').innerHTML = trozos('trueque');
+$('#sats').innerHTML = N.map((k) => `<div class="sat">${ico(k)}</div>`).join(''); $('#ondas').innerHTML = '<div class="onda"></div>'.repeat(4);
+$('#c .disco').innerHTML = N.slice(0, 4).map((k) => ico(k)).join('');
+$('#mesa').innerHTML = ['bici', 'libro', 'taladro', 'olla', 'carpa'].map((k) => `<div class="car">${ico(k)}${k}</div>`).join('');
+$('#pista').innerHTML = [...N, ...N].map(ico).join('');
+$('#g').innerHTML = [-4, -3, -2, -1, 1, 2, 3, 4, 0].map((d) => `<div class="eco${d ? '' : ' pl'}" data-d="${d}">suma</div>`).join('');
+$('#ava').innerHTML = '<svg viewBox="0 0 24 24" style="width:100%;height:100%;fill:currentColor;stroke:none"><circle cx="12" cy="9.500" r="4.200"/><path d="M3 26c0-7 4-10.500 9-10.500S21 19 21 26z"/></svg>'; $('#mon').innerHTML = '<svg viewBox="0 0 24 24" stroke-width="2.4"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>';
+
+const T = { a: 0, b: 1.7, c: 4.3, d: 5.9, e: 7.4, g: 9.2, h: 10.4, z: 13.5 }, orden = Object.entries(T);
+let letraO;                                                             // dónde cae la «o» que se vuelve cara
+window.DUR = 16;
+window.EVENTS = [...orden.slice(1).map(([name, t]) => ({ name, t })), ...N.map((_, i) => ({ name: 'absorbe', t: T.b + 1.05 + i * .09 }))];
+window.render = (t) => {
+  const n = orden.findLastIndex((x) => t >= x[1]), id = orden[n][0], l = t - T[id];
+  for (const [k] of orden) pon('#' + k, { display: k === id || (id === 'z' && k === 'h' && l < .5) ? 'block' : 'none' });
+  if (id === 'a') { traza('#a .cinta path', mueve(P(l, .05, .85))); const k = curva(.6, 0, .1, 1)(P(l, .55, .5)); pon('#a .cinta', { transform: `translateX(${(1 - k) * 340}px) rotate(${(1 - k) * -40}deg)` }); reparte('#a .t', l, .7, .04, .4, (el, q) => pon(el, { opacity: P(q, 0, .3), transform: `translateX(${(1 - q) * -60}px)`, color: tinte('#ffb224', '#fff', P(q, .7, .3)) })); pon('#a .fila', { transform: `scale(${1 + l * .015 + entra(P(l, 1.5, .2)) * .5})`, opacity: 1 - P(l, 1.55, .15) }); }
+  if (id === 'b') { // los satélites giran y el anillo se los come; con cada uno late, y al final se come el plano
+    const come = N.map((_, i) => entra(P(l, .85 + i * .09, .32))), late = Math.max(0, ...N.map((_, i) => 1 - Math.abs(l - 1.17 - i * .09) / .08)), crece = entra(P(l, 2.15, .45));
+    orbita('.sat', l * 1.15 - 1, (i) => lerp(900, 400, expo(P(l, i * .03, .8))) * (1 - come[i]), 960, 540, (i) => (1 - come[i] * .75) * sale(P(l, i * .03, .3))); $$('.sat').forEach((e, i) => { e.style.opacity = come[i] < 1 ? 1 : 0; });
+    const r = 190 + late * 16 + N.filter((_, i) => come[i] >= 1).length * 9 + crece * 2300, gr = lerp(16, 900, crece); pon('#nucleo', { width: r * 2 + 'px', height: r * 2 + 'px', boxShadow: `inset 0 0 0 ${gr}px ${tinte('#ffb224', '#e3f1f2', P(l, 2.15, .3))}`, transform: `translate(-50%, -50%) scale(${sale(P(l, 0, .4))})` }); pon('#nucleo span', { opacity: 1 - P(l, 2.1, .12) });
+    $$('.onda').forEach((e, i) => { const q = (l * .8 + i / 4) % 1; pon(e, { width: 400 + q * 900 + 'px', height: 400 + q * 900 + 'px', opacity: (1 - q) * .5 * P(l, .8, .3) * (1 - crece) }); });
+  }
+  if (id === 'c') { // palabra, objeto, palabra: el objeto cambia y las palabras se apartan
+    const k = muelle(l - .05, 1, 8), p = Math.min(3, Math.floor(P(l, .45, 1.05) * 4)); $$('#c .disco svg').forEach((s, i) => { s.style.display = i === p ? 'block' : 'none'; }); pon('#c .disco', { transform: `scale(${k * (1 + entra(P(l, 1.45, .15)) * .2)}) rotate(${(1 - sale(P(l, 0, .6))) * -120}deg)` }); pon('#c span', { transform: `translateX(${(1 - k) * 260}px)`, opacity: P(l, .02, .15) }); pon($$('#c span')[1], { transform: `translateX(${(1 - k) * -420}px)`, opacity: P(l, .02, .15) });
+  }
+  if (id === 'd') { const k = muelle(l - .02, .9, 6), ju = entra(P(l, 1.2, .3)); $$('.car').forEach((e, i) => { const d = i - 2; pon(e, { transform: `translateY(${(1 - sale(P(l, 0, .4))) * 700}px) translateX(${d * 150 * k * (1 - ju)}px) rotate(${d * 13 * k * (1 - ju)}deg) translateZ(${-Math.abs(d) * 60}px) scale(${1 - ju * .5})`, zIndex: 5 - Math.abs(d), opacity: 1 - P(l, 1.38, .12) }); $('svg', e).style.transform = `rotateY(${(1 - sale(P(l, .15 + i * .07, .8))) * 360}deg)`; }); }
+  if (id === 'e') { const w = [720, 560, 900], a = [0, .6, 1.15], i = a.findLastIndex((x) => l >= x), q = curva(.6, 0, .1, 1)(P(l, a[i], .35)); pon('#pild', { width: lerp(i ? w[i - 1] : 260, w[i], q) + 'px' }); $$('#pild i').forEach((e, j) => { const e1 = sale(P(l, a[j] + .05, .3)), s = j < 2 ? mueve(P(l, a[j + 1] - .05, .25)) : 0; pon(e, { transform: `translateY(${(1 - e1) * 110 - s * 110}%)` }); }); pon('#pista', { transform: `translateX(${-200 - l * 620}px)` }); }
+  if (id === 'g') $$('.eco').forEach((e) => { const d = Number(e.dataset.d), q = curva(.5, 0, .1, 1)(P(l, .12 + Math.abs(d) * .03, .5)) * (1 - entra(P(l, .9, .28))); pon(e, { transform: `translateY(${d * 210 * q}px) scale(${lerp(.85, 1, sale(P(l, 0, .25)))})`, opacity: d ? (1 - Math.abs(d) * .2) * (q > .01) : 1 }); });
+  if (id === 'h' || (id === 'z' && l < .5)) { // la «o» es una cara, de ella sale un hilo y la cámara lo sigue hasta la moneda
+    const h = t - T.h, o = $('#la'); letraO ??= { x: 420 + o.offsetLeft, y: 430 + o.offsetTop, w: o.offsetWidth, h: o.offsetHeight };
+    const cx = letraO.x + letraO.w * .47, cy = letraO.y + letraO.h * .58, d = lerp(76, 190, muelle(h - .65, 1, 7)), hilo = mueve(P(h, 1, 1.2)), cam = mueve(P(h, 1.1, 1.2));
+    pon('#la', { opacity: h < .6 ? 1 : 0 }); pon('#ava', { display: h >= .6 ? 'block' : 'none', width: d + 'px', height: d + 'px', transform: `translate(${cx - d / 2 + (d - 76) * .42}px, ${cy - d / 2}px)` });
+    $('#hilo path').setAttribute('d', `M${cx + 90} ${cy}C${cx + 600} ${cy} ${cx + 500} 180 2350 220S2700 900 3000 800 3200 540 3480 540`); traza('#hilo path', hilo);
+    pon('#mundo', { transform: `translateX(${-cam * 2760 - h * 12}px)` }); pon('#mundo .t', { opacity: sale(P(h, 0, .3)) }); const m = muelle(h - 2.12, 1.1, 7); pon('#mon', { transform: `scale(${m}) rotate(${(1 - m) * -90}deg)` }); pon('#sube', { opacity: P(h, 2.25, .2), transform: `translateX(${(1 - sale(P(h, 2.25, .4))) * -70}px)` });
+  }
+  if (id === 'z') { pon('#inv', { clipPath: `circle(${curva(.7, 0, .2, 1)(P(l, 0, .5)) * 1500}px at 720px 540px)` }); traza('#z .cinta path', mueve(P(l, .3, .8))); $('#lema').textContent = teclea('lo que falta, ya está cerca', l, .95, 26); }
+};
+window.listo = Promise.all(['500', '700', '900'].map((p) => document.fonts.load(p + " 46px 'Red Hat Display'")).concat(document.fonts.ready));
+</script></body></html>

@@ -153,3 +153,33 @@ function dicta(sel, lt, tiempos, { apagado = .45, dur = .22 } = {}) {
     el.style.filter = k < 1 ? `blur(${(1 - k) * 10}px)` : 'none';
   });
 }
+
+const pon = (el, estilo) => Object.assign((typeof el === 'string' ? $(el) : el).style, estilo);
+const tinte = (a, b, k) => `color-mix(in srgb, ${b} ${clamp(k) * 100}%, ${a})`; // color entre a y b
+
+// Letras que entran teñidas del acento y se enfrían hasta el color del texto. El contenido va en trozos().
+function tine(sel, lt, inicio, { paso = .035, dur = .4, y = -.3, de = 'var(--acento)', a = 'var(--texto)' } = {}) {
+  reparte(sel, lt, inicio, paso, dur, (el, k) => {
+    el.style.opacity = P(k, 0, .3);
+    el.style.transform = `translateY(${(1 - k) * y}em)`;
+    el.style.color = el.classList.contains('acento') ? de : tinte(de, a, P(k, .6, .4));
+  });
+}
+
+// Ranura: la última palabra de una frase cambia subiendo. Los <i> van apilados en una caja con overflow: hidden.
+function ranura(sel, lt, tiempos, dur = .36) {
+  $$(sel + ' > i').forEach((el, i) => {
+    const y = 115 * (1 - sale(P(lt, tiempos[i], dur))) - 115 * (tiempos[i + 1] === undefined ? 0 : mueve(P(lt, tiempos[i + 1] - dur * .3, dur)));
+    el.style.transform = `translateY(${y}%)`;
+    el.style.opacity = Math.abs(y) < 114 ? 1 : 0;
+  });
+}
+
+// Coloca elementos en círculo alrededor de (x, y). radio y escala reciben el índice.
+function orbita(sel, giro, radio, x, y, escala = () => 1) {
+  const els = $$(sel);
+  els.forEach((el, i) => {
+    const a = giro + (i / els.length) * 2 * Math.PI, r = radio(i);
+    el.style.transform = `translate(-50%, -50%) translate(${x + Math.cos(a) * r}px, ${y + Math.sin(a) * r}px) scale(${escala(i)})`;
+  });
+}

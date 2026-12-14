@@ -1,6 +1,6 @@
 ---
 name: videos
-description: Crea y edita videos de producto y marca - motion graphics (MP4) desde HTML animado por tiempo, en uno de catorce estilos, y montaje de material grabado o generado con IA (guion, cortes, raccord, diseño sonoro, música, mezcla, subtítulos). También replica el estilo de un video de referencia y lo guarda como estilo nuevo. Usar con "crea un video motion de X" (un tema o un proyecto), y para promo, teaser, anuncio, demo, loop o presentación en video de una app o marca, para un loop de interfaz (menú, cambio de tema, carrusel de pantallas), para "haz un video como este", para rehacer uno tras un cambio de marca, y para animación SaaS en 3D, toma de producto, personaje o ilustración animada, guion gráfico, efectos de sonido o música de un video, integrar un anuncio en video grabado, o "edita este video", "haz el guion de un reel", "que enganche". La voz se hace con `voces`; el concepto de campaña, con `marca`.
+description: Crea y edita videos de producto y marca - motion graphics (MP4) desde HTML animado por tiempo, en uno de veinticuatro estilos, y montaje de material grabado o generado con IA (guion, cortes, raccord, diseño sonoro, música, mezcla, subtítulos). También replica el estilo de un video de referencia y lo guarda como estilo nuevo. Usar con "crea un video motion de X" (un tema o un proyecto), y para promo, teaser, anuncio, demo, loop o presentación en video de una app o marca, para un loop de interfaz (menú, cambio de tema, carrusel de pantallas), para "haz un video como este", para rehacer uno tras un cambio de marca, y para animación SaaS en 3D, toma de producto, personaje o ilustración animada, guion gráfico, efectos de sonido o música de un video, integrar un anuncio en video grabado, o "edita este video", "haz el guion de un reel", "que enganche". La voz se hace con `voces`; el concepto de campaña, con `marca`.
 ---
 
 # Videos
@@ -26,14 +26,14 @@ render da los mismos cuadros. Solo necesita Node 22+, Chrome y ffmpeg.
 
 | Archivo | Para qué |
 |---|---|
-| `plantilla.html` + `base.js` | Punto de partida y piezas: `escena`, `palabras`, `aparece`, `traza`, `camara`, `cursor`, `ruta`, `revela`, `carrusel`, `curva`, `muelle`, `trozos` + `reparte`, `dicta`, `veloz`, `borra`, `cuenta`, `teclea` |
+| `plantilla.html` + `base.js` | Punto de partida y piezas: `escena`, `palabras`, `aparece`, `traza`, `camara`, `cursor`, `ruta`, `revela`, `carrusel`, `curva`, `muelle`, `trozos` + `reparte`, `dicta`, `veloz`, `borra`, `cuenta`, `teclea`, `pon`, `tinte`, `tine`, `ranura`, `orbita` |
 | `render.mjs` | HTML → MP4, póster, hoja de contactos o un cuadro |
 | `analizar.mjs` | Mide un video de referencia: duración, cortes, paleta, hojas de contactos |
 | `navegador.mjs` | Chrome sin ventana; sirve también para capturar la app |
 | `avanzado/` | 3D, personajes, Blender, sonido y video grabado. Se abre solo si el video lo pide. Adaptado de la skill `saas-animation` v2, publicado con permiso de su autor; no entra en la licencia MIT |
 | `edicion/` | Montaje de planos ([montaje](edicion/montaje.md)), música por bloques ([musica](edicion/musica.md)), y mezcla, control y métricas ([entrega](edicion/entrega.md)) con `mezclar.mjs` |
 | `estilos/` | Un archivo por estilo: cuándo usarlo, valores, tiempos y cómo lograrlo |
-| `ejemplos/` | Videos completos y listos para adaptar: nueve HTML, cada uno con su MP4 y su captura |
+| `ejemplos/` | Videos completos y listos para adaptar: diecinueve HTML, cada uno con su MP4 y su captura |
 
 ## Elegir estilo
 
@@ -56,6 +56,14 @@ Anuncios para redes, de 10 a 60 s, con su ejemplo:
 | [foco](estilos/foco.md) | Negro con un foco de color; cada objeto se vuelve el siguiente | Lanzamiento, portada, evento |
 | [pasos](estilos/pasos.md) | Titular enorme tras el protagonista y láminas numeradas | Tutorial, guía |
 | [collage](estilos/collage.md) | Papel rasgado y recortes; una barra de órdenes cambia la escena | Historia, cultura, viajes, o un producto que transforma algo |
+| [vitrina](estilos/vitrina.md) | Luz de ventana, flores en sombra y el producto que llega girando | Producto físico: comida, cosmética, bebidas |
+| [eclipse](estilos/eclipse.md) | Dos arcos de luz que pasan del teléfono al fondo, en negro y en blanco | Lanzamiento de una app, una sola promesa |
+| [ánimo](estilos/animo.md) | Cada frase cambia el color del mundo y el ánimo del protagonista | Antes y después, hábitos, bienestar |
+| [macro](estilos/macro.md) | Cámara pegada a la interfaz, pieza a pieza, que entra en un botón | Presentar una app real sin enseñarla entera hasta el final |
+| [brisa](estilos/brisa.md) | Avisos que se amontonan y una gota de luz que los borra | Problema y solución con calma |
+| [verso](estilos/verso.md) | Cada palabra se mueve como lo que significa | Manifiesto, voz, evento, cultura |
+| [pulso](estilos/pulso.md) | Alterna oscuro y claro, y un círculo se vuelve cada cosa | Explicar un servicio por pasos, 15-40 s |
+| [crónica](estilos/cronica.md) | Un mundo por frase (madera, papel, neón) y un «NO» que apaga el color | Contar un hecho real, historia de una marca |
 
 Piezas cortas, en bucle y sin guion, para redes, portfolio o cabecera:
 
@@ -63,11 +71,13 @@ Piezas cortas, en bucle y sin guion, para redes, portfolio o cabecera:
 |---|---|---|
 | [monitor](estilos/monitor.md) | Esquina de un monitor en perspectiva; el tema claro se derrama desde el clic | Una sola interacción, vista de cerca |
 | [galería](estilos/galeria.md) | Teléfonos que avanzan uno por segundo sobre un fondo de arte | Todas las pantallas de una app móvil |
+| [órbita](estilos/orbita.md) | Una silueta que se transforma sin cortes y vuelve a ser el logo | Intro de marca, bucle de íconos |
+| [muestra](estilos/muestra.md) | Cortes secos, una microinteracción por plano y cierre con vidrio | Portfolio, sistema de diseño, detalles de interfaz |
 
-Para estos nueve, copia su archivo de `ejemplos/` en lugar de la plantilla y cambia contenido, colores e imágenes.
+Para estos diecinueve, copia su archivo de `ejemplos/` en lugar de la plantilla y cambia contenido, colores e imágenes.
 
 **Si el usuario no elige**, escoge tú y dilo en una línea, sin preguntar: primero el objetivo (tutorial → pasos, explicar → relato,
-función nueva → estela, anuncio de servicio → bloque o cápsula, lanzamiento → foco, historia o cultura → collage), después la marca que ya tiene.
+función nueva → estela, anuncio de servicio → bloque o cápsula, lanzamiento → foco o eclipse, producto físico → vitrina, enseñar una app → macro, servicio por pasos → pulso, antes y después → ánimo, historia o cultura → collage o crónica, manifiesto → verso), después la marca que ya tiene.
 Los colores, la letra y el objeto son siempre los del proyecto; del estilo se toman el ritmo y los gestos. Con solo un tema,
 sin proyecto, busca qué tiene de propio ese mundo y saca de ahí el objeto, la paleta y las palabras.
 

@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- Estilo eclipse. node render.mjs ejemplos/eclipse.html out.mp4 --size 1080x1350 --fps 60 -->
+<html lang="es"><head><meta charset="utf-8"><title>eclipse</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;600&display=block">
+<style>
+:root { --acento: #e8783a; --texto: #17120f; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1080px; height: 1350px; overflow: hidden; background: #070504; font-family: Sora; color: var(--texto); }
+.capa { position: absolute; inset: 0; } .capa > svg, .pant > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#escenario { perspective: 2200px; }
+#tel { position: absolute; left: 305px; top: 190px; width: 470px; height: 970px; transform-style: preserve-3d; }
+.canto { position: absolute; inset: 0; border-radius: 74px; background: #2a221d; } .canto:nth-child(1) { background: #5b4a3f; }
+.pant { position: absolute; inset: 0; border-radius: 74px; border: 12px solid #0c0a09; outline: 3px solid #6b5a4e; overflow: hidden; background: #070504; transform: translateZ(1px); }
+#isla { position: absolute; left: 50%; top: 22px; width: 130px; height: 36px; margin-left: -65px; border-radius: 20px; background: #000; }
+#hora { position: absolute; width: 100%; top: 114px; text-align: center; color: #fff; font: 300 118px/1 Sora; letter-spacing: -.05em; }
+#dia { position: absolute; width: 100%; top: 82px; text-align: center; color: #fffc; font: 500 20px/1 Sora; }
+#aviso { position: absolute; left: 20px; right: 20px; top: 590px; padding: 18px; display: flex; gap: 14px; align-items: center; border-radius: 28px; background: #ffffff24; border: 1px solid #ffffff2e; color: #fff; font: 500 19px/1.35 Sora; }
+#aviso b { display: block; font-weight: 600; } #aviso span { opacity: .75; font-weight: 300; font-size: 17px; }
+#aviso i { flex: none; width: 58px; height: 58px; border-radius: 16px; background: radial-gradient(circle at 62% 38%, #1a100a 0 34%, var(--acento) 36% 44%, #3a1c0d 70%); }
+#frase { position: absolute; left: 110px; top: 420px; white-space: nowrap; font: 500 118px/1.2 Sora; letter-spacing: -.05em; }
+#fija { position: absolute; left: 110px; top: 300px; color: #fff; font: 300 104px/1.2 Sora; letter-spacing: -.05em; }
+#ranura { position: absolute; left: 110px; top: 434px; width: 900px; height: 180px; overflow: hidden; mask-image: linear-gradient(transparent, #000 18% 82%, transparent); }
+#ranura i { position: absolute; left: 0; top: 14px; font: 600 120px/1.25 Sora; letter-spacing: -.05em; color: var(--acento); }
+#cierre { display: grid; place-content: center; padding-bottom: 420px; text-align: center; color: #fff; } #cierre .n { font: 600 170px/1.15 Sora; letter-spacing: -.06em; } #cierre .l { font: 300 38px/1.4 Sora; }
+</style></head><body>
+<div class="capa" id="claro"></div><div class="capa" id="oscuro"></div>
+<div class="capa" id="escenario"><div id="tel"></div></div>
+<div id="frase"></div><div id="fija"></div><div id="ranura"><i>estudio</i><i>taller</i><i>cocina</i><i>equipo</i></div>
+<div class="capa" id="cierre"><div class="n"></div><div class="l">la agenda de un solo gesto</div></div>
+<script src="../base.js"></script>
+<script>
+// El mismo dibujo es fondo de pantalla del teléfono y fondo de los planos: por eso la cámara puede entrar en él.
+let n = 0;
+const arcos = (claro) => {
+  const id = 'g' + ++n;
+  return `<svg viewBox="0 0 1080 1350" preserveAspectRatio="xMidYMid slice"><defs>
+    <radialGradient id="${id}">${claro ? '<stop offset=".7" stop-color="#fff"/><stop offset=".97" stop-color="#f3efec"/><stop offset="1" stop-color="#fff"/>' : '<stop offset=".62" stop-color="#0b0705"/><stop offset=".88" stop-color="#4a1d09"/><stop offset=".985" stop-color="#c9571f"/><stop offset="1" stop-color="#ffc48f"/>'}</radialGradient>
+    <filter id="s${id}" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dy="-14" stdDeviation="40" flood-color="${claro ? '#b9a89c' : '#e8783a'}" flood-opacity=".5"/></filter></defs>
+    <rect x="-900" width="2900" height="1350" fill="${claro ? '#f7f4f2' : '#070504'}"/>
+    <circle class="a1" cx="1010" cy="1560" r="880" fill="url(#${id})" filter="url(#s${id})"/><circle class="a2" cx="60" cy="1840" r="860" fill="url(#${id})" filter="url(#s${id})"/></svg>`;
+};
+$('#claro').innerHTML = arcos(true); $('#oscuro').innerHTML = arcos(false);
+$('#tel').innerHTML = Array.from({ length: 12 }, (_, i) => `<div class="canto" style="transform:translateZ(${-40 + i * 3.4}px)"></div>`).join('')
+  + `<div class="pant">${arcos(false)}<div id="isla"></div><div id="dia">lunes, 8 de junio</div><div id="hora">9:41</div><div id="aviso"><i></i><div><b>Queda un hueco a las 11</b><span>¿Lo guardo para ti?</span></div></div></div>`;
+$('#frase').innerHTML = trozos('Tu día cabe en *una *sola *línea'); $('#fija').innerHTML = trozos('Hecha para tu'); $('#cierre .n').innerHTML = trozos('umbra');
+
+const ENTRA = 2.65, CLARO = 3.1, OSCURO = 5.75, FIN = 8.25;
+window.DUR = 10;
+window.EVENTS = [{ name: 'sube', t: .1 }, { name: 'aviso', t: 1.75 }, { name: 'empuje', t: ENTRA }, { name: 'cambio', t: OSCURO }, ...[6.7, 7.2, 7.7].map((t) => ({ name: 'ranura', t }))];
+window.render = (t) => {
+  // Teléfono: sube de canto, se abre de frente y sigue derivando; luego la cámara entra en él
+  const k = expo(P(t, 0, 1.9)), z = curva(.75, 0, .3, 1)(P(t, ENTRA, .62)), av = muelle(t - 1.75, .9, 8);
+  pon('#tel', { transform: `translateY(${(1 - k) * 1250 + z * 120}px) rotateX(${lerp(lerp(32, 9, k), 0, z)}deg) rotateY(${lerp(lerp(96, -20, k) + t * 3, 0, z)}deg) rotateZ(${lerp(lerp(-16, 5, k), 0, z)}deg) scale(${lerp(1 + .12 * mueve(P(t, 1.7, .8)), 3.1, z)})` });
+  pon('#escenario', { display: t < CLARO + .25 ? 'block' : 'none', opacity: 1 - P(t, CLARO - .05, .22) });
+  pon('#aviso', { opacity: P(t, 1.75, .15) * (1 - P(z, 0, .4)), transform: `translateY(${(1 - av) * 60}px) scale(${lerp(.86, 1, av)})` });
+  $$('#hora, #dia, #isla').forEach((e) => { e.style.opacity = 1 - P(z, 0, .4); });
+  // Fondos: el mismo arco en blanco y, en un corte, en negativo
+  pon('#claro', { display: t > CLARO - .1 && t < OSCURO ? 'block' : 'none' }); pon('#oscuro', { display: t >= OSCURO ? 'block' : 'none' });
+  const lejos = expo(P(t, CLARO - .05, 1.1));
+  $$('.capa .a1').forEach((c) => c.setAttribute('transform', `translate(${Math.sin(t * .6) * 34} ${-t * 9 + (1 - lejos) * 150})`));
+  $$('.capa .a2').forEach((c) => c.setAttribute('transform', `translate(${Math.cos(t * .5) * 40} ${t * 7 + (1 - lejos) * 260})`));
+  // Frase: cae letra a letra y corre como cinta; las primeras se descuelgan por abajo
+  const lt = t - CLARO;
+  pon('#frase', { display: lt > 0 && t < OSCURO ? 'block' : 'none', transform: `translateX(${-mueve(P(lt, .45, 1.75)) * 812}px)` });
+  tine('#frase', lt, .08, { paso: .06, dur: .42, y: -.75 });
+  $$('#frase .tz').forEach((el, i) => { const f = i < 11 ? entra(P(lt, .85 + i * .06, .4)) : 0; if (f) pon(el, { transform: `translateY(${f * 130}px) rotate(${f * 14}deg)`, opacity: 1 - f }); });
+  // Palabra fija y ranura que rota cada medio segundo
+  const c = t - OSCURO, fuera = P(t, FIN - .25, .25);
+  $$('#fija, #ranura').forEach((e) => pon(e, { display: c > 0 && t < FIN ? 'block' : 'none', opacity: 1 - fuera }));
+  reparte('#fija', c, .04, .03, .4, (el, q) => pon(el, { opacity: q, transform: `translateY(${(1 - q) * -50}px)` }));
+  ranura('#ranura', c, [.35, .95, 1.45, 1.95]);
+  pon('#cierre', { display: t >= FIN ? 'grid' : 'none' });
+  reparte('#cierre .n', t - FIN, .02, .06, .5, (el, q) => pon(el, { opacity: q, transform: `translateY(${(1 - q) * -90}px)`, color: tinte('#e8783a', '#fff', P(q, .6, .4)) }));
+  aparece('#cierre .l', t - FIN, .45, { y: 20 });
+};
+window.listo = Promise.all(['300', '500', '600'].map((p) => document.fonts.load(p + ' 46px Sora')).concat(document.fonts.ready));
+</script></body></html>

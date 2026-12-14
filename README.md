@@ -48,7 +48,7 @@ The six styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a guide
 
 | Skill | What it does |
 |---|---|
-| [`videos`](videos/SKILL.md) | Product videos in MP4 from an HTML page that draws every second, in fourteen [styles](videos/estilos). Each one documents its timings, values, how to build it and mistakes to avoid. It also [edits](videos/edicion/montaje.md) recorded or AI shots, picks the [music](videos/edicion/musica.md) and [mixes](videos/edicion/entrega.md) |
+| [`videos`](videos/SKILL.md) | Product videos in MP4 from an HTML page that draws every second, in twenty-four [styles](videos/estilos). Each one documents its timings, values, how to build it and mistakes to avoid. It also [edits](videos/edicion/montaje.md) recorded or AI shots, picks the [music](videos/edicion/musica.md) and [mixes](videos/edicion/entrega.md) |
 | [`voces`](voces/SKILL.md) | Voiceover or dialogue with ElevenLabs from a single script file: checks timings, generates takes, confirms they say what was written and delivers the track with subtitles. Spends no credits without `--gasta` |
 | [`reanimate`](reanimate/SKILL.md) | Measures and rebuilds animations from a website or a video of any length, then compares the clone frame by frame. Reads the code with REA and writes down what it [learns](reanimate/aprendido.md) |
 
@@ -68,6 +68,16 @@ The six styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a guide
 | [collage](videos/estilos/collage.md) | Torn paper and cutouts; a prompt bar changes the scene | History, culture, travel | [MP4](videos/ejemplos/collage.mp4) · [HTML](videos/ejemplos/collage.html) |
 | [monitor](videos/estilos/monitor.md) | Corner of a monitor; the theme spills from the click | One interaction | [MP4](videos/ejemplos/monitor.mp4) · [HTML](videos/ejemplos/monitor.html) |
 | [galeria](videos/estilos/galeria.md) | Phones moving one per second | App screens | [MP4](videos/ejemplos/galeria.mp4) · [HTML](videos/ejemplos/galeria.html) |
+| [orbita](videos/estilos/orbita.md) | One silhouette that keeps morphing until it is the logo again | Brand intro, icon loop | [MP4](videos/ejemplos/orbita.mp4) · [HTML](videos/ejemplos/orbita.html) |
+| [vitrina](videos/estilos/vitrina.md) | Window light, shadow flowers and a product that spins in | Physical product | [MP4](videos/ejemplos/vitrina.mp4) · [HTML](videos/ejemplos/vitrina.html) |
+| [eclipse](videos/estilos/eclipse.md) | Two arcs of light that move from the phone to the backdrop | App launch, a single promise | [MP4](videos/ejemplos/eclipse.mp4) · [HTML](videos/ejemplos/eclipse.html) |
+| [animo](videos/estilos/animo.md) | Each line changes the color of the world and the mood of its hero | Before and after, habits, wellness | [MP4](videos/ejemplos/animo.mp4) · [HTML](videos/ejemplos/animo.html) |
+| [muestra](videos/estilos/muestra.md) | Hard cuts, one micro-interaction per shot and a glass ending | Portfolio, design system | [MP4](videos/ejemplos/muestra.mp4) · [HTML](videos/ejemplos/muestra.html) |
+| [macro](videos/estilos/macro.md) | Camera glued to the interface, piece by piece, until it dives into a button | Introducing a real app | [MP4](videos/ejemplos/macro.mp4) · [HTML](videos/ejemplos/macro.html) |
+| [brisa](videos/estilos/brisa.md) | Alerts pile up until a drop of light wipes them away | A problem and its fix, calmly | [MP4](videos/ejemplos/brisa.mp4) · [HTML](videos/ejemplos/brisa.html) |
+| [verso](videos/estilos/verso.md) | Every word moves like its meaning | Manifesto, voice, event | [MP4](videos/ejemplos/verso.mp4) · [HTML](videos/ejemplos/verso.html) |
+| [pulso](videos/estilos/pulso.md) | Dark and light take turns while one circle becomes everything | Explaining a service step by step | [MP4](videos/ejemplos/pulso.mp4) · [HTML](videos/ejemplos/pulso.html) |
+| [cronica](videos/estilos/cronica.md) | One world per line (wood, paper, neon) and a «NO» that drains the color | Telling a true story | [MP4](videos/ejemplos/cronica.mp4) · [HTML](videos/ejemplos/cronica.html) |
 
 <p align="center">
   <a href="videos/ejemplos/monitor.mp4"><img src="./videos/ejemplos/monitor.webp" alt="Monitor: a menu switches the screen from light to dark" height="380"></a>

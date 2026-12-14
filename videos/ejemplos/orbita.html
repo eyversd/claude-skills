@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Estilo órbita, en bucle. node render.mjs ejemplos/orbita.html out.mp4 --size 1080x1920 --fps 60 -->
+<html lang="es"><head><meta charset="utf-8"><title>órbita</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Geist+Mono:wght@400&display=block">
+<style>
+:root { --fondo: #fdfcfb; --texto: #16110f; --acento: #ff4d2e; --claro: #ffc2b5; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fondo); color: var(--texto); }
+svg { position: absolute; left: 0; top: 0; overflow: visible; }
+#nombre { position: absolute; top: 1010px; width: 100%; text-align: center; font: 700 112px/1.2 Unbounded; letter-spacing: -.05em; }
+#url { position: absolute; top: 1630px; width: 100%; text-align: center; font: 400 34px/1 Geist Mono; letter-spacing: .12em; }
+.ico { position: absolute; left: 0; top: 0; width: 104px; height: 104px; fill: none; stroke: var(--texto); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+</style></head><body>
+<div id="nombre"></div><div id="url">trazo.ejemplo</div><div id="iconos"></div>
+<svg width="1080" height="1920"><path id="anillo" fill="none" stroke="var(--claro)" stroke-linecap="round"/>
+  <g id="cara" fill="none" stroke="var(--acento)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><circle r="88"/><path d="M-46-30l26 14-26 14M46-30l-26 14 26 14M-38 26Q0 66 38 26Z"/></g>
+  <path id="cuerpo" fill="var(--acento)" stroke="var(--acento)" stroke-width="26" stroke-linejoin="round"/><path id="brillo" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" d="M28-32A42 42 0 1 0 40 14"/></svg>
+<script src="../base.js"></script>
+<script>
+const ICONOS = ['M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z', 'M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4', 'M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.8z', 'M13 3L5 14h6l-1 7 8-11h-6z',
+  'M4 8h4l1.500-3h5L16 8h4v11H4zM12 16.500a3.300 3.300 0 1 0 0-6.600 3.300 3.300 0 0 0 0 6.600', 'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4', 'M8 5l11 7-11 7z', 'M5 19C5 9 11 5 20 4c0 10-5 15-13 13M5 20c2-5 5-8 9-10', 'M5 12l5 5L20 7'];
+$('#iconos').innerHTML = ICONOS.map((d) => `<svg class="ico" viewBox="0 0 24 24"><path d="${d}"/></svg>`).join('');
+$('#nombre').innerHTML = trozos('trazo');
+// Una sola silueta que pasa de cuadrado a flecha y a círculo: se interpola el radio en 72 direcciones.
+const N = 72, CX = 540, CY = 860;
+const rayo = (pts) => Array.from({ length: N }, (_, i) => {
+  const a = (i / N) * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a); let r = 0;
+  pts.forEach((p, j) => { const q = pts[(j + 1) % pts.length], ex = q[0] - p[0], ey = q[1] - p[1], d = c * ey - s * ex; if (Math.abs(d) < 1e-6) return; const u = (p[0] * ey - p[1] * ex) / d, v = (p[0] * s - p[1] * c) / d; if (u > 0 && v >= -.001 && v <= 1.001) r = Math.max(r, u); });
+  return r;
+});
+const CUADRO = rayo([[-68, -68], [68, -68], [68, 68], [-68, 68]]), FLECHA = rayo([[0, -62], [46, 44], [0, 22], [-46, 44]]), BOLA = Array(N).fill(60);
+const traza2 = (A, B, k) => 'M' + A.map((r, i) => { const a = (i / N) * 2 * Math.PI, q = lerp(r, B[i], k); return `${(Math.cos(a) * q).toFixed(2)} ${(Math.sin(a) * q).toFixed(2)}`; }).join('L') + 'Z';
+const claves = (t, L) => { const i = Math.max(0, L.findLastIndex((c) => t >= c[0])), A = L[i], B = L[i + 1] || A, k = A === B ? 1 : mueve(P(t, A[0], B[0] - A[0])); return A.slice(1).map((v, j) => lerp(v, B[j + 1], k)); };
+
+window.DUR = 7;
+window.EVENTS = [{ name: 'chasquido', t: .8 }, { name: 'golpe', t: 1.87 }, { name: 'barrido', t: 4.3 }, { name: 'asienta', t: 4.75 }];
+window.render = (t) => {
+  // Cuerpo: [t, x, y, escala, giro]
+  let [x, y, e, g] = claves(t, [[0, CX, CY, 1, 0], [.44, CX, CY, 1, 0], [.85, 600, 985, .95, 320], [1.15, 590, 1010, .95, 345], [1.42, 470, 965, 1, 660], [1.78, 500, 975, .72, 775], [1.93, 478, 985, 1.15, 775], [2.12, 540, 960, .2, 900]]);
+  let forma = traza2(CUADRO, FLECHA, mueve(P(t, .5, .32))), ver = t < 2.1;
+  if (t >= 3.62) {                                                     // la cara se cierra en bola, la bola pasa por la cámara y vuelve hecha logo
+    const cerca = entra(P(t, 4.14, .26)), lejos = 1 - sale(P(t, 4.42, .34));
+    x = CX; g = 0; ver = true;
+    if (t < 4.41) { e = lerp(lerp(1.5, .5, mueve(P(t, 3.62, .45))), 24, cerca); y = lerp(960, 900, mueve(P(t, 3.7, .4))) + cerca * 1500; }
+    else { e = lerp(1, 24, lejos); y = CY - lejos * 1900; }
+    forma = traza2(BOLA, CUADRO, mueve(P(t, 4.6, .22)));
+  }
+  $('#cuerpo').setAttribute('d', forma); $('#cuerpo').setAttribute('transform', `translate(${x} ${y}) rotate(${g}) scale(${e})`); pon('#cuerpo', { opacity: ver ? 1 : 0 });
+  const b = t < 3 ? 1 - P(t, .6, .12) : P(t, 4.85, .2); $('#brillo').setAttribute('transform', `translate(${t < 3 ? x : CX} ${t < 3 ? y : CY}) rotate(${t < 3 ? g : (1 - sale(P(t, 4.85, .5))) * -120})`); pon('#brillo', { opacity: b });
+  // El punto claro nace de la flecha, corre en círculo dejando trazo y se encoge hasta ser el centro
+  const nace = sale(P(t, .84, .34)), corre = mueve(P(t, 1.18, .42)), cola = mueve(P(t, 1.3, .42)), R = lerp(120, 18, mueve(P(t, 1.5, .36)));
+  const a0 = -90 + cola * 360, a1 = -90 + corre * 360 + .1, cx = 560, cy = lerp(lerp(985, 830, nace), 950, mueve(P(t, 1.15, .3)));
+  const pto = (a) => `${cx + Math.cos(a * Math.PI / 180) * R} ${cy + Math.sin(a * Math.PI / 180) * R}`;
+  const trozo = t < 1.55 ? `M${pto(a0)}A${R} ${R} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${pto(Math.min(a1, a0 + 359))}` : `M${cx - R} ${cy}a${R} ${R} 0 1 1 ${2 * R} 0a${R} ${R} 0 1 1 ${-2 * R} 0`;
+  $('#anillo').setAttribute('d', trozo); $('#anillo').setAttribute('stroke-width', lerp(lerp(0, 120, nace), 15, mueve(P(t, 1.15, .24))) + 20 * P(t, 1.65, .2)); pon('#anillo', { opacity: t > .84 && t < 1.93 ? 1 : 0 });
+  // Cara: salta con el golpe y late con cada vuelta
+  const c = muelle(t - 1.88, 1.6, 8) * (1 + .06 * Math.sin(t * 9) * P(t, 2.2, .2)) * (1 + .25 * mueve(P(t, 3.4, .22)));
+  $('#cara').setAttribute('transform', `translate(540 ${lerp(950, 960, P(t, 1.9, .2))}) scale(${c}) rotate(${Math.sin(t * 5) * 7})`); pon('#cara', { opacity: t > 1.88 && t < 3.75 ? 1 : 0 });
+  // Íconos: salen en espiral, dan la vuelta y la cara se los traga en el mismo orden
+  orbita('.ico', -2.4 + (t - 1.9) * 1.75, (i) => 330 * sale(P(t, 1.9 + i * .1, .5)) * (1 - entra(P(t, 3.3 + i * .05, .3))), 540, 960, (i) => muelle(t - 1.95 - i * .1, 1.5, 8) * (1 - .8 * entra(P(t, 3.35 + i * .05, .25))));
+  $$('.ico').forEach((el, i) => { const toque = Math.max(0, 1 - Math.abs(t - 2.25 - i * .12) / .16); el.style.stroke = tinte('#16110f', '#ff4d2e', toque); el.style.opacity = P(t, 1.95 + i * .1, .08) * (1 - P(t, 3.52 + i * .05, .08)); });
+  // Nombre: se va y vuelve de izquierda a derecha
+  reparte('#nombre', t, 4.82, .06, .4, (el, k, i) => { const f = entra(P(t, .42 + i * .05, .2)), q = t < 3 ? 1 - f : k; pon(el, { opacity: q, transform: t < 3 ? `translateY(${f * 50}px) rotate(${f * 12}deg)` : `translateY(${(1 - k) * 60}px) rotate(${(1 - k) * 22}deg)` }); });
+  pon('#url', { opacity: t < 3 ? 1 - P(t, .4, .15) : P(t, 5, .25), transform: `translateY(${t < 3 ? 0 : (1 - sale(P(t, 5, .4))) * 30}px)` });
+};
+window.listo = Promise.all([document.fonts.load('700 112px Unbounded'), document.fonts.load('400 34px Geist Mono'), document.fonts.ready]);
+</script></body></html>

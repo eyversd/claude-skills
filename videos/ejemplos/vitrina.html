@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Estilo vitrina. node render.mjs ejemplos/vitrina.html out.mp4 --size 1080x1920 --fps 60 -->
+<html lang="es"><head><meta charset="utf-8"><title>vitrina</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Playfair+Display:ital@1&display=block">
+<style>
+:root { --texto: #1d1b1a; --acento: #c2410c; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #a9a8a6; color: var(--texto); }
+.luz { position: absolute; border-radius: 50%; background: #fff; filter: blur(60px); }
+#mundo, .esc { position: absolute; inset: 0; } svg { position: absolute; overflow: visible; }
+.lata { position: absolute; width: 230px; height: 500px; left: 425px; top: 690px; }
+.lata svg { width: 100%; height: 100%; left: 0; filter: drop-shadow(26px 34px 26px #0006); }
+.serif { font: italic 400 62px/1 Playfair Display; } .ancho { font: 800 84px/1.05 Archivo; font-stretch: 125%; letter-spacing: -.035em; white-space: nowrap; }
+.txt { position: absolute; white-space: nowrap; }
+.tazon { position: absolute; top: 850px; width: 270px; text-align: center; } .tazon svg { position: relative; width: 250px; height: 250px; display: block; margin: 0 auto 26px; } .tazon .serif { font-size: 46px; }
+#velo { position: absolute; inset: 0; background: #f4f3f1; }
+</style></head><body>
+<div class="luz" style="width:520px;height:700px;left:420px;top:240px" data-v="1"></div><div class="luz" style="width:340px;height:1200px;left:120px;top:700px" data-v="-1"></div><div class="luz" style="width:420px;height:760px;left:620px;top:1150px" data-v=".6"></div>
+<div id="mundo">
+  <div class="esc" id="a"><svg id="cinta" width="1080" height="1920"><path pathLength="1" d="M-60 640C260 600 330 860 560 960S860 1180 1160 1150" fill="none" stroke="var(--acento)" stroke-width="66"/></svg>
+    <div class="txt" style="right:80px;top:380px;text-align:right" id="ta"><div class="serif">mucho más que</div><div class="ancho">CAFÉ FRÍO</div></div>
+    <div class="txt" style="left:120px;top:1340px" id="tb"><div class="serif">se toma</div><div class="ancho">SIN PRISA</div></div></div>
+  <div class="esc" id="b"><svg id="aro" width="1080" height="1920"><circle cx="540" cy="940" r="330" fill="none" stroke="#1d1b1a" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 17"/></svg>
+    <div class="lata" id="l1"></div><div class="lata" id="l2"></div><div class="lata" id="l3"></div>
+    <div class="txt serif" style="width:1080px;text-align:center;top:500px" id="tc">no es otra</div><div class="txt ancho" style="width:1080px;text-align:center;top:1350px" id="td">BEBIDA DULCE</div></div>
+  <div class="esc" id="c"><div class="txt ancho" style="width:1080px;text-align:center;top:560px;font-size:74px" id="te"></div><div id="tazones"></div></div>
+  <div class="lata" id="heroe"></div>
+</div>
+<svg width="1080" height="1920" id="hojas" style="filter:blur(5px)"></svg>
+<div id="velo"></div>
+<script src="../base.js"></script>
+<script>
+const lata = (a, b, id) => `<svg viewBox="0 0 230 500"><defs><linearGradient id="m${id}" x2="1"><stop stop-color="#000" stop-opacity=".5"/><stop offset=".2" stop-color="#fff" stop-opacity=".45"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient><clipPath id="r${id}"><path d="M22 34Q115 14 208 34L228 78V440L206 484Q115 504 24 484L2 440V78Z"/></clipPath></defs>
+  <g clip-path="url(#r${id})"><rect width="230" height="500" fill="${a}"/><path d="M0 300Q60 240 115 300T230 300V500H0Z" fill="${b}"/><circle cx="115" cy="196" r="58" fill="${b}"/><path d="M96 168q-24 30 8 58M134 224q24-30-8-58" stroke="${a}" stroke-width="10" fill="none" stroke-linecap="round"/><text x="115" y="396" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="66" style="font-stretch:125%" letter-spacing="-3" fill="${a}">BRÍO</text><text x="115" y="428" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="16" letter-spacing="3" fill="${a}">CAFÉ EN FRÍO</text><rect width="230" height="78" fill="#c9c9c9"/><rect y="440" width="230" height="60" fill="#b9b9b9"/><rect width="230" height="500" fill="url(#m${id})"/></g><ellipse cx="115" cy="34" rx="90" ry="13" fill="#8d8d8d"/><ellipse cx="115" cy="33" rx="78" ry="9" fill="#dcdcdc"/></svg>`;
+$('#heroe').innerHTML = lata('#f3e7d3', '#c2410c', 'h'); $('#l1').innerHTML = lata('#f2c14e', '#40342a', '1'); $('#l2').innerHTML = lata('#dfe6d8', '#2f5d50', '2'); $('#l3').innerHTML = lata('#2a211c', '#e9b872', '3');
+const monton = { agua: '<ellipse cx="125" cy="118" rx="82" ry="15" fill="#bfe0ea"/><path d="M80 116q20-7 42 0t44 0" stroke="#fff" stroke-width="4" fill="none"/>', cafe: Array.from({ length: 34 }, (_, i) => { const f = i < 14 ? 0 : i < 25 ? 1 : i < 31 ? 2 : 3, n = [14, 11, 6, 3][f], j = i - [0, 14, 25, 31][f]; return `<ellipse cx="${125 + (j - (n - 1) / 2) * 12}" cy="${118 - f * 12}" rx="9" ry="7" transform="rotate(${j * 47 % 180} ${125 + (j - (n - 1) / 2) * 12} ${118 - f * 12})" fill="${['#4a2c1b', '#5d3a24', '#3a2115'][j % 3]}"/>`; }).join(''), panela: [[70, 92, '#b4722f'], [112, 88, '#c98a41'], [150, 95, '#a96527'], [92, 66, '#d09a52'], [130, 62, '#bb7a35']].map(([x, y, c]) => `<path d="M${x} ${y}l20-9 18 8v22l-18 10-20-9z" fill="${c}"/><path d="M${x} ${y}l18 9 20-10-18-8z" fill="#e6b877"/>`).join('') };
+$('#tazones').innerHTML = [['agua', 'agua'], ['cafe', 'café'], ['panela', 'panela']].map(([k, n], i) => `<div class="tazon" style="left:${85 + i * 320}px"><svg viewBox="0 0 250 250"><circle cx="125" cy="125" r="120" fill="none" stroke="#1d1b1a" stroke-width="3" stroke-dasharray="3 9"/><ellipse cx="135" cy="200" rx="60" ry="10" fill="#0003"/>${monton[k]}<path d="M40 118Q125 142 210 118Q202 196 125 202Q48 196 40 118Z" fill="#7a4526"/><path d="M40 118Q125 142 210 118Q209 130 206 138Q125 160 44 138Q41 130 40 118Z" fill="#94593a"/></svg><div class="serif">${n}</div></div>`).join('');
+$('#te').innerHTML = trozos('SOLO LLEVA ESTO', ' ');
+// Flor negra fuera de foco: cinco pétalos. [x, y, giro por segundo, tamaño]
+const petalos = Array.from({ length: 8 }, (_, i) => `<ellipse cx="0" cy="-230" rx="78" ry="200" transform="rotate(${i * 45})"/>`).join('');
+$('#hojas').innerHTML = [0, 1, 2].map((i) => `<g id="f${i}" fill="#14110f">${petalos}</g>`).join('');
+const flor = (n, x, y, g, e) => $('#f' + n).setAttribute('transform', `translate(${x} ${y}) rotate(${g}) scale(${e})`);
+
+window.DUR = 7.6;
+window.EVENTS = [{ name: 'aterriza', t: .45 }, { name: 'cinta', t: .65 }, { name: 'abre', t: 2.25 }, { name: 'barrido', t: 3.05 }, { name: 'toque', t: 3.9 }, { name: 'toque', t: 4.9 }, { name: 'toque', t: 5.9 }];
+window.render = (t) => {
+  $$('.luz').forEach((l, i) => { const v = Number(l.dataset.v); l.style.transform = `translate(${Math.sin(t * .7 + i) * 46 * v}px, ${Math.cos(t * .55 + i * 2) * 40}px) rotate(${24 + Math.sin(t * .5) * 5}deg)`; });
+  // El mundo es una columna: al pasar a los ingredientes sube entero
+  const sube = curva(.7, 0, .15, 1)(P(t, 3, .5));
+  pon('#b', { display: t > 1.95 && t < 3.6 ? 'block' : 'none', transform: `translateY(${-sube * 1920}px)`, filter: sube > .02 && sube < .98 ? 'blur(6px)' : 'none' });
+  // 1. El producto llega girando desde abajo y frena
+  const k = expo(P(t, 0, .95)), f = P(t, 1.8, .22);
+  pon('#a', { display: t < 2.05 ? 'block' : 'none', opacity: 1 - f });
+  pon('#heroe', { display: t < 2.05 ? 'block' : 'none', opacity: P(t, 0, .15) * (1 - f), transform: `translate(${(1 - k) * -520}px, ${(1 - k) * 560 + Math.sin(t * 2) * 5}px) rotate(${lerp(-38, 4, k) + t * 1.2}deg) scale(${lerp(.9, 1.12, k)})`, filter: k < .97 ? `blur(${(1 - k) * 14}px)` : 'none' });
+  pon('#ta', { opacity: P(t, .32, .12), transform: `translateX(${(1 - expo(P(t, .32, .6))) * 420}px)` });
+  const c = curva(.5, 0, .2, 1)(P(t, .62, .75)); pon('#cinta path', { strokeDasharray: '1 1', strokeDashoffset: 1 - c, opacity: c > .001 ? 1 : 0 });
+  $$('#tb > div').forEach((el, i) => pon(el, { opacity: P(t, 1.1 + i * .14, .2), transform: `translateY(${(1 - sale(P(t, 1.1 + i * .14, .45))) * 40}px)` }));
+  // 2. Las demás salen de detrás de la primera
+  const s = muelle(t - 2.22, 1.1, 8), z = sale(P(t, 1.98, .35));
+  pon('#l1', { transform: `translateX(${-150 * s}px) scale(.88)`, opacity: P(t, 2.2, .05) }); pon('#l2', { transform: `translateX(${150 * s}px) scale(.88)`, opacity: P(t, 2.2, .05) });
+  pon('#l3', { opacity: z, transform: `scale(${lerp(.8, 1.06, z)})`, filter: z < 1 ? `blur(${(1 - z) * 16}px)` : 'none' });
+  pon('#aro circle', { transformOrigin: '540px 940px', transform: `rotate(${-90 + t * 14}deg)` }); pon('#aro', { clipPath: `circle(${mueve(P(t, 2.05, .5)) * 420}px at 540px 940px)` });
+  $$('#tc, #td').forEach((el, i) => pon(el, { opacity: P(t, 2.12 + i * .1, .2), transform: `translateY(${(1 - sale(P(t, 2.12 + i * .1, .5))) * (i ? 50 : -50)}px)` }));
+  // 3. Un ingrediente por segundo
+  pon('#c', { display: t > 3.1 ? 'block' : 'none', transform: `translateY(${(1 - sube) * 1920}px)` });
+  reparte('#te', t, 3.4, .13, .4, (el, q) => pon(el, { opacity: q, transform: `translateY(${(1 - q) * 34}px)`, filter: q < 1 ? `blur(${(1 - q) * 8}px)` : 'none' }));
+  $$('.tazon').forEach((el, i) => { const a = 3.75 + i, q = sale(P(t, a, .5)); pon(el, { opacity: q, transform: `scale(${lerp(.82, 1, muelle(t - a, 1.1, 7))})` }); pon($('circle', el), { transformOrigin: '125px 125px', transform: `rotate(${t * 22}deg)` }); pon($('.serif', el), { opacity: P(t, a + .18, .25), transform: `translateY(${(1 - sale(P(t, a + .18, .4))) * 18}px)` }); });
+  // Flores en sombra: enmarcan, giran despacio y una cruza en el cambio
+  const entraF = sale(P(t, 1.9, .5)); pon('#hojas', { opacity: P(t, 1.9, .1) });
+  flor(0, lerp(1300, 1075, entraF) - sube * 1150, lerp(-220, 20, entraF), t * 12, 1); flor(1, lerp(-260, 10, entraF) + sube * 1100, 1920 + (1 - entraF) * 260, -t * 14, 1);
+  flor(2, -20, lerp(2500, -900, P(sube, 0, 1)), t * 30, 1.25);
+  pon('#velo', { opacity: Math.max(1 - P(t, 0, .25), .85 * Math.max(0, 1 - Math.abs(t - 1.95) / .14)) });
+};
+window.listo = Promise.all([document.fonts.load('800 84px Archivo'), document.fonts.load('italic 400 62px Playfair Display'), document.fonts.ready]);
+</script></body></html>

@@ -48,7 +48,7 @@ Los seis estilos viven en [`disenar-apps`](disenar-apps/SKILL.md). Cada uno tien
 
 | Skill | Qué hace |
 |---|---|
-| [`videos`](videos/SKILL.md) | Videos de producto en MP4 desde un HTML que dibuja cada segundo, en catorce [estilos](videos/estilos). Cada uno documenta tiempos, valores, cómo lograrlo y errores a evitar. También [monta](videos/edicion/montaje.md) planos grabados o de IA, elige la [música](videos/edicion/musica.md) y [mezcla](videos/edicion/entrega.md) |
+| [`videos`](videos/SKILL.md) | Videos de producto en MP4 desde un HTML que dibuja cada segundo, en veinticuatro [estilos](videos/estilos). Cada uno documenta tiempos, valores, cómo lograrlo y errores a evitar. También [monta](videos/edicion/montaje.md) planos grabados o de IA, elige la [música](videos/edicion/musica.md) y [mezcla](videos/edicion/entrega.md) |
 | [`voces`](voces/SKILL.md) | Voz en off o diálogo con ElevenLabs desde un solo guion: revisa tiempos, genera tomas, comprueba que digan lo escrito y entrega la pista con subtítulos. No gasta créditos sin `--gasta` |
 | [`reanimate`](reanimate/SKILL.md) | Mide y reconstruye animaciones de una web o de un video de cualquier duración, y compara el clon cuadro a cuadro. Lee el código con REA y anota lo que [aprende](reanimate/aprendido.md) |
 
@@ -68,6 +68,16 @@ Los seis estilos viven en [`disenar-apps`](disenar-apps/SKILL.md). Cada uno tien
 | [collage](videos/estilos/collage.md) | Papel rasgado y recortes; una barra de órdenes cambia la escena | Historia, cultura, viajes | [MP4](videos/ejemplos/collage.mp4) · [HTML](videos/ejemplos/collage.html) |
 | [monitor](videos/estilos/monitor.md) | Esquina de un monitor; el tema se derrama desde el clic | Una interacción | [MP4](videos/ejemplos/monitor.mp4) · [HTML](videos/ejemplos/monitor.html) |
 | [galeria](videos/estilos/galeria.md) | Teléfonos que avanzan uno por segundo | Pantallas de una app | [MP4](videos/ejemplos/galeria.mp4) · [HTML](videos/ejemplos/galeria.html) |
+| [orbita](videos/estilos/orbita.md) | Una silueta que se transforma sin cortes y vuelve a ser el logo | Intro de marca, bucle de íconos | [MP4](videos/ejemplos/orbita.mp4) · [HTML](videos/ejemplos/orbita.html) |
+| [vitrina](videos/estilos/vitrina.md) | Luz de ventana, flores en sombra y el producto que llega girando | Producto físico: comida, cosmética, bebidas | [MP4](videos/ejemplos/vitrina.mp4) · [HTML](videos/ejemplos/vitrina.html) |
+| [eclipse](videos/estilos/eclipse.md) | Dos arcos de luz que pasan del teléfono al fondo, en negro y en blanco | Lanzamiento de una app, una sola promesa | [MP4](videos/ejemplos/eclipse.mp4) · [HTML](videos/ejemplos/eclipse.html) |
+| [animo](videos/estilos/animo.md) | Cada frase cambia el color del mundo y el ánimo del protagonista | Antes y después, hábitos, bienestar | [MP4](videos/ejemplos/animo.mp4) · [HTML](videos/ejemplos/animo.html) |
+| [muestra](videos/estilos/muestra.md) | Cortes secos, una microinteracción por plano y cierre con vidrio | Portfolio, sistema de diseño, detalles de interfaz | [MP4](videos/ejemplos/muestra.mp4) · [HTML](videos/ejemplos/muestra.html) |
+| [macro](videos/estilos/macro.md) | Cámara pegada a la interfaz, pieza a pieza, que entra en un botón | Presentar una app real sin enseñarla entera hasta el final | [MP4](videos/ejemplos/macro.mp4) · [HTML](videos/ejemplos/macro.html) |
+| [brisa](videos/estilos/brisa.md) | Avisos que se amontonan y una gota de luz que los borra | Problema y solución con calma | [MP4](videos/ejemplos/brisa.mp4) · [HTML](videos/ejemplos/brisa.html) |
+| [verso](videos/estilos/verso.md) | Cada palabra se mueve como lo que significa | Manifiesto, voz, evento, cultura | [MP4](videos/ejemplos/verso.mp4) · [HTML](videos/ejemplos/verso.html) |
+| [pulso](videos/estilos/pulso.md) | Alterna oscuro y claro, y un círculo se vuelve cada cosa | Explicar un servicio por pasos, 15-40 s | [MP4](videos/ejemplos/pulso.mp4) · [HTML](videos/ejemplos/pulso.html) |
+| [cronica](videos/estilos/cronica.md) | Un mundo por frase (madera, papel, neón) y un «NO» que apaga el color | Contar un hecho real, historia de una marca | [MP4](videos/ejemplos/cronica.mp4) · [HTML](videos/ejemplos/cronica.html) |
 
 <p align="center">
   <a href="videos/ejemplos/monitor.mp4"><img src="./videos/ejemplos/monitor.webp" alt="Monitor: un menú cambia la pantalla de claro a oscuro" height="380"></a>

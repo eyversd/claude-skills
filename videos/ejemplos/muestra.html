@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- Estilo muestra. node render.mjs ejemplos/muestra.html out.mp4 --size 1440x1080 --fps 60 -->
+<html lang="es"><head><meta charset="utf-8"><title>muestra</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=block">
+<style>
+:root { --tinta: #141413; --acento: #1f9d63; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1440px; height: 1080px; overflow: hidden; background: #e6e5e2; font-family: Onest; color: var(--tinta); }
+.pl { position: absolute; inset: 0; } .osc { background: #171716; color: #f4f3f0; } .cla { background: #e9e8e5; } .bos { background: radial-gradient(circle at 30% 20%, #4d7f6b, #16352c 75%); color: #fff; }
+.cam { position: absolute; inset: 0; display: grid; place-items: center; } svg { display: block; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.caja { position: relative; background: #fff; border-radius: 44px; box-shadow: 0 30px 80px #0000001f; color: var(--tinta); }
+#env { width: 900px; height: 190px; border-radius: 95px; font: 500 54px/190px Onest; text-align: center; overflow: hidden; } #env .p { position: absolute; left: 16px; top: 16px; width: 158px; height: 158px; border-radius: 80px; } #env svg { width: 66px; margin: 46px; position: absolute; } #env .r { position: absolute; inset: 0; background: var(--acento); color: #fff; }
+#num { display: flex; font: 700 330px/1 Onest; letter-spacing: -.05em; } #num div { height: 1em; overflow: hidden; } #num span { display: block; height: 1em; } #num + p { position: absolute; top: 730px; font: 400 42px Onest; opacity: .6; }
+#graf { width: 820px; height: 560px; position: relative; transform-style: preserve-3d; } #graf .piso { position: absolute; inset: 0; border-radius: 40px; background: #fff; } #graf .b { position: absolute; bottom: 70px; width: 84px; transform-style: preserve-3d; } #graf .b i { position: absolute; inset: 0; border-radius: 14px; background: #a9dcc3; } #graf .b:last-child i { background: var(--acento); }
+#msj { width: 1000px; height: 200px; } #msj .f { position: absolute; inset: 0; border-radius: 44px; background: #fff; padding: 44px 60px 0 190px; font: 500 44px/1.3 Onest; } #msj .f span { display: block; font-weight: 400; font-size: 36px; opacity: .55; } #msj .f b { position: absolute; left: 40px; top: 44px; width: 112px; height: 112px; border-radius: 50%; background: linear-gradient(140deg, #f3b562, #d9622b); } #msj .v { position: absolute; inset: 3px; border-radius: 44px; background: var(--acento); color: #fff; } #msj .v svg { position: absolute; right: 66px; top: 62px; width: 74px; }
+#men { width: 560px; padding: 22px; font: 500 46px/100px Onest; transform-origin: 50% 0; } #men div { position: relative; padding-left: 116px; height: 100px; } #men svg { position: absolute; left: 34px; top: 26px; width: 48px; } #men > i { position: absolute; left: 22px; right: 22px; top: 22px; height: 100px; border-radius: 26px; background: #ecebe7; }
+#car { position: relative; width: 620px; height: 440px; top: 60px; perspective: 1400px; } #car > * { position: absolute; } .at { inset: 0; border-radius: 44px; background: #d99a2b; } .at::before { content: ''; position: absolute; left: 0; top: -46px; width: 250px; height: 90px; border-radius: 36px 36px 0 0; background: #d99a2b; } .hoja { left: 90px; width: 440px; height: 360px; border-radius: 26px; background: #fffdf8; padding: 40px; } .hoja i { display: block; height: 18px; border-radius: 9px; background: #ddd8cd; margin-bottom: 22px; } .de { inset: 70px 0 0; border-radius: 44px; background: linear-gradient(#f7c65b, #efb03a); transform-origin: 50% 100%; }
+#lup { font: 700 150px/1.15 Onest; letter-spacing: -.04em; text-align: center; white-space: nowrap; color: #b9b6af; position: relative; } #lupa { position: absolute; left: 0; top: 0; width: 330px; height: 330px; border-radius: 50%; overflow: hidden; background: #fff; box-shadow: 0 24px 60px #0003; } #lupa div { position: absolute; left: 0; top: 0; color: var(--acento); transform-origin: 0 0; }
+#rue { width: 720px; height: 560px; overflow: hidden; background: #232321; color: #fff; position: relative; border-radius: 60px; } #rue .s { position: absolute; left: 34px; right: 34px; top: 215px; height: 130px; border-radius: 36px; background: #ffffff1c; } #rue .c { position: absolute; width: 50%; text-align: center; font: 500 92px/130px Onest; } #rue .c div { position: absolute; width: 100%; }
+#fin { background: #f1f0ed; } .logo { position: absolute; left: 150px; top: 285px; font: 800 290px/.9 Onest; letter-spacing: -.065em; white-space: nowrap; } #vid { position: absolute; left: 0; top: 0; width: 330px; height: 330px; border-radius: 96px; overflow: hidden; background: #f7f6f4; box-shadow: 0 40px 80px #0003; } #vid .logo { left: 0; top: 0; mix-blend-mode: multiply; transform-origin: 0 0; } #vid::after { content: ''; position: absolute; inset: 0; border-radius: 96px; box-shadow: inset 0 0 0 3px #fff, inset 0 0 44px #00000026; } #cur { position: absolute; left: 0; top: 0; width: 84px; fill: var(--tinta); stroke: #fff; stroke-width: 1.6; }
+</style></head><body>
+<div class="pl cla"><div class="cam"><div class="caja" id="env">Desliza para enviar<div class="r">Enviado</div><div class="p"><svg viewBox="0 0 24 24" class="x1"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" class="x2"><path d="M5 13l5 5L20 7"/></svg></div></div></div></div>
+<div class="pl osc"><div class="cam"><div id="num"></div><p>kilómetros esta semana</p></div></div>
+<div class="pl cla"><div class="cam" style="perspective:1800px"><div id="graf"><div class="piso"></div></div></div></div>
+<div class="pl bos"><div class="cam"><div id="msj" class="caja"><div class="v"><svg viewBox="0 0 24 24"><path d="M5 13l5 5L20 7"/></svg></div><div class="f"><b></b>La mesa ya está lista<span>Te guardamos la del patio</span></div></div></div></div>
+<div class="pl cla"><div class="cam"><div id="men" class="caja"><i></i><div><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg>Editar</div><div><svg viewBox="0 0 24 24"><path d="M8 8h12v12H8zM4 16V4h12"/></svg>Duplicar</div><div><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 14v6h14v-6"/></svg>Compartir</div><div><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Eliminar</div></div></div></div>
+<div class="pl osc"><div class="cam"><div id="car"><div class="at"></div><div class="hoja"><i></i><i style="width:70%"></i><i style="width:85%"></i></div><div class="hoja"><i style="width:60%"></i><i></i><i style="width:75%"></i></div><div class="hoja"><i></i><i style="width:80%"></i><i style="width:50%"></i></div><div class="de"></div></div></div></div>
+<div class="pl cla"><div class="cam"><div id="lup">los detalles<br>se notan<div id="lupa"><div>los detalles<br>se notan</div></div></div></div></div>
+<div class="pl osc"><div class="cam"><div id="rue"><div class="s"></div><div class="c" style="left:0"></div><div class="c" style="left:50%"></div></div></div></div>
+<div class="pl" id="fin"><div class="logo">buenos<br>gestos</div><div id="vid"><div class="logo" style="color:#00d5ff">buenos<br>gestos</div><div class="logo" style="color:#ff2fa8">buenos<br>gestos</div><div class="logo" style="color:#ffe100">buenos<br>gestos</div></div><svg id="cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-3 6z"/></svg></div>
+<script src="../base.js"></script>
+<script>
+const CORTES = [0, 1, 1.75, 2.65, 3.6, 4.45, 5.3, 6.3, 7.1], META = [3, 8, 4], ALT = [150, 230, 190, 280, 340, 250];
+$('#num').innerHTML = META.map((_, i) => (i === 2 ? '<b>,</b>' : '') + `<div>${Array.from({ length: 21 }, (_, j) => `<span>${j % 10}</span>`).join('')}</div>`).join('');
+$('#graf').insertAdjacentHTML('beforeend', ALT.map((h, i) => `<div class="b" style="left:${72 + i * 120}px">${Array.from({ length: 9 }, (_, z) => `<i style="transform:translateZ(${z * 7}px);filter:brightness(${z === 8 ? 1 : .8})"></i>`).join('')}</div>`).join(''));
+$$('#rue .c').forEach((c, k) => { c.innerHTML = Array.from({ length: 24 }, (_, j) => `<div style="top:${215 + (j - 12) * 130}px">${String(k ? (j * 5) % 60 : j % 24).padStart(2, '0')}</div>`).join(''); });
+
+// Un plano por microinteracción. l: segundos desde el corte; varias empiezan con l negativo, o sea ya en marcha.
+const PLANOS = [
+  (l) => { const k = curva(.5, 0, .1, 1)(P(l, .08, .5)), ok = P(l, .55, .08); pon('#env .p', { transform: `translateX(${k * 710}px)`, background: tinte('#141413', '#fff', ok), color: ok > .5 ? '#1f9d63' : '#fff' }); pon('#env .r', { clipPath: `inset(0 ${100 - k * 100}% 0 0)` }); pon('.x1', { opacity: 1 - ok }); pon('.x2', { opacity: ok, transform: `scale(${muelle(l - .55, 1.8, 8)})` }); },
+  (l) => $$('#num div').forEach((d, i) => { const k = sale(P(l, -.12 + i * .04, .5)); d.style.filter = k < .9 ? `blur(${(1 - k) * 7}px)` : 'none'; $$('span', d).forEach((e) => { e.style.transform = `translateY(${-k * (META[i] + 10) * 100}%)`; }); }),
+  (l) => { const k = curva(.6, 0, .1, 1)(P(l, .12, .7)); pon('#graf', { transform: `rotateX(${k * 52}deg) rotateZ(${k * -32}deg)` }); $$('#graf .b').forEach((b, i) => pon(b, { transform: `scaleZ(${.01 + k * 1.3})`, height: ALT[i] * sale(P(l, -.15 + i * .03, .45)) + 'px' })); },
+  (l) => { pon('#msj .f', { transform: `translateX(${-220 * mueve(P(l, .05, .35)) * (1 - muelle(l - .58, 1.2, 8))}px)` }); pon('#msj .v svg', { transform: `scale(${muelle(l - .25, 1.8, 8)})` }); },
+  (l) => { pon('#men', { transform: `scale(${lerp(.6, 1, muelle(l + .08, 1.1, 10))})` }); $$('#men div').forEach((d, i) => { d.style.opacity = P(l, i * .04, .12); }); pon('#men > i', { transform: `translateY(${100 * (mueve(P(l, .25, .18)) + mueve(P(l, .5, .18)))}px)` }); },
+  (l) => { pon('.de', { transform: `rotateX(${-38 * muelle(l - .05, 1, 7)}deg)` }); $$('.hoja').forEach((h, i) => { const q = muelle(l - .1 - i * .06, 1.1, 7); h.style.transform = `translateY(${30 - q * (190 - i * 20)}px) translateX(${(i - 1) * 110 * q}px) rotate(${(i - 1) * 11 * q}deg)`; }); },
+  (l) => { const k = mueve(P(l, 0, .95)), x = lerp(-20, 520, k), y = 10 - Math.sin(k * Math.PI) * 40, e = 1.4; pon('#lupa', { transform: `translate(${x}px, ${y}px)` }); pon('#lupa div', { width: $('#lup').offsetWidth + 'px', transform: `translate(${165 - (x + 165) * e}px, ${165 - (y + 165) * e}px) scale(${e})` }); },
+  (l) => $$('#rue .c').forEach((c, k) => { const p = (k ? 6 : -3) + (k ? -9 : 10) * sale(P(l, -.05 + k * .06, .7)); $$('div', c).forEach((d, j) => { const a = Math.abs(j - 12 + p); pon(d, { transform: `translateY(${p * 130}px) scale(${1 - Math.min(.35, a * .14)})`, opacity: clamp(1 - a * .42) }); }); }),
+  (l) => { // ficha de vidrio: el logo otra vez, ampliado y con los tres colores separados según la velocidad
+    const k = mueve(P(l, .35, 1.75)), v = Math.sin(k * Math.PI), x = lerp(1060, 110, k), y = lerp(690, 250, k) + v * 210, e = 1.22;
+    pon('#vid', { transform: `translate(${x}px, ${y}px)` });
+    $$('#vid .logo').forEach((g, i) => { const d = (i - 1) * (5 + v * 13); pon(g, { transform: `translate(${165 - (x + 15) * e + d}px, ${165 - (y - 120) * e + d * .4}px) scale(${e})` }); });
+    pon('#cur', { transform: `translate(${x + 235}px, ${y + 240}px) scale(${1 - .12 * P(l, .25, .1) + .12 * P(l, 2.1, .12)})` });
+  },
+];
+window.DUR = 10;
+window.EVENTS = CORTES.slice(1).map((t) => ({ name: 'corte', t }));
+window.render = (t) => {
+  const n = CORTES.findLastIndex((c) => t >= c), l = t - CORTES[n];
+  $$('.pl').forEach((p, i) => { p.style.display = i === n ? 'block' : 'none'; });
+  const cam = $('.cam', $$('.pl')[n]); if (cam) cam.style.scale = 1.24 + l * .06;   // deriva lenta, siempre hacia dentro
+  PLANOS[n](l);
+};
+window.listo = Promise.all(['400', '500', '700', '800'].map((p) => document.fonts.load(p + ' 46px Onest')).concat(document.fonts.ready));
+</script></body></html>
