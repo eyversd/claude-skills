@@ -144,3 +144,7 @@ Then: "Pick a set (or ask for parts of different sets). I'll build the guideline
 
 ## Full manual
 For complete brand documentation (all logo forms, icons, illustrations, patterns, photography, applications): `references/full-manual.md`.
+
+## See also
+
+If installed: `disenar-apps` applies the chosen set to a whole app; `ui-ux-pro-max` (third-party) has searchable palettes and font pairings by product type, as starting points only: the measurements here still decide.

@@ -464,3 +464,7 @@ Write the review in the language the user writes in. This file stays in English 
   fixes would leave the design indistinguishable from a template, you have gone too far.
 - **Quote briefly.** Quote Apple's text in fewer than 15 words per quote, and paraphrase the rest. Do not paste whole passages from `references/hig/` into an answer; cite the file and heading instead.
 - **Name the source class.** When you repeat a number from `references/tokens.md`, say whether it is Apple text, computed, a skill suggestion, or not verifiable here.
+
+## See also
+
+Third-party skills, if installed: `apple-design` (fluid motion and materials on the web), `gestures` (drag, swipe, sheets), `write-swift` (Swift code). This skill stays the source for the HIG itself.

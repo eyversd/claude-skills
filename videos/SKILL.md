@@ -166,3 +166,7 @@ Se copia el **lenguaje** (ritmo, curvas, encuadre), no el contenido: ni logos, n
 
 Antes, la lista de [entrega](edicion/entrega.md). MP4 sin audio salvo que lo pidan (`--audio`, solo música con licencia), `.srt` si alguien habla, póster `.webp` y la fuente HTML junto
 al video. GitHub no reproduce MP4 dentro de un README: enlaza el póster al archivo o usa un WebP animado corto.
+
+## Ver también
+
+Si está instalada (es de terceros): `mengto`, recetas con código para escenas 3D, ilustración animada y videos de proceso. `animation-vocabulary` da el nombre exacto de un movimiento descrito con palabras.

@@ -119,3 +119,13 @@ Cuando un proyecto se aleje de todos, o el usuario adjunte una referencia que no
 5. Suma su fila en la sección 1 y su nombre a la descripción de arriba.
 
 De una referencia ajena se toma el lenguaje (proporción, ritmo, color), nunca el logo, las imágenes ni los textos.
+
+## Ver también
+
+Si están instaladas (son de terceros), afinan un punto concreto; el estilo elegido aquí manda:
+
+- `ui-ux-pro-max`: buscar paletas, tipografías, gráficas y reglas de uso por tipo de producto.
+- `impeccable`: criticar, auditar o pulir una pantalla ya hecha.
+- `emil-design-eng`, `animate`, `choreograph`: detalle de componentes y movimiento.
+- `break-ui`, `fix-layout-shift`, `mobile-native`: datos extremos, saltos de contenido y sensación de app en el teléfono.
+- `mengto`: una técnica visual concreta (3D, shader, vidrio, partículas).

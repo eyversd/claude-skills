@@ -118,6 +118,8 @@ Reemplaza las skills que tengan el mismo nombre. Para una sola, copia su carpeta
 - **`voces`**: necesita Node 22+, ffmpeg y tu clave en la variable `ELEVENLABS_API_KEY`. Nunca la escribas en un archivo.
 - **`reanimate`**: necesita Node 24.2+, Chrome y ffmpeg. Una vez: `cd ~/.claude/skills/reanimate/scripts && npm run preparar`.
 
+Algunas skills mencionan otras que uso y no escribí. Son opcionales y no están copiadas aquí: [impeccable](https://github.com/pbakaus/impeccable), [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [Emil Kowalski](https://github.com/emilkowalski/skills), [Meng To](https://github.com/MengTo/Skills).
+
 ## Cómo se usan
 
 Claude las activa solo según lo que pidas. También puedes llamarlas por su nombre con `/`.
