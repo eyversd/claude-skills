@@ -1,0 +1,165 @@
+{
+ "monad": {
+  "estilo": "monolito",
+  "logo": "monad/marca/logo/imagotipo-negativo.svg",
+  "textos": {
+   "en": [
+    "Every attempt, judged right.",
+    "Strength and nutrition coaching for coaches and the athletes they train."
+   ],
+   "es": [
+    "Cada intento, bien juzgado.",
+    "Coaching de fuerza y nutrición para entrenadores y los atletas que entrenan."
+   ],
+   "zh": [
+    "每一次试举，都判得准确。",
+    "为教练和他们训练的运动员打造的力量与营养指导平台。"
+   ]
+  }
+ },
+ "rostra-pro": {
+  "estilo": "obsidiana",
+  "logo": "rostra-pro/marca/logo/imagotipo-negativo.svg",
+  "textos": {
+   "en": [
+    "Your face is the key.",
+    "Face access control for your gym's turnstile: it opens when the membership is paid up."
+   ],
+   "es": [
+    "Tu rostro es la llave.",
+    "Control de acceso facial para el torniquete de tu gimnasio: abre si el plan está al día."
+   ],
+   "zh": [
+    "你的脸就是钥匙。",
+    "为健身房闸机打造的人脸门禁：会员费有效才开门。"
+   ]
+  }
+ },
+ "media-downloader": {
+  "estilo": "editorial",
+  "logo": "media-downloader/marca/logo/imagotipo.svg",
+  "alto": 40,
+  "textos": {
+   "en": [
+    "Everything you see, downloaded.",
+    "Images, GIFs and videos from any web page, starting with what is open on screen."
+   ],
+   "es": [
+    "Todo lo que ves, descargado.",
+    "Imágenes, GIF y vídeos de cualquier web, empezando por lo que tienes abierto en pantalla."
+   ],
+   "zh": [
+    "看到的一切，直接下载。",
+    "任意网页上的图片、GIF 和视频，先从屏幕上打开的内容开始。"
+   ]
+  }
+ },
+ "YouTube2MD": {
+  "estilo": "abisal",
+  "logo": "YouTube2MD/marca/logo/imagotipo-negativo.svg",
+  "textos": {
+   "en": [
+    "Your videos and reels, ready for your RAG.",
+    "YouTube, Instagram, TikTok and Facebook to Markdown, CSV or Excel, processed entirely on your machine."
+   ],
+   "es": [
+    "Tus vídeos y reels, listos para tu RAG.",
+    "De YouTube, Instagram, TikTok y Facebook a Markdown, CSV o Excel, procesado por completo en tu equipo."
+   ],
+   "zh": [
+    "你的视频和短片，随时可用于 RAG。",
+    "将 YouTube、Instagram、TikTok 和 Facebook 导出为 Markdown、CSV 或 Excel，全程在你的电脑上处理。"
+   ]
+  }
+ },
+ "eyversd.github.io": {
+  "estilo": "suizo",
+  "logo": "eyversd.github.io/marca/logo/imagotipo.svg",
+  "textos": {
+   "en": [
+    "Personal portfolio of a design-driven software engineer.",
+    "Selected work, profile, credentials and contact. eyver.my"
+   ],
+   "es": [
+    "Portafolio de un ingeniero de software centrado en el diseño.",
+    "Trabajos seleccionados, perfil, credenciales y contacto. eyver.my"
+   ],
+   "zh": [
+    "一位注重设计的软件工程师的个人作品集。",
+    "精选作品、个人资料、证书和联系方式。eyver.my"
+   ]
+  }
+ },
+ "eyversd": {
+  "estilo": "suizo",
+  "logo": "eyversd.github.io/marca/logo/imagotipo.svg",
+  "textos": {
+   "en": [
+    "Frontend engineer. Open source contributor.",
+    "Performance, accessibility and design systems. eyver.my"
+   ],
+   "es": [
+    "Ingeniero frontend. Código abierto.",
+    "Rendimiento, accesibilidad y sistemas de diseño. eyver.my"
+   ],
+   "zh": [
+    "前端工程师。开源贡献者。",
+    "性能、无障碍与设计系统。eyver.my"
+   ]
+  }
+ },
+ "apple-rebuilt": {
+  "estilo": "tira",
+  "logo": "apple-rebuilt/marca/logo/imagotipo.svg",
+  "textos": {
+   "en": [
+    "Every page. Every scroll. Every pixel.",
+    "A recreation of apple.com written from scratch in React and TypeScript."
+   ],
+   "es": [
+    "Cada página. Cada scroll. Cada píxel.",
+    "Una recreación de apple.com escrita desde cero con React y TypeScript."
+   ],
+   "fr": [
+    "Chaque page. Chaque défilement. Chaque pixel.",
+    "Une recréation fidèle d’apple.com, conçue de zéro avec React."
+   ],
+   "zh": [
+    "每一页。每一次滚动。每一个像素。",
+    "用 React 和 TypeScript 从零重建的 apple.com。"
+   ]
+  }
+ },
+ "skills": {
+  "estilo": "noche",
+  "marca": "claude-skills",
+  "cartas": [
+   "memoria",
+   "voces",
+   "marca",
+   "videos",
+   "diseño"
+  ],
+  "textos": {
+   "en": [
+    "So a new app never comes out plain.",
+    "The Claude Code skills I use to design, animate and document my projects."
+   ],
+   "es": [
+    "Para que una app nueva nunca salga simple.",
+    "Las skills de Claude Code con las que diseño, animo y documento mis proyectos."
+   ]
+  }
+ },
+ "sonidos-privados": {
+  "estilo": "monolito",
+  "escena": "ondas",
+  "marca": "Sonidos privados",
+  "textos": {
+   "en": [
+    "Sound effects for @eyversd videos.",
+    "Private library. Use in videos only; do not redistribute."
+   ]
+  }
+ }
+}
