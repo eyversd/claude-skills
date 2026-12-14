@@ -1,4 +1,6 @@
-<h1 align="center">claude-skills</h1>
+<p align="center">
+  <img src="./.github/banner-es.png" alt="claude-skills" width="100%">
+</p>
 
 <p align="center">
   <b>Las skills de Claude Code con las que diseño, animo y documento mis proyectos.</b><br>
