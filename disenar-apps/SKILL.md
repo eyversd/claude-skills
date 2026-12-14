@@ -43,6 +43,11 @@ Los seis ejemplos resuelven el mismo encargo (una app para reservar canchas) par
 2. **Tokens**: 4-6 colores con contraste medido en claro y oscuro, una familia tipográfica servida con la app, la escala de espacio.
 3. **Pantallas reales**: móvil y escritorio son dos composiciones, no una estirada.
 
+### Direcciones
+
+Rutas limpias desde el primer archivo: `/inicio`, `/productos`, `/demo`. Nunca `.html`, `#` ni `?` a la vista.
+Reescritura en el hosting, recursos con ruta absoluta (`/app.js`), History API, y lo mismo en el servidor local y el service worker. Abrir y recargar cualquier ruta debe funcionar; si había direcciones publicadas, las viejas llevan a las nuevas.
+
 ### Espacio
 
 Lo que más delata una app simple es que todo está a la misma distancia. Escala: 4, 8, 12, 16, 24, 32, 48, 64, 96.
@@ -96,6 +101,7 @@ Nunca guardes claves en claro (PBKDF2, Argon2 o el proveedor). Si el acceso es s
 
 - [ ] Capturas en móvil (390) y escritorio (1280), claro y oscuro, **miradas**.
 - [ ] Contraste 4,5:1: `node ~/.claude/skills/diseno-apple/scripts/contrast.mjs --fg "#hex" --bg "#hex"`.
+- [ ] Direcciones limpias: cada ruta abre directa, recarga y responde al botón atrás.
 - [ ] Teclado, foco visible, movimiento reducido, sin errores en consola.
 - [ ] Estados vacío, error y carga diseñados.
 - [ ] Quitar un adorno.

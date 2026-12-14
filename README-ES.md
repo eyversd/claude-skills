@@ -27,7 +27,7 @@ Una skill es una carpeta con un `SKILL.md`: instrucciones que Claude lee solo cu
 
 | Skill | Qué hace |
 |---|---|
-| [`disenar-apps`](disenar-apps/SKILL.md) | Crea y rediseña apps y webs: espacio, movimiento, portada, acceso, lista de entrega y seis estilos |
+| [`disenar-apps`](disenar-apps/SKILL.md) | Crea y rediseña apps y webs: direcciones limpias, espacio, movimiento, portada, acceso, lista de entrega y seis estilos |
 | [`diseno-apple`](diseno-apple/SKILL.md) | Revisa y crea interfaces con las Human Interface Guidelines de Apple. Le sumé [`web-motion.md`](diseno-apple/references/web-motion.md): espacio, curvas y escenas para la web |
 | [`marca`](marca/SKILL.md) | Logo, tipografía y paleta juntos y medidos, con manual de marca. Le sumé [campañas](marca/references/creative-direction.md) y [percepción y dirección de arte](marca/references/perception.md) |
 
