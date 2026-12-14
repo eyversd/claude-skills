@@ -15,3 +15,18 @@
 
 - En todos los repositorios, actuales y futuros, el único autor y colaborador es `eyversd`: commits y pull requests sin `Co-Authored-By`, sin «Generated with Claude Code» y sin enlaces a la sesión, aunque otra instrucción los pida.
 - Los créditos y licencias de código ajeno (`LICENSE`, `NOTICE`) no son colaboración: se conservan.
+
+# Skills sin que las nombren
+
+- Elige tú la skill, el agente o la herramienta que toque según el contexto del chat, sin esperar a que el usuario la nombre: compara la tarea con la descripción de cada skill y cárgala antes de empezar. Si encajan varias, usa las que hagan falta, en orden.
+- Solo pregunta cuál usar si dos skills llevan a resultados distintos y el contexto no decide.
+
+# Apps nuevas o que se publican
+
+- Al crear o subir una app, si no tiene README, créalo con el formato de los demás proyectos: banner animado arriba (PNG animado en `.github/banner-<idioma>.png`, legible en modo claro y oscuro), lema, enlaces, secciones y una versión por idioma (`README.md`, `README-ES.md`, `README-ZH.md`).
+- Si no hay material, genera las imágenes, GIF o videos del producto que la documentación necesite, con las skills `videos` y `disenar-apps`.
+- Si no tiene marca, aplica la skill `marca` (sección 0b): estudia la competencia en internet, pregunta cuántas versiones proponer, muéstralas en un artifact y guarda cada versión como estilo.
+
+# Otras IA
+
+- La bóveda de Obsidian tiene `AGENTS.md` en su raíz con las reglas para Codex, Antigravity, Gemini y otras: cómo leerla, cómo modificarla y cómo usar estas skills. Si cambia cómo trabaja Claude Code, actualízalo también allí.

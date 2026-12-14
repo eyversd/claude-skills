@@ -31,7 +31,7 @@ A skill is a folder with a `SKILL.md`: instructions Claude reads only when the t
 |---|---|
 | [`disenar-apps`](disenar-apps/SKILL.md) | Creates and redesigns apps and sites: clean URLs, spacing, motion, landing page, sign-in, a delivery checklist and six styles |
 | [`diseno-apple`](diseno-apple/SKILL.md) | Reviews and builds interfaces with Apple's Human Interface Guidelines. I added [`web-motion.md`](diseno-apple/references/web-motion.md): spacing, curves and scenes for the web |
-| [`marca`](marca/SKILL.md) | Logo, type and palette built together and measured, with a brand manual. I added [campaigns](marca/references/creative-direction.md) and [perception and art direction](marca/references/perception.md), [sources](marca/references/fuentes.md) and the [order of a full project](marca/references/proyecto-completo.md) |
+| [`marca`](marca/SKILL.md) | Logo, type and palette built together and measured, with a brand manual. I added [campaigns](marca/references/creative-direction.md) and [perception and art direction](marca/references/perception.md), [sources](marca/references/fuentes.md) and the [order of a full project](marca/references/proyecto-completo.md) For an app with no brand, it studies competitors online, asks how many versions to show, presents them in an artifact and saves each one as a style. |
 
 ### Styles
 
@@ -50,7 +50,7 @@ The six styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a guide
 
 | Skill | What it does |
 |---|---|
-| [`videos`](videos/SKILL.md) | Product videos in MP4 from an HTML page that draws every second, in twenty-four [styles](videos/estilos). Each one documents its timings, values, how to build it and mistakes to avoid. It also [edits](videos/edicion/montaje.md) recorded or AI shots, picks the [music](videos/edicion/musica.md) and [mixes](videos/edicion/entrega.md) |
+| [`videos`](videos/SKILL.md) | Product videos in MP4 from an HTML page that draws every second, in twenty-four [styles](videos/estilos). Each one documents its timings, values, how to build it and mistakes to avoid. It also [edits](videos/edicion/montaje.md) recorded or AI shots, picks the [music](videos/edicion/musica.md) and [mixes](videos/edicion/entrega.md) It also makes the [animated README banner](videos/banner-readme/LEEME.md), one PNG per language that reads in light and dark mode. |
 | [`voces`](voces/SKILL.md) | Voiceover or dialogue with ElevenLabs from a single script file: checks timings, generates takes, confirms they say what was written and delivers the track with subtitles. Spends no credits without `--gasta` |
 | [`reanimate`](reanimate/SKILL.md) | Measures and rebuilds animations from a website or a video of any length, then compares the clone frame by frame. Reads the code with REA and writes down what it [learns](reanimate/aprendido.md) |
 | [`real-sfx`](real-sfx/SKILL.md) | Places real recorded sound effects on the exact frame of a video (HyperFrames, screen recordings, any MP4), mixes them and scores the result |
@@ -93,7 +93,7 @@ The six styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a guide
 
 | Skill | What it does |
 |---|---|
-| [`memoria`](memoria/SKILL.md) | Keeps errors, decisions and patterns in an Obsidian vault, as linked 3-line notes |
+| [`memoria`](memoria/SKILL.md) | Keeps errors, decisions and patterns in an Obsidian vault, as linked 3-line notes. Each note records which AI last edited it, and [AGENTS.md](memoria/AGENTS.md) tells Codex, Antigravity, Gemini and others how to read and change the vault and use these skills |
 | [`tareas`](tareas/SKILL.md) | Prepares coursework in Word, Excel or PDF from the instructions in a folder |
 | [`descargar`](descargar/SKILL.md) | Downloads videos, audio, photos or files from one or several links |
 

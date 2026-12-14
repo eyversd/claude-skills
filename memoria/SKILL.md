@@ -30,6 +30,12 @@ Antes de trabajar en un proyecto, o si el usuario nombra algo que no está en la
 `Proyectos/` sin que te lo pidan. Al cambiar algo que otra sesión necesitará (nombre, ruta, dirección, identidad,
 pendiente), actualiza la nota en silencio; si el proyecto no tiene nota, créala.
 
+## Quién editó
+
+Cada nota que crees o cambies lleva `editado_por` (`claude-code`, `codex`, `antigravity`, `gemini`, `eyversd` si fue a mano)
+y `editado` (fecha) en el encabezado. Otras IA usan la bóveda con las reglas de `AGENTS.md`, en su raíz: si cambias
+cómo funciona la memoria, cámbialo también allí.
+
 ## Qué guardar
 
 Las cuatro deben cumplirse: **no obvio** (costó averiguarlo), **reutilizable** (sirve otro día), **específico**
@@ -56,6 +62,8 @@ git o la documentación oficial. Las preferencias del usuario van a la memoria p
    tags: [error, windows, git]
    visto: 1
    fecha: 2026-01-31
+   editado_por: claude-code
+   editado: 2026-01-31
    ---
    **Causa:** una línea.
    **Solución:** una línea, con el comando o el valor exacto.

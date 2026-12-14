@@ -29,6 +29,19 @@ hands production over: shots, editing, music and mix to `videos`; casting, voice
 When a job needs more than one, follow `references/proyecto-completo.md`. A single video or a single voiceover does not
 need a brand project first.
 
+## 0b. A project with no brand (new app, or one being published)
+
+When an app or site is created or published and has no logo, palette or type of its own, start this skill without
+being asked:
+1. **Study the competition online** before drawing anything: search the web for 3–5 direct competitors, look at their
+   sites, and note what they share and where they are weak. The sets must match or beat them, and say how (§5).
+2. **Ask how many versions** to make (2, 3 by default, or 4) in the intake message (§1), never pick the number alone.
+3. **Show the sets as an artifact** (a page with one identity card per set, side by side) and give its link; also keep
+   `board.png` as below.
+4. **Save every set as a style**, chosen or not: one folder per set in `disenar-apps/referencias/<name>/` following that
+   skill's §4 (guide, example, capture), so later projects can reuse it. Mark in its `guia.md` which project it came
+   from and whether it was the one picked.
+
 ## 1. Intake: one message, only what blocks you
 
 Ask in one message (skip what the user or their site already answered):
