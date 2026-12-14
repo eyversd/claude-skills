@@ -29,7 +29,7 @@ A skill is a folder with a `SKILL.md`: instructions Claude reads only when the t
 |---|---|
 | [`disenar-apps`](disenar-apps/SKILL.md) | Creates and redesigns apps and sites: clean URLs, spacing, motion, landing page, sign-in, a delivery checklist and six styles |
 | [`diseno-apple`](diseno-apple/SKILL.md) | Reviews and builds interfaces with Apple's Human Interface Guidelines. I added [`web-motion.md`](diseno-apple/references/web-motion.md): spacing, curves and scenes for the web |
-| [`marca`](marca/SKILL.md) | Logo, type and palette built together and measured, with a brand manual. I added [campaigns](marca/references/creative-direction.md) and [perception and art direction](marca/references/perception.md) |
+| [`marca`](marca/SKILL.md) | Logo, type and palette built together and measured, with a brand manual. I added [campaigns](marca/references/creative-direction.md) and [perception and art direction](marca/references/perception.md), [sources](marca/references/fuentes.md) and the [order of a full project](marca/references/proyecto-completo.md) |
 
 ### Styles
 
@@ -48,7 +48,8 @@ The six styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a guide
 
 | Skill | What it does |
 |---|---|
-| [`videos`](videos/SKILL.md) | Product videos in MP4 from an HTML page that draws every second, in fourteen [styles](videos/estilos). Each one documents its timings, values, how to build it and mistakes to avoid |
+| [`videos`](videos/SKILL.md) | Product videos in MP4 from an HTML page that draws every second, in fourteen [styles](videos/estilos). Each one documents its timings, values, how to build it and mistakes to avoid. It also [edits](videos/edicion/montaje.md) recorded or AI shots, picks the [music](videos/edicion/musica.md) and [mixes](videos/edicion/entrega.md) |
+| [`voces`](voces/SKILL.md) | Voiceover or dialogue with ElevenLabs from a single script file: checks timings, generates takes, confirms they say what was written and delivers the track with subtitles. Spends no credits without `--gasta` |
 | [`reanimate`](reanimate/SKILL.md) | Measures and rebuilds animations from a website or a video of any length, then compares the clone frame by frame. Reads the code with REA and writes down what it [learns](reanimate/aprendido.md) |
 
 <p align="center">
@@ -104,6 +105,7 @@ This replaces skills with the same name. For just one, copy its folder into `~/.
 - **[`CLAUDE.md`](CLAUDE.md)**: my global rules. Copy the parts you want into `~/.claude/CLAUDE.md`.
 - **`descargar`**: needs `python -m pip install --user yt-dlp gallery-dl` and ffmpeg.
 - **`videos`**: needs Node 22+, Chrome and ffmpeg.
+- **`voces`**: needs Node 22+, ffmpeg and your key in the `ELEVENLABS_API_KEY` variable. Never write it in a file.
 - **`reanimate`**: needs Node 24.2+, Chrome and ffmpeg. Once: `cd ~/.claude/skills/reanimate/scripts && npm run preparar`.
 
 ## How to use them
@@ -119,6 +121,8 @@ Claude picks them up from what you ask. You can also call one by name with `/`.
 | "Make a loop of the theme switch" | `videos`, monitor style |
 | "Make a video like this one", with the MP4 attached | `videos`: measures it, saves the style and applies it |
 | "Crea un video motion de mi app" (make a motion video of my app) | `videos`, with the style that fits |
+| "Give it a voice that sounds human" | `voces` |
+| "Plan the launch: brand, video and voiceover" | `marca`, then `videos` and `voces` |
 | "Clona esta animación" (clone this animation) and a link | `reanimate` |
 | "dl" and one or more links | `descargar` |
 
@@ -135,7 +139,7 @@ node videos/render.mjs video.html final.mp4 --lang en --poster final.webp --at 2
 | Folder | Author | License |
 |---|---|---|
 | `diseno-apple` | [Peilin Wu](https://github.com/dickwu/apple-design-skill), with `web-motion.md` by eyversd | MIT, see [LICENSE](diseno-apple/LICENSE) and [NOTICE](diseno-apple/NOTICE.md) |
-| `marca` | Fatih Aydost, with `creative-direction.md` by eyversd | MIT, see [LICENSE](marca/LICENSE) |
+| `marca` | Fatih Aydost, with `creative-direction.md`, `perception.md`, `fuentes.md` and `proyecto-completo.md` by eyversd | MIT, see [LICENSE](marca/LICENSE) |
 | `reanimate` | [Niaz Morshed](https://github.com/NiazMorshed2007/reanimate), adapted and extended by eyversd | MIT, see [LICENSE](reanimate/LICENSE) and [NOTICE](reanimate/NOTICE.md) |
 | `videos/avanzado` | Adapted from the `saas-animation` v2 skill by eyversd | Published with the author's permission. Not covered by the MIT license |
 | Everything else | [eyversd](https://github.com/eyversd) | MIT, see [LICENSE](LICENSE) |

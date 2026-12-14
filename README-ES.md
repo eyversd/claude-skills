@@ -29,7 +29,7 @@ Una skill es una carpeta con un `SKILL.md`: instrucciones que Claude lee solo cu
 |---|---|
 | [`disenar-apps`](disenar-apps/SKILL.md) | Crea y rediseña apps y webs: direcciones limpias, espacio, movimiento, portada, acceso, lista de entrega y seis estilos |
 | [`diseno-apple`](diseno-apple/SKILL.md) | Revisa y crea interfaces con las Human Interface Guidelines de Apple. Le sumé [`web-motion.md`](diseno-apple/references/web-motion.md): espacio, curvas y escenas para la web |
-| [`marca`](marca/SKILL.md) | Logo, tipografía y paleta juntos y medidos, con manual de marca. Le sumé [campañas](marca/references/creative-direction.md) y [percepción y dirección de arte](marca/references/perception.md) |
+| [`marca`](marca/SKILL.md) | Logo, tipografía y paleta juntos y medidos, con manual de marca. Le sumé [campañas](marca/references/creative-direction.md) y [percepción y dirección de arte](marca/references/perception.md), [fuentes](marca/references/fuentes.md) y el [orden de un proyecto completo](marca/references/proyecto-completo.md) |
 
 ### Estilos
 
@@ -48,7 +48,8 @@ Los seis estilos viven en [`disenar-apps`](disenar-apps/SKILL.md). Cada uno tien
 
 | Skill | Qué hace |
 |---|---|
-| [`videos`](videos/SKILL.md) | Videos de producto en MP4 desde un HTML que dibuja cada segundo, en catorce [estilos](videos/estilos). Cada uno documenta tiempos, valores, cómo lograrlo y errores a evitar |
+| [`videos`](videos/SKILL.md) | Videos de producto en MP4 desde un HTML que dibuja cada segundo, en catorce [estilos](videos/estilos). Cada uno documenta tiempos, valores, cómo lograrlo y errores a evitar. También [monta](videos/edicion/montaje.md) planos grabados o de IA, elige la [música](videos/edicion/musica.md) y [mezcla](videos/edicion/entrega.md) |
+| [`voces`](voces/SKILL.md) | Voz en off o diálogo con ElevenLabs desde un solo guion: revisa tiempos, genera tomas, comprueba que digan lo escrito y entrega la pista con subtítulos. No gasta créditos sin `--gasta` |
 | [`reanimate`](reanimate/SKILL.md) | Mide y reconstruye animaciones de una web o de un video de cualquier duración, y compara el clon cuadro a cuadro. Lee el código con REA y anota lo que [aprende](reanimate/aprendido.md) |
 
 <p align="center">
@@ -104,6 +105,7 @@ Reemplaza las skills que tengan el mismo nombre. Para una sola, copia su carpeta
 - **[`CLAUDE.md`](CLAUDE.md)**: mis reglas globales. Copia las que quieras a `~/.claude/CLAUDE.md`.
 - **`descargar`**: necesita `python -m pip install --user yt-dlp gallery-dl` y ffmpeg.
 - **`videos`**: necesita Node 22+, Chrome y ffmpeg.
+- **`voces`**: necesita Node 22+, ffmpeg y tu clave en la variable `ELEVENLABS_API_KEY`. Nunca la escribas en un archivo.
 - **`reanimate`**: necesita Node 24.2+, Chrome y ffmpeg. Una vez: `cd ~/.claude/skills/reanimate/scripts && npm run preparar`.
 
 ## Cómo se usan
@@ -119,6 +121,8 @@ Claude las activa solo según lo que pidas. También puedes llamarlas por su nom
 | «Haz un loop del cambio de tema» | `videos`, estilo monitor |
 | «Haz un video como este» y adjuntas el MP4 | `videos`: lo mide, guarda el estilo y lo aplica |
 | «Crea un video motion de mi app» | `videos`, con el estilo que encaje |
+| «Ponle una voz que suene humana» | `voces` |
+| «Planea el lanzamiento: marca, video y locución» | `marca`, después `videos` y `voces` |
 | «Clona esta animación» y pegas el enlace | `reanimate` |
 | «dl» y uno o varios enlaces | `descargar` |
 
@@ -135,7 +139,7 @@ node videos/render.mjs video.html final.mp4 --lang es --poster final.webp --at 2
 | Carpeta | Autor | Licencia |
 |---|---|---|
 | `diseno-apple` | [Peilin Wu](https://github.com/dickwu/apple-design-skill), con `web-motion.md` de eyversd | MIT, ver [LICENSE](diseno-apple/LICENSE) y [NOTICE](diseno-apple/NOTICE.md) |
-| `marca` | Fatih Aydost, con `creative-direction.md` de eyversd | MIT, ver [LICENSE](marca/LICENSE) |
+| `marca` | Fatih Aydost, con `creative-direction.md`, `perception.md`, `fuentes.md` y `proyecto-completo.md` de eyversd | MIT, ver [LICENSE](marca/LICENSE) |
 | `reanimate` | [Niaz Morshed](https://github.com/NiazMorshed2007/reanimate), adaptada y ampliada por eyversd | MIT, ver [LICENSE](reanimate/LICENSE) y [NOTICE](reanimate/NOTICE.md) |
 | `videos/avanzado` | Adaptado de la skill `saas-animation` v2 por eyversd | Publicado con permiso del autor. No entra en la licencia MIT |
 | El resto | [eyversd](https://github.com/eyversd) | MIT, ver [LICENSE](LICENSE) |

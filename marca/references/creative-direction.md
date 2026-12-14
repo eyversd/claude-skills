@@ -8,7 +8,8 @@ comercial, resonancia humana y retención.
 1. Toma de la marca lo que ya exista y no lo vuelvas a preguntar: `brief.json` (sector, público, atributos,
    competidores), `brand.json` (`essence`, `voice[]`, `photo[]`), el set elegido, el sitio.
 2. En un solo mensaje, pregunta solo lo crítico que falte: qué frustra o da *cringe* al público y qué objetivo de
-   negocio se busca. Suma formato, rostro o fecha únicamente si bloquean.
+   negocio se busca. Suma formato, rostro o fecha únicamente si bloquean. Si habrá piezas de video o audio, pregunta también si
+   van con voz en off, con diálogo creado por IA o combinadas: sin eso no se escriben sus guiones.
 3. Con las respuestas, entrega el sistema completo. Lo que se suponga se marca como supuesto.
 
 Una campaña no necesita logo, tipografía ni paleta nuevos: salta el flujo de sets y usa la identidad que haya.

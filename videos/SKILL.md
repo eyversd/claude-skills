@@ -1,9 +1,25 @@
 ---
 name: videos
-description: Crea videos de producto y marca con motion graphics (MP4) desde HTML animado por tiempo, en uno de catorce estilos, o replica el estilo de un video de referencia que adjunte el usuario y lo guarda como estilo nuevo. Usar con "crea un video motion de X" (un tema o un proyecto), y para promo, teaser, anuncio, demo, loop o presentación en video de una app o marca, para un loop de interfaz (menú, cambio de tema, carrusel de pantallas), para "haz un video como este", para rehacer uno tras un cambio de marca, y para animación SaaS en 3D, toma de producto, personaje o ilustración animada, guion gráfico, efectos de sonido, voz o música de un video, o integrar un anuncio en video grabado.
+description: Crea y edita videos de producto y marca - motion graphics (MP4) desde HTML animado por tiempo, en uno de catorce estilos, y montaje de material grabado o generado con IA (guion, cortes, raccord, diseño sonoro, música, mezcla, subtítulos). También replica el estilo de un video de referencia y lo guarda como estilo nuevo. Usar con "crea un video motion de X" (un tema o un proyecto), y para promo, teaser, anuncio, demo, loop o presentación en video de una app o marca, para un loop de interfaz (menú, cambio de tema, carrusel de pantallas), para "haz un video como este", para rehacer uno tras un cambio de marca, y para animación SaaS en 3D, toma de producto, personaje o ilustración animada, guion gráfico, efectos de sonido o música de un video, integrar un anuncio en video grabado, o "edita este video", "haz el guion de un reel", "que enganche". La voz se hace con `voces`; el concepto de campaña, con `marca`.
 ---
 
-# Motion
+# Videos
+
+## Primero: qué video y con qué voz
+
+**1. Ruta.** Se dibuja en pantalla (interfaz, textos, producto animado) → **motion**, esta página. Ya hay planos, grabados o
+de IA → **edición**, [edicion/montaje.md](edicion/montaje.md). Si mezcla las dos, manda el montaje y el motion entra como un plano más.
+
+**2. Voz.** Antes de escribir guion, escenas o sonido tiene que estar claro si el video lleva **voz en off**, **diálogo creado por
+IA** o una combinación razonada por escena, porque cambia el guion entero. Búscalo en lo que ya dijo el usuario. Si falta,
+detente y pregunta solo eso, en una frase; mientras tanto puedes adelantar concepto, material y estilo.
+- Si pidió el video sin voz, o es un bucle sin guion (monitor, galería, cambio de tema), no preguntes: declara «sin voz» en una línea.
+- Con voz, sigue con la skill `voces`: las dos llenan el mismo `guion.json`, y ella hace casting, tomas y subtítulos.
+
+**3. Límites.** El porqué de la campaña, la oferta y la identidad son de `marca`; quién habla y cómo, de `voces`. Aquí, todo lo que
+se ve, la música y la mezcla. Un proyecto que necesita las tres sigue [proyecto-completo](../marca/references/proyecto-completo.md).
+
+## Motion
 
 Un HTML es todo el video: `render(t)` dibuja el segundo `t`. Sin animaciones CSS ni temporizadores, así cada
 render da los mismos cuadros. Solo necesita Node 22+, Chrome y ffmpeg.
@@ -15,6 +31,7 @@ render da los mismos cuadros. Solo necesita Node 22+, Chrome y ffmpeg.
 | `analizar.mjs` | Mide un video de referencia: duración, cortes, paleta, hojas de contactos |
 | `navegador.mjs` | Chrome sin ventana; sirve también para capturar la app |
 | `avanzado/` | 3D, personajes, Blender, sonido y video grabado. Se abre solo si el video lo pide. Adaptado de la skill `saas-animation` v2, con permiso de su autor y para uso propio: no hacer público sin volver a preguntarle |
+| `edicion/` | Montaje de planos ([montaje](edicion/montaje.md)), música por bloques ([musica](edicion/musica.md)), y mezcla, control y métricas ([entrega](edicion/entrega.md)) con `mezclar.mjs` |
 | `estilos/` | Un archivo por estilo: cuándo usarlo, valores, tiempos y cómo lograrlo |
 | `ejemplos/` | Videos completos y listos para adaptar: nueve HTML, cada uno con su MP4 y su captura |
 
@@ -65,7 +82,9 @@ La plantilla normal basta para casi todo. Sube de nivel solo si la idea lo pide;
 | Ilustraciones o personajes que se mueven | `avanzado/template-2d.html` + `scripts/puppet.js` | [engine-2d-puppet](avanzado/engine-2d-puppet.md) |
 | Producto físico con luz de estudio, silueta | `avanzado/scripts/blender/` (pide Blender) | [blender](avanzado/blender.md) |
 | Terminar dentro de un video grabado | `avanzado/scripts/compose_into_clip.py` | [into-footage](avanzado/into-footage.md) |
-| Efectos, voz o música | `avanzado/scripts/mix.py` | [sound-and-music](avanzado/sound-and-music.md) |
+| Efectos en su instante exacto | `avanzado/scripts/mix.py` | [sound-and-music](avanzado/sound-and-music.md) |
+| Elegir la música | El mapa por bloques | [musica](edicion/musica.md) |
+| Juntar voz, música, ambiente y efectos | `edicion/mezclar.mjs` | [entrega](edicion/entrega.md) |
 
 Antes de diseñar un anuncio lee [style-rules](avanzado/style-rules.md); si algo se ve mal, [pitfalls](avanzado/pitfalls.md).
 Si una regla choca con el estilo elegido, manda el estilo.
@@ -93,7 +112,7 @@ con `PYTHONUTF8=1`. Si falta algo, dilo antes de empezar.
    Otro formato: `--size 1080x1350 --fps 60`. 4K: `--escala 2`, máximo dos a la vez. Fondo transparente: `salida.mov --alfa`.
 8. **Revisa el MP4 final** con `analizar.mjs`, que muestra lo que de verdad quedó. Di qué comprobaste: los cuadros no son la reproducción.
 9. **Sonido, con la imagen ya aprobada.** La página expone `window.EVENTS` (`[{ name, t }]`) hecho con los mismos tiempos;
-   `node render.mjs video.html eventos.json --eventos` lo saca y `mix.py` coloca cada efecto en su momento. No puedes oír la mezcla: dilo.
+   `node render.mjs video.html eventos.json --eventos` lo saca y `mix.py` coloca cada efecto en su momento. Con voz o música, la mezcla final es de `edicion/mezclar.mjs`, que comprueba niveles. No puedes oírla: dilo.
 10. **Notas**: copia la página antes de cada ronda, aplica todas y guarda una versión nueva sin borrar las del usuario.
 
 ## Replicar una referencia
@@ -135,5 +154,5 @@ Se copia el **lenguaje** (ritmo, curvas, encuadre), no el contenido: ni logos, n
 
 ## Entregar
 
-MP4 sin audio salvo que lo pidan (`--audio`, solo música con licencia), póster `.webp` y la fuente HTML junto
+Antes, la lista de [entrega](edicion/entrega.md). MP4 sin audio salvo que lo pidan (`--audio`, solo música con licencia), `.srt` si alguien habla, póster `.webp` y la fuente HTML junto
 al video. GitHub no reproduce MP4 dentro de un README: enlaza el póster al archivo o usa un WebP animado corto.

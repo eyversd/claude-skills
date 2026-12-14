@@ -37,6 +37,8 @@ Rules that kept it tasteful:
   low hit.
 
 ## Voiceover script (for ElevenLabs or a human)
+Casting, direction, models, limits, takes and subtitles live in the `voces` skill: use it. The notes below are only about fitting the words to the picture.
+
 Connecting ElevenLabs to Claude (a connector) beats using its website, because Claude built the video, so it already knows the
 exact length and what's on screen. It can write the words to fit the shots and make the voice in the same chat, instead of the
 user guessing and cutting it up by hand. It uses their ElevenLabs credits, so only generate when they ask. Without the connector, give them the script to paste in.

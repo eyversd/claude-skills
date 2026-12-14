@@ -1,6 +1,6 @@
 ---
 name: marca
-description: Brand identity sets from one brief - logo, typography and colour palette built together, measured (contrast, colour blindness, glyph coverage, font licences, small-size logo renders) and compared side by side as identity cards, shown on the user's own site, then a brand guidelines kit (PDF, logo files, tokens) for the chosen set. Use for a new brand or any part of one (logo, fonts, colours, or a mix), for refreshing an identity, or for critiquing one, even if the user only says "branding". Also for creative direction of a brand - campaigns, concepts, offers, perception, art direction, content strategy, Reels/TikTok and carousel series, founder or personal-brand content ("campaña", "bajada de marca", "estrategia de contenido").
+description: Brand identity sets from one brief - logo, typography and colour palette built together, measured (contrast, colour blindness, glyph coverage, font licences, small-size logo renders) and compared side by side as identity cards, shown on the user's own site, then a brand guidelines kit (PDF, logo files, tokens) for the chosen set. Use for a new brand or any part of one (logo, fonts, colours, or a mix), for refreshing an identity, or for critiquing one, even if the user only says "branding". Also for creative direction of a brand - campaigns, concepts, offers, perception, art direction, content strategy, Reels/TikTok and carousel series, founder or personal-brand content ("campaña", "bajada de marca", "estrategia de contenido"), and for planning a whole project that mixes brand, video and voice. Making the video is `videos`; the voice itself is `voces`.
 license: MIT
 ---
 
@@ -19,6 +19,15 @@ colour, typeface or mark is either measured by a script or labelled as judgement
 Read `references/creative-direction.md` and `references/perception.md` first on every branding, campaign, offer or
 content project: their rules are mandatory, in the order Concept → Form → Perception. For a **campaign, concept or content strategy**, follow its intake and its five-part delivery order, and
 skip §1–§5 unless the user also wants logo, type or colour. §6 always applies.
+
+**Voice gate.** If a campaign includes video or audio pieces, do not write their scripts until the user has said whether
+each carries voiceover (`voz en off`), AI dialogue (`diálogo creado por IA`) or a mix justified per scene. Look in what they
+already said; if it is missing, ask it in the same intake message. Concepts, chapters and hooks can go ahead without it.
+
+**Limits.** This skill decides what the brand stands for, what it promises and how it looks and sounds in principle. It
+hands production over: shots, editing, music and mix to `videos`; casting, voice direction and ElevenLabs to `voces`.
+When a job needs more than one, follow `references/proyecto-completo.md`. A single video or a single voiceover does not
+need a brand project first.
 
 ## 1. Intake: one message, only what blocks you
 
@@ -124,6 +133,8 @@ Then: "Pick a set (or ask for parts of different sets). I'll build the guideline
 | Card | Read when |
 |---|---|
 | `creative-direction.md` · `perception.md` | always, first (§0) |
+| `proyecto-completo.md` | the job mixes brand, video and voice |
+| `fuentes.md` | a claim, reference or trend needs backing; before delivering a campaign (checklist) |
 | `cohesion.md` · `type.md` · `logo.md` · `ai-defaults.md` · `color.md` | when `next:` names them (Create) |
 | `discovery-brief.md` | intake is unclear |
 | `site-preview.md` | site extract or apply misbehaves |

@@ -1,0 +1,43 @@
+{
+  "titulo": "Ejemplo: cafetería ficticia, 15 s vertical",
+  "voz": {
+    "modo": "mixto",
+    "confirmado": "Dato de ejemplo: aquí va la respuesta del usuario, con sus palabras",
+    "idioma": "es",
+    "modelo": "eleven_v4",
+    "formato": "mp3_44100_128",
+    "ajustes": { "stability": 0.5, "similarity": 0.75 }
+  },
+  "pronuncia": { "7:00": "siete en punto" },
+  "reparto": {
+    "NARRADORA": { "voice_id": "", "origen": "biblioteca", "caracter": "40 años, grave y cercana, habla como a una amiga" },
+    "CLIENTE": { "voice_id": "", "origen": "biblioteca", "caracter": "30 años, recién despierto, seco y gracioso" },
+    "BARISTA": { "voice_id": "", "origen": "diseñada", "caracter": "25 años, ágil, sonríe al hablar" }
+  },
+  "escenas": [
+    {
+      "id": "e1", "t": [0, 4], "modo": "dialogo", "por_que": "Dos personas dentro de la acción enganchan antes que una explicación",
+      "plano": "Primer plano de la barra, POV del cliente", "accion": "Una mano deja la taza; la otra la agarra sin mirar",
+      "camara": "Fija, 50 mm, luz de ventana por la izquierda", "pantalla": "",
+      "sonido": "Local pequeño: vapor de la máquina al fondo, taza sobre madera en 1,2 s", "musica": "Sin música",
+      "lineas": [
+        { "quien": "CLIENTE", "texto": "¿Ya abrieron?", "direccion": "sleepy, low voice" },
+        { "quien": "BARISTA", "texto": "Desde las 7:00. Como siempre.", "direccion": "warm, amused" }
+      ]
+    },
+    {
+      "id": "e2", "t": [4, 11], "modo": "off", "por_que": "La idea es de la marca, no de un personaje", "entrada": -0.3,
+      "plano": "Detalle: el vapor cruza la luz", "accion": "El cliente bebe y levanta la vista por primera vez",
+      "camara": "Acercamiento lento, sin cortes", "pantalla": "",
+      "sonido": "El vapor de e1 sigue por debajo y une el corte", "musica": "Entra un bajo suave, 84 BPM",
+      "lineas": [
+        { "quien": "NARRADORA", "texto": "Hay cosas que no deberían depender de la suerte. Tu café, por ejemplo.", "direccion": "calm, close to the mic" }
+      ]
+    },
+    {
+      "id": "e3", "t": [11, 15], "modo": "sin_voz", "por_que": "El cierre se lee: el nombre y la hora van en pantalla",
+      "plano": "Fachada, general", "accion": "Se enciende el letrero", "camara": "Fija", "pantalla": "Kofé. Abre a las 7:00",
+      "sonido": "Clic del letrero en 11,6 s", "musica": "Resuelve en la tónica", "lineas": []
+    }
+  ]
+}

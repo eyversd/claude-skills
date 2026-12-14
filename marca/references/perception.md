@@ -29,7 +29,8 @@ No se pasa a la siguiente capa sin cerrar la anterior.
 Reduce la **asimetría de información** con trazabilidad, reputación visible y esfuerzo verificable.
 
 Palancas permitidas: alquimia emocional, atajos visuales, reciprocidad, prueba social de pares, autoridad respaldada,
-escasez real, pertenencia tribal. Todas pasan el **filtro de consentimiento**: informan y elevan el significado; si la
+escasez real, pertenencia tribal. Todas pasan el **filtro de consentimiento**: *manipular es
+influir sin consentimiento; educar es influir con consentimiento*. Informan y elevan el significado; si la
 persona supiera cómo funciona la palanca y se sentiría engañada, no se usa. Nunca urgencia, escasez, testimonios ni
 autoridad inventados.
 
