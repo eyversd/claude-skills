@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- Estilo cápsula. node render.mjs ejemplos/capsula.html out.mp4 --size 1080x1920 --fps 60 -->
+<html lang="es"><head><meta charset="utf-8"><title>cápsula</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..800;1,900&display=block">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1080px; height: 1920px; overflow: hidden; font: 600 54px/1 Inter, sans-serif; letter-spacing: -.045em; color: #0b1520; }
+#fondo, #rubor { position: absolute; inset: 0; } #fondo { background: #e1f0fc; }
+#rubor { background: radial-gradient(900px 700px at var(--x) var(--y), #f0707c, transparent 70%); }
+.abs { position: absolute; left: 540px; top: 0; }
+#pildora { height: 128px; border-radius: 66px; overflow: hidden; box-shadow: 10px 14px 34px #5c93c838, inset 2px 2px 3px #fff9; display: grid; place-items: center; white-space: nowrap; }
+#relleno { position: absolute; inset: 0; background: #57a5fa; } #txt { position: relative; }
+#punto { width: 42px; height: 42px; margin: -21px; border-radius: 50%; background: #57a5fa; }
+#gordo { font: italic 900 330px/1 Inter; letter-spacing: -.07em; color: #a9bac7; white-space: nowrap; }
+#cal { width: 660px; height: 452px; margin-left: -330px; padding: 36px; border-radius: 30px; background: #d6e9fb; box-shadow: 12px 18px 40px #5c93c840, inset 2px 2px 3px #fff9; font-size: 27px; text-align: center; transform-origin: 50% 100%; }
+#cal p { margin-bottom: 28px; font-size: 34px; } #dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 18px 0; justify-items: center; } #dias span { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #c5e0f8; }
+#hoja { width: 860px; height: 660px; margin-left: -430px; padding: 70px 60px; border-radius: 64px; background: #fff; box-shadow: 14px 24px 60px #5c93c845; } #hoja h2 { font-size: 60px; margin-bottom: 30px; }
+.li { position: relative; display: flex; align-items: center; gap: 28px; height: 124px; font-size: 44px; font-weight: 500; } .li i { width: 84px; height: 84px; border-radius: 50%; background: #17843a; display: grid; place-items: center; color: #fff; font: 700 34px Inter; } .li svg { margin-left: auto; width: 62px; fill: none; stroke: #3fce4b; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .li::after { content: ""; position: absolute; left: 112px; right: 0; bottom: 0; height: 2px; background: #0b152018; transform: scaleX(var(--l)); transform-origin: 0 0; }
+#barra { height: 40px; margin-top: 40px; border-radius: 20px; background: repeating-linear-gradient(115deg, #3fce4b 0 14px, #6ce475 14px 28px); }
+.guia { position: absolute; background: repeating-linear-gradient(var(--a), #0b152080 0 12px, transparent 12px 20px); } .estrella { position: absolute; width: 100px; height: 100px; margin: -50px; background: #0b1520; clip-path: path("M50 0Q52 48 100 50Q52 52 50 100Q48 52 0 50Q48 48 50 0Z"); }
+#lema { width: 1080px; margin-left: -540px; text-align: center; font-size: 88px; font-weight: 700; }
+</style></head><body>
+<div id="fondo"></div><div id="rubor"></div>
+<div class="abs" id="gordo"></div>
+<div class="abs" id="hoja"><h2>Horas libres</h2><div id="lista"></div><div id="barra"></div></div>
+<div class="abs" id="cal"><p>Diciembre 2026</p><div id="dias"></div></div>
+<div class="abs" id="pildora"><div id="relleno"></div><div id="txt"></div></div>
+<div id="guias"><div class="guia" id="g1" style="--a:180deg;width:4px;height:1920px"></div><div class="guia" id="g2" style="--a:180deg;width:4px;height:1920px"></div><div class="guia" id="g3" style="--a:90deg;height:4px;width:1080px"></div><div class="guia" id="g4" style="--a:90deg;height:4px;width:1080px"></div><div class="estrella" id="e1"></div><div class="estrella" id="e2"></div></div>
+<div class="abs" id="lema"></div><div class="abs" id="punto"></div>
+<script src="../base.js"></script>
+<script>
+// [entra, texto, ancho, color]. La píldora es una sola: cambia de ancho, de texto y de color.
+const ESTADOS = [[.2, 'Uf.', 230, '#cfe5fa'], [.95, 'Otra vez sin cancha', 690, '#ffffff'], [2.7, '¿Otra vez?', 400, '#cfe5fa'], [6.35, 'Reserva ya', 470, '#ffffff']];
+const LIBRES = ['Cancha 1, 18:00', 'Cancha 2, 19:00', 'Cancha 3, 20:00'];
+// Cada contacto del punto es un golpe: cambia la píldora o la inclina. [t, x, y, altura del salto]
+const BOTES = [[[.4, 1000, 300, 200], [.95, 540, 875, 520], [1.75, 420, 1050, -300], [2.7, 640, 875, 420], [3.5, 1180, 300, 0]],
+  [[5.7, 1180, 200, 200], [6.35, 560, 875, 420], [7.0, 420, 1050, -200], [7.6, -80, 1500, 0]]];
+const rojos = [2, 3, 9, 12, 16, 19, 22, 25];
+$('#gordo').innerHTML = trozos('LLENO'); $('#lema').innerHTML = trozos('Tu hora, tu cancha');
+$('#dias').innerHTML = Array.from({ length: 28 }, (_, i) => `<span>${i + 1}</span>`).join('');
+$('#lista').innerHTML = LIBRES.map((x, i) => `<div class="li"><i>${i + 1}</i>${x}<svg viewBox="0 0 24 24"><path pathLength="1" d="M4 13l5 5L20 6"/></svg></div>`).join('');
+const mezcla = (a, b, k) => `color-mix(in srgb, ${b} ${k * 100}%, ${a})`;
+function bote(t) {
+  const L = BOTES[t < 4.5 ? 0 : 1], i = L.findLastIndex((b) => t >= b[0]);
+  if (i < 0 || i === L.length - 1) return null;
+  const A = L[i], B = L[i + 1], k = P(t, A[0], B[0] - A[0]);
+  return [lerp(A[1], B[1], k), lerp(A[2], B[2], k) - A[3] * 4 * k * (1 - k)];
+}
+const inclina = (t, g, a) => (t > g ? a * Math.exp(-4.2 * (t - g)) * Math.cos(7 * (t - g)) : 0);
+
+window.DUR = 9.6;
+window.render = (t) => {
+  // Golpe de color: el fondo entero se tiñe y se va en 0,4 s
+  const golpe = Math.max(...[.95, 2.0, 6.8].map((g) => P(t, g, .04) * (1 - sale(P(t, g + .04, .38)))));
+  $('#fondo').style.background = mezcla('#e1f0fc', '#7cbdfb', golpe);
+  const r = P(t, 3.1, .5) * (1 - P(t, 6, .4)), v = t * .9;
+  $('#rubor').style.opacity = r * .75; $('#rubor').style.setProperty('--x', `${540 + Math.cos(v) * 620}px`); $('#rubor').style.setProperty('--y', `${960 - Math.sin(v) * 1000}px`);
+  // Píldora
+  const n = Math.max(0, ESTADOS.findLastIndex((e) => t >= e[0])), E = ESTADOS[n], lt = t - E[0], previo = n && n !== 3 ? ESTADOS[n - 1] : [0, '', 40, E[3]];
+  const fuera = entra(P(t, 4.1, .3)) * (t < 6.34) + entra(P(t, 7.75, .25)), w = lerp(previo[2], E[2], muelle(lt, 1.3, 9)) * (1 - fuera);
+  const pil = $('#pildora');
+  pil.style.width = `${Math.max(0, w)}px`; pil.style.opacity = t < .2 || w < 24 ? 0 : 1; pil.style.background = mezcla(previo[3], E[3], P(lt, 0, .15));
+  pil.style.transform = `translate(-50%, 896px) rotate(${inclina(t, .95, -9) + inclina(t, 1.75, 11) + inclina(t, 2.7, -5) + inclina(t, 6.35, 9)}deg)`;
+  $('#relleno').style.transform = `translateX(${t < 2.6 ? lerp(-101, 101, mueve(P(t, 1.75, .75))) : lerp(-101, 101, mueve(P(t, 6.8, .6)))}%)`;
+  const txt = $('#txt'); if (txt.dataset.n !== String(n)) { txt.dataset.n = n; txt.innerHTML = trozos(E[1], ' '); }
+  reparte('#txt', lt, .08, .09, .4, (el, k) => { el.style.transform = `translateY(${(1 - k) * 60}px)`; el.style.color = mezcla('#7cbdfb', '#0b1520', P(k, .6, .4)); });
+  // Calendario: sale de detrás de la píldora, se balancea y se asienta
+  const c = muelle(t - 1.85, .9, 4.5), baja = mueve(P(t, 4.9, .6)), cierra = entra(P(t, 6.05, .3));
+  $('#cal').style.opacity = P(t, 1.85, .08) * (1 - cierra);
+  $('#cal').style.transform = `translateY(${lerp(880, 428, c) + baja * 780 - cierra * 560}px) rotate(${(1 - sale(P(t, 1.85, 1.3))) * 18 + baja * -5 * (1 - cierra)}deg) scale(${lerp(.5, 1, Math.min(1, c)) * (1 - cierra * .6)})`;
+  $$('#dias span').forEach((d, i) => {
+    const j = rojos.indexOf(i), rojo = j < 0 ? 0 : P(t, 3 + j * .13, .15), verde = P(t, 5 + i * .035, .15);
+    d.style.background = mezcla(mezcla('#c5e0f8', '#f0626d', rojo), '#5ad465', verde);
+    d.style.transform = `scale(${Math.max(0, muelle(t - 2 - i * .02, 1.4, 8)) * (1 + .25 * Math.sin(Math.PI * Math.max(rojo % 1, verde % 1)))})`;
+  });
+  // Palabra enorme de fondo: las letras suben una a una
+  $('#gordo').style.transform = 'translate(-50%, 985px)'; $('#gordo').style.opacity = 1 - P(t, 4.2, .25);
+  reparte('#gordo', t, 1.95, .07, .6, (el, k) => { el.style.opacity = P(k, 0, .3); el.style.transform = `translateY(${(1 - k) * 420}px) rotate(${(1 - k) * 16}deg)`; el.style.filter = k < .98 ? `blur(${(1 - k) * 10}px)` : 'none'; });
+  // Hoja
+  const h = muelle(t - 4.3, .9, 5.5);
+  $('#hoja').style.opacity = P(t, 4.3, .1) * (1 - cierra);
+  $('#hoja').style.transform = `translateY(${lerp(2000, 900, h) - baja * 600 + cierra * 420}px) rotate(${(1 - sale(P(t, 4.3, .8))) * -12 + baja * 6 * (1 - cierra)}deg) scale(${1 - cierra * .6})`;
+  $$('.li').forEach((l, i) => { const a = 4.6 + i * .13, k = sale(P(t, a, .4)), p = $('path', l); l.style.setProperty('--l', k); l.style.opacity = k; $('i', l).style.transform = `scale(${Math.max(0, muelle(t - a, 1.4, 8))})`; p.style.strokeDasharray = '1 1'; p.style.strokeDashoffset = 1 - sale(P(t, 5.3 + i * .12, .35)); p.style.opacity = P(t, 5.3 + i * .12, .05); });
+  $('#barra').style.width = `${sale(P(t, 4.9, .9)) * 100}%`; $('#barra').style.backgroundPositionX = `${t * 60}px`;
+  // Cierre: las guías se abren alrededor del lema
+  const g = muelle(t - 7.95, .8, 6), X = [540 - 440 * g, 540 + 440 * g], Y = [960 - 90 * g, 960 + 90 * g];
+  $('#guias').style.opacity = P(t, 7.95, .1);
+  $('#g1').style.left = `${X[0]}px`; $('#g2').style.left = `${X[1]}px`; $('#g3').style.top = `${Y[0]}px`; $('#g4').style.top = `${Y[1]}px`;
+  $('#e1').style.cssText = `left:${X[0]}px;top:${Y[0]}px;transform:rotate(${(1 - g) * 90}deg)`; $('#e2').style.cssText = `left:${X[1]}px;top:${Y[1]}px;transform:rotate(${(1 - g) * -90}deg)`;
+  $('#lema').style.transform = 'translateY(912px)';
+  reparte('#lema', t, 7.95, .03, .5, (el, k) => { el.style.opacity = P(k, 0, .2); el.style.transform = `translateY(${(1 - k) * 46}px)`; el.style.color = mezcla('#38b6f5', '#0b1520', P(k, .7, .3)); });
+  const b = bote(t); $('#punto').style.opacity = b ? 1 : 0; if (b) $('#punto').style.transform = `translate(${b[0] - 540}px, ${b[1]}px)`;
+};
+window.listo = Promise.all([document.fonts.load('600 46px Inter'), document.fonts.load('italic 900 300px Inter'), document.fonts.ready]);
+</script></body></html>

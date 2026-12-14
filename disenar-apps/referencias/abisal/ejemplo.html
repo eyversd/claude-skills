@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Ejemplo del estilo Abisal. Datos ficticios. En un producto, sirve las fuentes con la app en lugar de Google Fonts. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Abisal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --fondo: #00131f; --texto: #f1f8fc; --gris: #9fbccd; --acento: #a6d7f0; --vidrio: rgba(0, 36, 58, .45); --borde: rgba(255, 255, 255, .16); --serif: "Tiempos Headline", Georgia, serif; }
+* { box-sizing: border-box; margin: 0; }
+body { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: 100vh; padding: 40px 20px; background: var(--fondo); color: var(--texto); font: 400 15px/1.5 Inter, sans-serif; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: -20%; z-index: -1; background: radial-gradient(520px 460px at 28% 34%, #2f7faecc, transparent 70%), radial-gradient(620px 520px at 74% 66%, #003d63, transparent 70%), radial-gradient(300px 280px at 66% 26%, #6fb3d955, transparent 70%); animation: deriva 24s ease-in-out infinite alternate; }
+@keyframes deriva { to { transform: translate(4%, -3%) scale(1.06); } }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: min(760px, 100%); }
+header { grid-column: 1 / -1; padding: 0 0 28px; text-align: center; }
+h1 { font: 400 56px/1.05 var(--serif); letter-spacing: -.02em; } em { color: var(--acento); } header p { margin-top: 12px; color: var(--gris); font-size: 17px; }
+.v { padding: 24px; border: 1px solid var(--borde); background: var(--vidrio); backdrop-filter: blur(28px) saturate(180%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 12px 32px rgba(0, 0, 0, .4); }
+.ancha { grid-column: 1 / -1; } .m { color: var(--gris); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.n { font: 400 40px/1.1 var(--serif); font-variant-numeric: oldstyle-nums; margin-top: 4px; } .fila { display: flex; align-items: center; gap: 20px; }
+circle { fill: none; stroke-width: 7; stroke: #ffffff26; } .lleno { stroke: var(--acento); stroke-dasharray: 83 100; transform: rotate(-90deg); transform-origin: center; animation: llena 600ms ease-out backwards; } @keyframes llena { from { stroke-dasharray: 0 100; } }
+li { display: flex; justify-content: space-between; padding: 13px 0; border-top: 1px solid #ffffff1a; } ul { list-style: none; padding: 0; margin-top: 12px; } li span { color: var(--gris); }
+button { width: 100%; min-height: 46px; margin-top: 16px; border: 0; background: var(--acento); color: #00131f; font: 600 15px Inter; cursor: pointer; } button:hover { background: var(--texto); }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; } }
+@media (prefers-reduced-transparency: reduce) { .v { background: #002438; backdrop-filter: none; } }
+@media (max-width: 600px) { h1 { font-size: 40px; } main { grid-template-columns: 1fr; } }
+</style></head><body><main>
+<header><h1>Una tarde <em>tranquila.</em></h1><p>Sábado 14, doce reservas en tres canchas.</p></header>
+<div class="v fila"><svg width="84" viewBox="0 0 40 40" aria-hidden="true"><circle pathLength="100" cx="20" cy="20" r="15.9"/><circle class="lleno" pathLength="100" cx="20" cy="20" r="15.9"/></svg><div><p class="m">Ocupación</p><p class="n">83 %</p></div></div>
+<div class="v"><p class="m">Por cobrar</p><p class="n">$160.000</p></div>
+<div class="v ancha"><p class="m">Lo que sigue</p><ul><li>Los Tigres<span>En juego, cancha 1</span></li><li>Atlético Norte<span>19:00, cancha 2</span></li><li>Las Panteras<span>20:00, cancha 1</span></li></ul><button>Nueva reserva</button></div>
+</main></body></html>

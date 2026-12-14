@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- Estilo monitor. node render.mjs ejemplos/monitor.html out.mp4 --size 1080x1350 --fps 60
+     Para tu app: cambia el contenido de pantalla() y los colores de .claro y .oscuro. -->
+<html><head><meta charset="utf-8"><title>monitor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=block">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1080px; height: 1350px; overflow: hidden; background: linear-gradient(170deg, #dcded9, #c6cac5); font: 400 23px/1.3 Geist, sans-serif; letter-spacing: -.015em; }
+#mundo { position: absolute; inset: 0; perspective: 5200px; perspective-origin: 50% 50%; }
+/* El monitor se ancla por su esquina superior derecha, que es la que se ve */
+#monitor { position: absolute; right: 92px; top: 196px; width: 1300px; height: 1900px; transform-style: preserve-3d; transform-origin: 100% 0; }
+.canto { position: absolute; inset: 0; border-radius: 40px; background: #0b0d0d; }
+.canto.rejilla { background: repeating-linear-gradient(90deg, #2c3030 0 3px, #101212 3px 8px); }
+#marco { position: absolute; inset: 0; border-radius: 40px; background: #020303; box-shadow: inset 0 0 0 2px #2b2f2f, inset -3px 3px 2px #5a6060; }
+#vidrio { position: absolute; inset: 44px 44px 0 0; overflow: hidden; border-radius: 10px 10px 0 0; }
+.capa { position: absolute; inset: 0; padding: 28px 30px; background: var(--fondo); color: var(--texto); }
+.oscuro { --fondo: #0a0d0c; --carta: #141918; --menu: #1b2221; --texto: #f3f6f4; --gris: #8d9895; --linea: #ffffff14; --banda: #ffffff12; --campo: linear-gradient(165deg, #4c7a66, #2d6a50 55%, #1c4f3a); --barra: #f3f6f4; }
+.claro { --fondo: #eceeee; --carta: #fff; --menu: #fff; --texto: #0c1210; --gris: #66716d; --linea: #0c12101a; --banda: #0c12100d; --campo: linear-gradient(165deg, #3fb184, #158a5c 55%, #0a6b45); --barra: #0c1210; }
+.sup { display: flex; justify-content: flex-end; align-items: center; gap: 14px; height: 56px; }
+.ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--carta); } svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; width: 22px; }
+.yo { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #e4b363; color: #2a1c05; font-weight: 600; font-size: 20px; }
+.cartas { display: flex; justify-content: flex-end; gap: 18px; margin: 34px 0 22px; }
+.carta { width: 322px; height: 196px; padding: 24px; border-radius: 22px; background: var(--carta); font-size: 20px; color: var(--gris); display: flex; flex-direction: column; justify-content: space-between; } .carta b { font-size: 46px; font-weight: 500; line-height: 1; letter-spacing: -.045em; color: var(--texto); font-variant-numeric: tabular-nums; }
+.tramos { display: flex; gap: 6px; } .tramos i { flex: 1; height: 5px; border-radius: 3px; background: var(--linea); } .tramos .on { background: var(--barra); } .tramos .ya { background: #35b985; }
+.campo { position: absolute; left: 30px; right: 30px; top: 366px; height: 1500px; padding: 30px 34px 30px 104px; border-radius: 30px; background: var(--campo); color: #fff; }
+.busca { display: flex; align-items: center; gap: 14px; padding-bottom: 26px; border-bottom: 1px solid #ffffff26; font-size: 25px; color: #ffffffd9; }
+.grande { margin: 34px 0 6px; font-size: 84px; line-height: 1; letter-spacing: -.055em; } .grande small { font-size: 30px; letter-spacing: -.02em; }
+.seg { position: absolute; right: 34px; top: 262px; display: flex; padding: 5px; border-radius: 99px; background: #ffffff21; font-size: 20px; font-weight: 500; } .seg span { padding: 11px 22px; border-radius: 99px; } .seg .on { background: #fff; color: #0c1210; }
+.horas { display: flex; align-items: flex-end; gap: 9px; height: 250px; margin-top: 176px; } .horas i { flex: 1; border-radius: 5px 5px 0 0; background: #ffffff8c; } .horas .libre { background: repeating-linear-gradient(135deg, #ffffff38 0 3px, transparent 3px 7px); } .horas .hoy { background: #fff; }
+.eje { display: flex; justify-content: space-between; margin: 10px 0 40px; font-size: 19px; color: #ffffffd9; }
+.fila { display: flex; align-items: center; gap: 18px; padding: 19px 0; border-top: 1px solid #ffffff26; } .fila span:last-child { margin-left: auto; } .eq { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; font-weight: 600; font-size: 18px; color: #0c1210; }
+.menu { position: absolute; right: 24px; top: 100px; width: 430px; padding: 12px; border-radius: 28px; background: var(--menu); box-shadow: 0 30px 70px -10px #00000070, 0 0 0 1px var(--linea); transform-origin: 92% 0; }
+.quien { display: flex; align-items: center; gap: 16px; padding: 12px 14px 20px; margin-bottom: 10px; border-bottom: 1px solid var(--linea); font-weight: 500; } .quien small { display: block; font-size: 18px; font-weight: 400; color: var(--gris); }
+.op { position: relative; display: flex; align-items: center; gap: 16px; height: 58px; padding: 0 16px; } .op svg { color: var(--gris); }
+.banda { position: absolute; left: 12px; right: 12px; top: 0; height: 58px; border-radius: 16px; background: var(--banda); }
+.tema { margin-left: auto; display: flex; padding: 4px; border-radius: 99px; background: var(--linea); font-size: 18px; } .tema span { padding: 6px 15px; border-radius: 99px; } .oscuro .tema .o, .claro .tema .c { background: var(--fondo); box-shadow: 0 1px 4px #0004; }
+#cursor { position: absolute; left: 0; top: 0; width: 36px; transform-origin: 0 0; filter: drop-shadow(0 3px 4px #0007); }
+/* Profundidad de campo: se desenfoca lo que se aleja de la acción */
+.lejos { position: absolute; inset: 0; } #l1 { backdrop-filter: blur(3px); mask-image: linear-gradient(192deg, transparent 62%, #000 78%); } #l2 { backdrop-filter: blur(9px); mask-image: linear-gradient(192deg, transparent 80%, #000 100%); }
+</style></head><body>
+<div id="mundo"><div id="monitor"><div id="marco"></div><div id="vidrio"><div class="capa oscuro" id="base"></div><div class="capa claro" id="otra"></div></div>
+<svg id="cursor" viewBox="0 0 24 24"><path d="M3 2l17 8-7.500 2.500L9 20z" fill="#0b0d0d" stroke="#fff" stroke-width="1.700"/></svg></div></div>
+<div class="lejos" id="l1"></div><div class="lejos" id="l2"></div>
+<script src="../base.js"></script>
+<script>
+const T = {
+  es: { res: 'Reservas de hoy', cob: 'Cobrado', sig: 'Siguiente turno', busca: 'Pregunta por una hora libre', ocu: 'ocupación', dia: 'Hoy', sem: 'Semana', mes: 'Mes', cancha: 'cancha', tema: 'Apariencia', c: 'Claro', o: 'Oscuro', ops: ['Tu perfil', 'Ajustes del club', 'Plan y pagos', 'Apariencia', 'Atajos de teclado', 'Cerrar sesión'] },
+  en: { res: 'Bookings today', cob: 'Collected', sig: 'Next slot', busca: 'Ask for a free slot', ocu: 'booked', dia: 'Today', sem: 'Week', mes: 'Month', cancha: 'court', tema: 'Appearance', c: 'Light', o: 'Dark', ops: ['Your profile', 'Club settings', 'Plan & billing', 'Appearance', 'Keyboard shortcuts', 'Sign out'] },
+}[LANG];
+const I = { rayo: 'M13 3L5 14h6l-1 7 8-11h-6z', campana: 'M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4', lupa: 'M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5', ops: ['M12 4a4 4 0 100 8 4 4 0 000-8zM5 20a7 7 0 0114 0', 'M4 21V9l8-5 8 5v12zM10 21v-6h4v6', 'M3 6h18v12H3zM3 10h18', 'M20 14A8 8 0 0110 4a8 8 0 1010 10z', 'M3 7h18v10H3zM7 14h10', 'M10 4H4v16h6M15 8l4 4-4 4M19 12H9'] };
+const ic = (d) => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+const horas = [38, 46, 62, 70, 58, 44, 40, 52, 66, 78, 92, 100, 100, 96, 88, 74];
+const pantalla = () => `
+  <div class="sup"><span class="ico">${ic(I.rayo)}</span><span class="ico">${ic(I.campana)}</span><span class="yo">CR</span></div>
+  <div class="cartas"><div class="carta">${T.res}<b>12</b><div class="tramos"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+    <div class="carta">${T.cob}<b>$640.000</b><div class="tramos"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="ya"></i></div></div>
+    <div class="carta">${T.sig}<b>19:00</b><div class="tramos"><i></i><i class="ya"></i><i></i><i></i></div></div></div>
+  <div class="campo"><div class="busca">${ic(I.lupa)}${T.busca}</div><p class="grande">83 % <small>${T.ocu}</small></p>
+    <div class="seg"><span class="on">${T.dia}</span><span>${T.sem}</span><span>${T.mes}</span></div>
+    <div class="horas">${horas.flatMap((h, i) => [h, h * .93].map((v, j) => `<i class="${i * 2 + j === 23 ? 'hoy' : i > 13 ? 'libre' : ''}" style="height:${v}%"></i>`)).join('')}</div>
+    <div class="eje"><span>7:00</span><span>11:00</span><span>15:00</span><span>18:00</span><span>22:00</span></div>
+    ${[['LT', 'Los Tigres', '18:00', 1, '#f2c14e'], ['AN', 'Atlético Norte', '19:00', 2, '#9ad1f5'], ['LP', 'Las Panteras', '20:00', 1, '#f29e8e'], ['AB', 'Amigos del barrio', '21:00', 3, '#d5c6f7']].map(([a, n, h, c, k]) => `<div class="fila"><span class="eq" style="background:${k}">${a}</span><span>${n}</span><span>${h}, ${T.cancha} ${c}</span></div>`).join('')}</div>
+  <div class="menu"><div class="quien"><span class="yo">CR</span><span>Camila Restrepo<small>camila@example.com</small></span></div><div class="ops" style="position:relative"><div class="banda" style="left:0;right:0"></div>
+    ${T.ops.map((o, i) => `<div class="op">${ic(I.ops[i])}${o}${i === 3 ? `<span class="tema"><span class="c">${T.c}</span><span class="o">${T.o}</span></span>` : ''}</div>`).join('')}</div></div>`;
+$('#base').innerHTML = $('#otra').innerHTML = pantalla();
+// Grosor del monitor: láminas hacia atrás
+for (let i = 18; i; i--) { const c = document.createElement('div'); c.className = 'canto' + (i > 3 && i < 15 ? ' rejilla' : ''); c.style.transform = `translateZ(${-i * 4}px)`; $('#monitor').prepend(c); }
+
+// Punto de un elemento en el plano del monitor, sin la perspectiva
+const en = (sel, fx = .5, fy = .55) => { let el = $(sel), x = el.offsetWidth * fx, y = el.offsetHeight * fy; for (; el.id !== 'monitor'; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; } return [x, y]; };
+let recorrido, foco;
+// Cambia a mitad del viaje del cursor, cuando cruza de una opción a otra
+const hovers = [[1.05, 0], [1.65, 1], [2.25, 2], [2.95, 3], [4.35, 4], [4.95, 5], [5.85, 4], [6.6, 3]];
+window.DUR = 9.6;
+window.listo = document.fonts.ready.then(() => {
+  const op = (n, fx = .42) => en(`#base .op:nth-child(${n + 2})`, fx);
+  const ini = en('#base .carta:nth-child(3)', .3, .8), c = en('#base .tema .c'), o = en('#base .tema .o');
+  foco = { c: [c[0], c[1] - 44], o: [o[0], o[1] - 44] };
+  recorrido = [[0, ...ini], [.65, ...en('#base .sup .yo'), .75], [1.3, ...op(0)], [1.9, ...op(1)], [2.5, ...op(2, .5)], [3.2, ...c, 3.45], [4.6, ...op(4, .55)], [5.2, ...op(5, .5)], [6.1, ...op(4, .6)], [6.85, ...o, 7.15], [8.1, ini[0] - 60, ini[1] + 330, 8.35], [9.5, ...ini]];
+});
+window.render = (t) => {
+  // La cámara respira y vuelve a su sitio: el bucle no salta
+  const v = Math.sin((t / DUR) * Math.PI * 2);
+  $('#monitor').style.transform = `translate3d(${v * 5}px, ${v * -4}px, 0) rotateX(${-18 + v * .3}deg) rotateY(${-27 + v * .7}deg)`;
+  ruta('#cursor', t, recorrido);
+  const abre = sale(P(t, .75, .32)) * (1 - entra(P(t, 8.35, .2)));
+  for (const m of $$('.menu')) { m.style.opacity = abre; m.style.transform = `scale(${lerp(.94, 1, abre)})`; }
+  for (const c of $$('.capa')) $$('.op', c).forEach((e, i) => { const k = sale(P(t, .82 + i * .035, .35)); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 10}px)`; });
+  const i = hovers.findLastIndex((h) => t >= h[0]);
+  const y = i < 0 ? 0 : lerp(hovers[Math.max(0, i - 1)][1], hovers[i][1], sale(P(t, hovers[i][0], .22))) * 58;
+  for (const b of $$('.banda')) { b.style.transform = `translateY(${y}px)`; b.style.opacity = P(t, 1.05, .15) * (1 - P(t, 7.75, .15)); }
+  // Cambio de tema: nace en el clic y acelera
+  const R = 2300;
+  if (t < 7.15) revela('#otra', P(t, 3.45, .46) ** 2, ...foco.c, R); else revela('#otra', P(t, 7.15, .42) ** 2, ...foco.o, R, { quita: true });
+};
+</script></body></html>

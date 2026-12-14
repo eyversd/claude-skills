@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Estilo pasos. node render.mjs ejemplos/pasos.html out.mp4 --size 1080x1920 -->
+<html lang="es"><head><meta charset="utf-8"><title>pasos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@500&family=Anton&display=block">
+<style>
+:root { --marca: #b8431f; --tinta: #141414; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #f9f9f8; color: var(--tinta); font: 600 44px/1.25 Geist, sans-serif; letter-spacing: -.03em; }
+section { position: absolute; inset: 0; display: none; } section > * { position: absolute; }
+.toma { background: #1c4f3a; overflow: hidden; } .toma h1 { left: 0; right: 0; top: 520px; text-align: center; font: 400 400px/.95 Anton; letter-spacing: -.01em; color: #fff; } .toma svg { left: 0; top: 0; width: 1080px; height: 1920px; } .sub { left: 0; right: 0; top: 1610px; text-align: center; font-size: 76px; font-weight: 700; color: #f5f500; text-shadow: 0 4px 22px #0009; }
+.lamina { background: linear-gradient(#1414140d 2px, transparent 2px) 0 -2px / 90px 90px, linear-gradient(90deg, #1414140d 2px, transparent 2px) -2px 0 / 90px 90px, #f9f9f8; } .lamina::before, .lamina::after { content: ""; position: absolute; left: 70px; right: 70px; height: 34px; border: solid #141414; } .lamina::before { top: 150px; border-width: 4px 0 0; clip-path: polygon(0 0, 34px 0, 34px 100%, calc(100% - 34px) 100%, calc(100% - 34px) 0, 100% 0, 100% 100%, 0 100%); } .lamina::after { bottom: 150px; border-width: 0 0 4px; clip-path: polygon(0 0, 34px 0, 34px 100%, calc(100% - 34px) 100%, calc(100% - 34px) 0, 100% 0, 100% 100%, 0 100%); }
+.mono { font: 500 30px/1.3 Geist Mono; letter-spacing: 0; color: #55565a; } .pie { left: 70px; right: 70px; bottom: 190px; display: flex; justify-content: space-between; }
+.tit { left: 70px; right: 70px; top: 290px; font-size: 110px; line-height: 1.02; letter-spacing: -.055em; font-weight: 700; } .tit p + p { color: #73757b; }
+#caja { left: 0; top: 0; overflow: hidden; background: #fff; border: 3px solid #141414; box-shadow: 0 40px 90px #14141422; } #lista { position: absolute; left: 34px; right: 34px; top: 40px; } .it { height: 140px; margin-bottom: 20px; padding: 24px 30px; border-radius: 26px; border: 3px solid #e3e3e0; font-size: 40px; background: #fff; } .it small { display: block; font-size: 30px; font-weight: 400; color: #5c5e63; }
+#lupa { width: 330px; height: 330px; left: 690px; top: 760px; border-radius: 50%; border: 6px solid var(--marca); background: #fff; display: grid; place-items: center; box-shadow: 0 30px 70px #14141433; } #lupa b { padding: 24px 32px; border-radius: 22px; background: var(--tinta); color: #fff; font-size: 42px; } #guia { left: 0; top: 0; width: 1080px; height: 1920px; fill: none; stroke: var(--marca); stroke-width: 6; }
+#hecho { left: 340px; width: 400px; top: 1500px; padding: 24px; text-align: center; border-radius: 60px; background: var(--tinta); color: #fff; font-size: 42px; }
+#chat { position: absolute; inset: 0; width: 934px; padding: 48px; } #pide { width: max-content; max-width: 760px; margin-left: auto; padding: 28px 34px; border-radius: 34px; background: #ececea; min-height: 111px; font-size: 44px; } .res { display: grid; grid-template-columns: 230px 1fr; align-items: center; height: 128px; margin-top: 12px; border-bottom: 2px solid #e3e3e0; font-size: 42px; } .res em { justify-self: start; font-style: normal; color: var(--marca); } .res u { position: relative; justify-self: start; text-decoration: none; } .res u i { position: absolute; left: 0; bottom: -6px; height: 6px; width: 100%; background: var(--marca); transform-origin: 0 0; }
+#tic { left: 0; top: 0; width: 70px; } #tic path { fill: #141414; stroke: #fff; stroke-width: 1.500; }
+</style></head><body>
+<section id="a" class="toma"><h1></h1><svg viewBox="0 0 1080 1920"></svg><p class="sub"></p></section>
+<section id="l" class="lamina"><p class="mono" style="left:70px;top:200px">GUÍA / RESERVAR SIN LLAMAR</p><div class="tit" id="t1"></div><div class="tit" id="t2"></div>
+  <div id="caja"><div id="lista"></div><div id="chat"><p id="pide"></p><div id="resp"></div></div></div>
+  <svg id="guia" viewBox="0 0 1080 1920"><path pathLength="1" d="M646 1030C672 1030 686 1010 706 985"/></svg><div id="lupa"><b>Copiar</b></div><p id="hecho">Copiado ✓</p>
+  <svg id="tic" viewBox="0 0 24 24"><path d="M3 2l17 8-7.500 2.500L9 20z"/></svg><p class="mono pie"><span id="num"></span><span id="reloj"></span></p></section>
+<section id="z" class="toma" style="background:#b8431f"><h1></h1><svg viewBox="0 0 1080 1920"></svg><p class="sub"></p></section>
+<script src="../base.js"></script>
+<script>
+// La "toma": donde la referencia pone a una persona hablando, aquí va un objeto. Titular detrás, objeto delante, subtítulo encima.
+const PELOTA = `<g class="obj"><ellipse cx="540" cy="1660" rx="300" ry="34" fill="#0004"/><circle cx="540" cy="1240" r="400" fill="#d7f24a"/><circle cx="540" cy="1240" r="400" fill="url(#s)"/><path d="M250 966C430 1100 430 1380 250 1514M830 966C650 1100 650 1380 830 1514" fill="none" stroke="#fff" stroke-width="26"/></g><defs><radialGradient id="s" cx=".35" cy=".25" r=".9"><stop offset=".4" stop-color="#0000"/><stop offset="1" stop-color="#2a380088"/></radialGradient></defs>`;
+$('#a svg').innerHTML = PELOTA; $('#z svg').innerHTML = PELOTA.replace('url(#s)', 'url(#s2)').replace('id="s"', 'id="s2"'); $('#a h1').innerHTML = 'SIN<br>LLAMAR'; $('#a h1').style.fontSize = '330px'; $('#z h1').innerHTML = 'A<br>JUGAR'; $('#z h1').style.fontSize = '370px';
+const SUB = { a: [[.1, 'tres mensajes'], [.8, 'y tienes cancha'], [99]], z: [[.1, 'guarda el texto'], [.8, 'y úsalo hoy'], [99]] };
+const MSJ = [['Pedir hora', 'Cancha, día y jugadores'], ['Cambiar hora', 'Con la reserva ya hecha'], ['Buscar rival', 'Nivel y zona'], ['Lista de espera', 'Avísame si se libera'], ['Cancelar', 'Sin perder el pago'], ['Dividir el pago', 'Entre cuatro']];
+$('#lista').innerHTML = MSJ.map(([a, b]) => `<div class="it">${a}<small>${b}</small></div>`).join('');
+$('#resp').innerHTML = [['Cancha', 'El Muro'], ['Hora', 'Hoy, 19:00'], ['Jugadores', '4 de 4']].map(([a, b]) => `<div class="res"><em>${a}</em><u>${b}<i></i></u></div>`).join('');
+const titulo = (s, x) => { $(s).innerHTML = x.map((f) => `<p>${trozos(f, ' ')}</p>`).join(''); }; titulo('#t1', ['Elige el mensaje.', 'Cópialo tal cual.']); titulo('#t2', ['Pégalo en el chat.', 'Él busca por ti.']);
+const lineas = (s, lt, a) => reparte(s, lt, a, .09, .35, (el, k) => { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * 24}px)`; el.style.filter = k < .98 ? `blur(${(1 - k) * 12}px)` : 'none'; });
+function toma(s, t, a, b) {
+  const lt = t - a, on = t >= a && t < b; $('#' + s).style.display = on ? 'block' : 'none'; if (!on) return;
+  const z = 1 + lt * .025; $(`#${s} h1`).style.transform = `translateY(${(1 - expo(P(lt, 0, .5))) * 260}px) scale(${z})`; $(`#${s} .obj`).style.cssText = `transform-origin:540px 1240px;transform:translateY(60px) scale(${(z + .03) * .62}) rotate(${-14 + lt * 9}deg)`;
+  const i = SUB[s].findLastIndex((x) => lt >= x[0]); $(`#${s} .sub`).textContent = i < 0 ? '' : SUB[s][i][1];
+}
+const brusca = curva(.7, 0, .15, 1);
+window.DUR = 11.6;
+window.render = (t) => {
+  toma('a', t, 0, 1.7); toma('z', t, 9.8, 99);
+  $('#l').style.display = t >= 1.7 && t < 9.8 ? 'block' : 'none'; const lt = t - 1.7; if (lt < 0 || t >= 9.8) return;
+  const m = brusca(P(lt, 3.5, .6)); // el teléfono se vuelve ventana de chat
+  lineas('#t1', lt, .1); $('#t1').style.opacity = 1 - P(lt, 3.35, .2); lineas('#t2', lt, 3.75); $('#num').textContent = lt < 3.6 ? '01 / Elegir' : '02 / Pegar'; $('#reloj').textContent = `00:${String(Math.floor(t)).padStart(2, '0')}:${String(Math.floor((t % 1) * 30)).padStart(2, '0')}`;
+  const e = expo(P(lt, .3, .8)), c = $('#caja').style; c.width = lerp(560, 940, m) + 'px'; c.height = lerp(960, 800, m) + 'px'; c.borderRadius = lerp(76, 44, m) + 'px'; c.borderWidth = lerp(12, 3, m) + 'px'; c.transform = `translate(${lerp(130, 70, m)}px, ${lerp(620, 680, m) + (1 - e) * 1300}px)`;
+  const y = brusca(P(lt, .95, .7)) * -190, sel = P(lt, 1.75, .12); $('#lista').style.transform = `translateY(${y}px)`; $('#lista').style.opacity = 1 - P(lt, 3.4, .2);
+  $$('.it').forEach((x, i) => { x.style.borderColor = i === 3 ? `color-mix(in srgb, #b8431f ${sel * 100}%, #e3e3e0)` : '#e3e3e0'; x.style.opacity = i === 3 ? 1 : 1 - sel * .6; });
+  const fuera = 1 - P(lt, 3.3, .2), lu = muelle(lt - 2.15, 1.1, 9); traza('#guia path', sale(P(lt, 1.9, .3))); $('#guia').style.opacity = fuera * P(lt, 1.9, .05);
+  $('#lupa').style.transform = `scale(${Math.max(0, lu) * fuera})`; $('#lupa b').style.transform = `scale(${1 - .08 * Math.max(0, 1 - Math.abs(lt - 2.75) / .1)})`;
+  const h = sale(P(lt, 2.8, .25)); $('#hecho').style.opacity = h * fuera; $('#hecho').style.transform = `translateY(${(1 - h) * 40}px)`;
+  $('#chat').style.opacity = P(lt, 3.85, .2); const txt = teclea('Avísame si se libera una cancha hoy a las 19:00', lt, 4.2, 40); $('#pide').textContent = txt || ' ';
+  $$('.res').forEach((r, i) => { const a = 5.75 + i * .22, k = sale(P(lt, a, .35)); r.style.opacity = k; r.style.transform = `translateY(${(1 - k) * 34}px)`; $('i', r).style.transform = `scaleX(${mueve(P(lt, 6.7 + i * .16, .3))})`; });
+  ruta('#tic', lt, [[0, 1150, 1500], [1.65, 420, 1210, 1.75], [2.6, 850, 940, 2.75], [3.4, 1150, 1300]], .5); $('#tic').style.opacity = lt < 3.5 ? 1 : 0;
+};
+window.listo = Promise.all([document.fonts.load('700 100px Geist'), document.fonts.load('500 30px "Geist Mono"'), document.fonts.load('400px Anton'), document.fonts.ready]);
+</script></body></html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- Estilo estela. node render.mjs ejemplos/estela.html out.mp4 --size 1080x1080 --fps 60 -->
+<html lang="es"><head><meta charset="utf-8"><title>estela</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Serif:ital@1&display=block">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1080px; height: 1080px; overflow: hidden; background: #fdfdfd; color: #101113; font: 600 100px/1 Bricolage Grotesque, sans-serif; letter-spacing: -.045em; }
+section, #halo, #blob { position: absolute; inset: 0; } section { display: none; } .c { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
+#halo { background: radial-gradient(var(--rx) var(--ry) at var(--x) var(--y), var(--h), transparent 72%); }
+.serif { font-family: Instrument Serif; font-style: italic; font-weight: 400; }
+.bloque { position: absolute; left: 0; top: 0; width: 500px; height: 120px; background: #009dff; box-shadow: 0 20px 70px #009dff88; }
+.ico { position: absolute; left: 0; top: 0; width: 190px; height: 190px; margin: -95px; border-radius: 46px; overflow: hidden; box-shadow: 0 24px 50px #0003; } .ico svg { width: 100%; height: 100%; display: block; }
+.fila { position: absolute; left: 0; top: 0; width: 620px; height: 156px; margin: -78px -310px; border-radius: 36px; background: linear-gradient(90deg, #17191c, #24282d); color: #fff; padding: 36px 0 0 180px; font-size: 44px; letter-spacing: -.03em; } .fila small { display: block; margin-top: 10px; font-size: 32px; font-weight: 400; color: #a3a9b1; }
+.ventana { position: absolute; left: 110px; top: 250px; width: 860px; height: 580px; padding: 54px; border-radius: 44px; background: #17191c; color: #fff; font-size: 56px; letter-spacing: -.03em; } .campo { margin-top: 34px; padding: 28px 32px; height: 104px; border-radius: 22px; background: #25292e; font-size: 42px; font-weight: 400; letter-spacing: -.02em; white-space: pre; } .ok { position: absolute; right: 54px; bottom: 48px; padding: 26px 44px; border-radius: 22px; background: #c2431c; font-size: 40px; letter-spacing: -.03em; }
+#cinta { position: absolute; top: 470px; left: 0; white-space: pre; font-size: 140px; font-weight: 500; }
+#cursor { position: absolute; left: 0; top: 0; width: 84px; } #cursor path { fill: #101113; stroke: #fff; stroke-width: 1.500; }
+#onda { position: absolute; inset: 0; fill: none; stroke: #f0b7a3; }
+</style></head><body>
+<div id="halo"></div>
+<section id="s1"><p class="c" id="a" style="top:490px"></p></section>
+<section id="s2"><p class="c" id="a2" style="top:400px;color:#6f747b">Deja de</p><p class="c" id="b" style="top:512px"></p><div class="bloque"></div></section>
+<section id="s3"><div id="filas"></div><div id="icos"></div></section>
+<section id="s4"><div class="ventana"><p>Nueva reserva</p><div class="campo" id="c1"></div><div class="campo" id="c2"></div><span class="ok">Confirmar</span></div></section>
+<section id="s5"><p id="cinta"></p></section>
+<section id="s6"><svg id="onda" viewBox="0 0 1080 1080"><path/></svg><p class="c" id="fin" style="top:470px;font-size:150px"></p></section>
+<svg id="cursor" viewBox="0 0 24 24"><path d="M3 2l17 8-7.500 2.500L9 20z"/></svg>
+<svg id="blob" viewBox="0 0 1080 1080"><defs><filter id="bl"><feGaussianBlur stdDeviation="16"/></filter><mask id="m"><rect x="-100" y="-100" width="1280" height="1280" fill="#fff"/><path fill="#000" filter="url(#bl)"/></mask></defs><rect width="1080" height="1080" fill="#009dff" mask="url(#m)"/></svg>
+<script src="../base.js"></script>
+<script>
+const cancha = (a, b) => `<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${a}"/><g transform="rotate(24 50 50)"><rect x="24" y="8" width="52" height="84" fill="${b}"/><path d="M24 8H76V92H24zM24 50H76M50 28V72M24 28H76M24 72H76" stroke="#fff" stroke-width="3" fill="none"/></g></svg>`;
+const APPS = [['#2f6b4f', '#d0623c', 'La Arcilla', 'Tenis, techada'], ['#123a7a', '#2563eb', 'El Muro', 'Pádel, con luz'], ['#14532d', '#2f9e52', 'Cancha Norte', 'Fútbol 5'], ['#b4531a', '#f2a33c', 'La Bodega', 'Baloncesto'], ['#1b1d20', '#4b5563', 'El Patio', 'Vóley']];
+$('#a').innerHTML = trozos('Deja de'); $('#b').innerHTML = trozos('llamar a canchas'); $('#fin').innerHTML = trozos('cancha');
+$('#filas').innerHTML = APPS.map((a) => `<div class="fila">${a[2]}<small>${a[3]}</small></div>`).join(''); $('#icos').innerHTML = APPS.map((a) => `<div class="ico">${cancha(a[0], a[1])}</div>`).join('');
+const F = $$('.fila'), N = $$('.ico');
+// Mancha orgánica: un círculo cuyo radio ondula
+const mancha = (r, t, n = .12) => Array.from({ length: 73 }, (_, i) => { const a = (i / 72) * Math.PI * 2, q = r * (1 + n * Math.sin(a * 3 + t * 5) + n * .6 * Math.sin(a * 5 - t * 7) + n * .4 * Math.cos(a * 2 + t * 3)); return `${i ? 'L' : 'M'}${540 + Math.cos(a) * q} ${540 + Math.sin(a) * q}`; }).join('') + 'z';
+const halo = (x, y, rx, ry, c, o) => { const s = $('#halo').style; s.setProperty('--x', x + 'px'); s.setProperty('--y', y + 'px'); s.setProperty('--rx', rx + 'px'); s.setProperty('--ry', ry + 'px'); s.setProperty('--h', c); s.opacity = o; };
+const rapida = curva(.7, 0, .15, 1), R = azar(7), orden = Array.from({ length: 20 }, () => R());
+const entraFila = (s, i) => (1 - sale(P(s, 1.05 + i * .04, .4))) * 260;
+const corta = { fi: .01, salida: 'corta' };
+window.DUR = 9.4;
+window.render = (t) => {
+  // 0 · El color se abre en una mancha
+  $('#blob').style.display = t < 1 ? 'block' : 'none'; $('#blob path').setAttribute('d', mancha(expo(P(t, .12, .9)) * 1000, t));
+  halo(540, 540, 500, 500, '#8ccfff', .5 * (1 - P(t, .9, .5)));
+  let lt = escena('#s1', t, 0, 1.35, corta);
+  if (lt !== null) reparte('#a', lt, .3, .05, .4, (el, k, i) => { el.style.opacity = P(k, 0, .3); el.classList.toggle('serif', k < .85); veloz(el, (s) => [(1 - sale(P(s, .3 + i * .05, .4))) * 160, 0], lt); });
+  // 1 · Un bloque de luz cruza y deja las letras encendidas, en desorden
+  lt = escena('#s2', t, 1.35, 3.05, corta);
+  if (lt !== null) {
+    $('#a2').style.transform = `translateY(${lerp(90, 0, rapida(P(lt, 0, .4)))}px)`; $('#a2').style.opacity = 1 - P(lt, 1.35, .25); $('#a2').style.color = `color-mix(in srgb, #6f747b ${P(lt, 0, .4) * 100}%, #101113)`;
+    veloz($('.bloque'), (s) => [lerp(-620, 1300, curva(.5, 0, .4, 1)(P(s, .05, .55))), 505], lt, { cola: .35 }); $('.bloque').style.opacity = lt < .62 ? 1 : 0;
+    $$('#b .tz').forEach((el, i) => { const a = .2 + orden[i] * .5, f = P(lt, a + .25, .4); el.style.opacity = P(lt, a, .08); el.style.color = `color-mix(in srgb, #101113 ${f * 100}%, #009dff)`; el.style.textShadow = f < 1 ? `0 0 ${(1 - f) * 60}px #009dff` : 'none'; });
+    const s = rapida(P(lt, 1.35, .35)); $('#b').style.transform = `scale(${1 + s * .5})`; $('#b').style.opacity = 1 - s; borra($('#b'), s * 30);
+    halo(540, 560, 620, 300, '#8ccfff', .6 * P(lt, .1, .3) * (1 - P(lt, .9, .4)));
+  }
+  // 2 · Íconos en arco que caen en filas; la cámara entra en la elegida
+  lt = escena('#s3', t, 2.75, 5.5, corta);
+  if (lt !== null) {
+    const foco = rapida(P(lt, 2.15, .4)), k = rapida(P(lt, .95, .5)), z = rapida(P(lt, 2.25, .5));
+    halo(540, 1150, 900, 520, '#a5d4ff', P(lt, .1, .4) * (1 - P(lt, 1, .5)));
+    N.forEach((el, i) => {
+      const pos = (s) => { const g = lerp(1.9, 0, expo(P(s, .05 + i * .03, .8))) + (i - 2) * .42 - Math.PI / 2, q = rapida(P(s, .95 + i * .02, .5)); return [lerp(540 + Math.cos(g) * 520, 320, q), lerp(1040 + Math.sin(g) * 520, 540 + (i - 2) * 184, q)]; };
+      veloz(el, pos, lt, { cola: .45, mas: `scale(${lerp(1, .6, k)})` }); el.style.opacity = P(lt, .05, .1) * (i === 1 ? 1 : 1 - foco);
+    });
+    F.forEach((el, i) => { veloz(el, (s) => [540, 540 + (i - 2) * 184 + entraFila(s, i)], lt); el.style.opacity = sale(P(lt, 1.05 + i * .04, .4)) * (i === 1 ? 1 : 1 - foco); });
+    $('#s3').style.transformOrigin = '540px 356px'; $('#s3').style.transform = `scale(${1 + z * .7})`; $('#s3').style.opacity = 1 - P(lt, 2.4, .15); borra($('#s3'), z * (1 - z) * 60);
+  }
+  // 3 · La ventana: la cámara salta al campo que se llena
+  lt = escena('#s4', t, 5.25, 7.15, corta);
+  if (lt !== null) {
+    const z = lerp(lerp(1, 1.3, rapida(P(lt, .3, .4))), 1.2, rapida(P(lt, 1.15, .35)));
+    veloz($('.ventana'), (s) => [0, (1 - expo(P(s, 0, .5))) * 900 + lerp(lerp(0, 90, rapida(P(s, .3, .4))), -130, rapida(P(s, 1.15, .35)))], lt, { cola: .4, mas: `scale(${z})` });
+    $('#c1').textContent = teclea('El Muro', lt, .6, 30); $('#c2').textContent = teclea('Hoy, 19:00', lt, .85, 34);
+    $('.ok').style.transform = `scale(${1 - .08 * Math.max(0, 1 - Math.abs(lt - 1.6) / .1)})`;
+    halo(540, 1080, 900, 420, '#ffc9b5', P(lt, .2, .4)); $('#s4').style.opacity = 1 - P(lt, 1.72, .15);
+  }
+  // 4 · Cinta: la línea corre y el cursor de texto manda
+  lt = escena('#s5', t, 7.05, 8.35, { fi: .05, fo: .12 });
+  if (lt !== null) { $('#cinta').textContent = teclea('Reserva El Muro hoy a las 19:00', lt, .05, 30) + '|'; $('#cinta').style.transform = `translateX(${Math.min(80, 800 - $('#cinta').offsetWidth)}px)`; halo(540, 540, 800, 340, '#ffc9b5', .9); }
+  // 5 · Cierre con onda
+  lt = escena('#s6', t, 8.3, 99, { fi: .05 });
+  if (lt !== null) {
+    const k = sale(P(lt, .05, .8)), o = $('#onda'); $('path', o).setAttribute('d', mancha(60 + k * 900, t, .05)); o.style.strokeWidth = 26 * (1 - k * .6); o.style.opacity = 1 - P(lt, .5, .35);
+    reparte('#fin', lt, .05, .03, .4, (el, q, i) => { el.style.opacity = q; veloz(el, (s) => [(1 - sale(P(s, .05 + i * .03, .4))) * 120, 0], lt); }); halo(540, 540, 460, 460, '#ffc9b5', 1 - P(lt, .4, .5));
+  }
+  ruta('#cursor', t, [[0, 1200, 900], [4.75, 700, 370, 4.9], [5.6, 760, 620], [6.75, 850, 690, 6.85], [7.3, 1200, 1200]], .45); $('#cursor').style.opacity = t > 4.2 && t < 7.2 ? 1 : 0;
+};
+window.listo = Promise.all([document.fonts.load('600 84px "Bricolage Grotesque"'), document.fonts.load('italic 96px "Instrument Serif"'), document.fonts.ready]);
+</script></body></html>

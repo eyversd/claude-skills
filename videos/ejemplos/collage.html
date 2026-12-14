@@ -1,0 +1,109 @@
+<!doctype html>
+<!-- Estilo collage. node render.mjs ejemplos/collage.html out.mp4 --size 1080x1920 -->
+<html lang="es"><head><meta charset="utf-8"><title>collage</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Inter+Tight:wght@500;800&display=block">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #242325; font-family: Inter Tight, sans-serif; }
+#escena, #escena > *, .tira > * { position: absolute; inset: 0; }
+.fondo { background: #2b2a2c; overflow: hidden; } .fondo p { position: absolute; left: -120px; width: 1400px; font: 108px/1 Abril Fatface; color: #fff; opacity: .075; transform: rotate(8deg); white-space: nowrap; }
+#azul { background: #1f74e8; }
+#sol { left: 190px !important; top: 560px !important; width: 700px; height: 700px; border-radius: 50%; background: #f4b21b; }
+#titulo { inset: 265px auto auto 60px !important; font: 384px/1 Abril Fatface; letter-spacing: -.035em; color: #fff3ee; transform-origin: 0 100%; white-space: nowrap; }
+.papel { background: #fbf6ef; } .cielo { background: linear-gradient(#2f9fd0, #9fd8e6); }
+#escena svg { width: 1080px; height: 1920px; overflow: visible; }
+.borde { stroke: #fbf6ef; stroke-width: 20; stroke-linejoin: round; }
+#grano { mix-blend-mode: multiply; opacity: .5; }
+#barra { position: absolute; left: 110px; top: 1120px; width: 860px; height: 112px; border-radius: 30px; background: #fffffff2; box-shadow: 0 24px 60px #0005; display: flex; align-items: center; padding: 0 26px 0 40px; font: 500 46px Inter Tight; color: #1d1d1f; gap: 26px; letter-spacing: -.01em; }
+#barra > i { font-style: normal; color: #8b8b90; } #barra span { flex: 1; white-space: pre; } #barra b { width: 64px; height: 64px; border-radius: 18px; background: #1d1d1f; display: grid; place-items: center; } #barra b svg { width: 34px; height: 34px; }
+#sub { position: absolute; left: 0; right: 0; top: 1270px; text-align: center; } #sub span { display: inline-block; background: #5d5a5ad9; color: #fff; font: 800 50px/1 Inter Tight; text-transform: uppercase; padding: 12px 18px; }
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <pattern id="puntos" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle cx="6.5" cy="6.5" r="3.5" fill="#1b1a1c"/></pattern>
+  <pattern id="rayas" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 3H10" stroke="#1b1a1c" stroke-width="2.6"/></pattern>
+  <filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .48  0 0 0 0 .45  0 0 0 1.5 -.62"/></filter>
+  <filter id="nub" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0042 .008" numOctaves="5" seed="11"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3.4 0 0 0 -1.45"/></filter>
+</defs></svg>
+<div id="escena">
+  <div class="fondo" id="negro"></div><div class="fondo" id="azul"></div><div id="sol"></div>
+  <div id="titulo"></div>
+  <div class="tira" id="tira"><div class="papel"></div><div class="cielo"><svg><rect width="1080" height="1920" filter="url(#nub)"/></svg></div></div>
+  <svg id="aves"></svg><svg id="faro"></svg><svg id="molino"></svg>
+  <div class="tira" id="suelo"><div class="papel"></div><div id="tierra" style="background:#e2542f"></div></div>
+  <svg id="grano"><rect width="1080" height="1920" filter="url(#gr)"/></svg>
+</div>
+<div id="barra"><i>+</i><span></span><b><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></b></div>
+<p id="sub"><span></span></p>
+<script src="../base.js"></script>
+<script>
+// Una escena y las órdenes que la cambian. Subtítulos: [entra, texto], dos o tres palabras cada vez.
+const SUBS = [[.1, 'Mira esto'], [.9, 'papel y tijeras'], [2.1, '¿lo ves?'], [2.7, 'ahora'], [3.2, 'cambia el fondo'], [4.2, 'a azul'], [5, 'otro'], [5.4, 'edificio'], [6.5, 'y un sol'], [7.7, 'sin rehacer nada']];
+const ORDENES = [[2.75, 4.35, 'Cambia el fondo a azul'], [4.75, 6.1, 'Pon un molino'], [6.35, 7.6, 'Añade el sol']];
+
+// Borde rasgado: dos líneas con ruido. El papel blanco sobresale un poco de la imagen.
+function rasga(semilla, y, alto, sube, sobra) {
+  const r = azar(semilla), arriba = [], abajo = [];
+  for (let x = -40; x <= 1120; x += 14) {
+    const c = y - (x / 1080) * sube, n = (Math.sin(x * .021 + semilla) * 13 + r() * 11), m = Math.sin(x * .017 + semilla * 2) * 13 + r() * 11;
+    arriba.push([x, c + n - sobra * (.5 + r())]); abajo.unshift([x, c + alto + m + sobra * (.5 + r())]);
+  }
+  return [arriba, abajo];
+}
+const poli = (a) => `polygon(${a.map(([x, y]) => `${x}px ${y}px`).join(',')})`;
+const [pa, pb] = rasga(5, 850, 560, 170, 15), [ca, cb] = rasga(5, 850, 560, 170, 0);
+const [sa, sb] = rasga(23, 1660, 700, -50, 15), [ta, tb] = rasga(23, 1660, 700, -50, 0);
+$('#suelo .papel').style.clipPath = poli([...sa, ...sb]); $('#tierra').style.clipPath = poli([...ta, ...tb]);
+
+$$('.fondo').forEach((f) => { f.innerHTML = ['noticias del puerto', 'crece la marea hoy', 'se busca guardián', 'llega el último barco', 'viento del noroeste', 'faro nuevo en la costa', 'aviso a navegantes'].map((s, i) => `<p style="top:${i * 270 - 60}px">${s} ${s}</p>`).join(''); });
+$('#titulo').textContent = 'Costa';
+
+// Recorte: la silueta con borde de papel debajo, y encima el dibujo con sombra de puntos y rayas de grabado.
+const recorte = (silueta, detalle) => `<g class="borde" fill="#fbf6ef">${silueta}</g>${detalle}`;
+const TORRE = 'M400 1900 L452 900 H628 L680 1900Z';
+$('#faro').innerHTML = recorte(`<path d="${TORRE}"/><path d="M425 900V860H655V900Z"/><path d="M462 860V712H618V860Z"/><path d="M446 712Q540 590 634 712Z"/><path d="M534 630V570H546V630Z"/>`, `
+  <path d="${TORRE}" fill="#f2e6d2"/><path d="M443 1070L434 1240H646L637 1070ZM424 1420L415 1590H665L656 1420Z" fill="#d8432b"/>
+  <path d="M560 900H628L680 1900H590Z" fill="url(#puntos)" opacity=".62"/><path d="M400 1900L452 900H482L446 1900Z" fill="url(#rayas)" opacity=".28"/>
+  <g fill="#22303d"><path d="M522 965h36v66q-18-22-36 0zM520 1300h40v72q-20-24-40 0z"/></g>
+  <path d="M425 900V860H655V900Z" fill="#3a3b3f"/><path d="M462 860V712H618V860Z" fill="#ffd873"/><path d="M462 712h156v148H462zM514 712v148M566 712v148M462 786h156" fill="none" stroke="#3a3b3f" stroke-width="11"/>
+  <path d="M446 712Q540 590 634 712Z" fill="#d8432b"/><path d="M552 634Q600 655 634 712H566Z" fill="url(#puntos)" opacity=".6"/><path d="M534 634V570H546V634Z" fill="#3a3b3f"/>`);
+const CASA = 'M372 1900L436 1010H644L708 1900Z', ASPA = '<path d="M-9 0V-400H9V0Z"/><path d="M9-100H100V-390H9Z"/>';
+const aspas = [0, 90, 180, 270].map((g) => `<g transform="rotate(${g})">${ASPA}</g>`).join('');
+const pala = [0, 90, 180, 270].map((g) => `<g transform="rotate(${g})"><path d="M9-100H100V-390H9Z" fill="#f7efe0"/><path d="M9-100H100V-390H9Z" fill="url(#rayas)" opacity=".35"/><path d="M9-100H100V-390H9ZM54-100V-390M9-196H100M9-293H100" fill="none" stroke="#5a4632" stroke-width="6"/><path d="M-9 0V-400H9V0Z" fill="#5a4632"/></g>`).join('');
+$('#molino').innerHTML = recorte(`<path d="${CASA}"/><path d="M412 1010Q540 800 668 1010Z"/>`, `
+  <path d="${CASA}" fill="#f2e6d2"/><path d="M566 1010H644L708 1900H612Z" fill="url(#puntos)" opacity=".62"/><path d="M372 1900L436 1010H468L420 1900Z" fill="url(#rayas)" opacity=".28"/>
+  <path d="M412 1010Q540 800 668 1010Z" fill="#2c5d4b"/><path d="M570 920Q630 944 668 1010H592Z" fill="url(#puntos)" opacity=".6"/>
+  <g fill="#22303d"><path d="M512 1150h56v84h-56zM512 1390h56v84h-56z"/></g>`) + `<g transform="translate(540 985)"><g class="gira"><g class="borde" fill="#fbf6ef">${aspas}</g>${pala}</g><circle r="26" fill="#3a2d20"/></g>`;
+const AVES = [[150, 900, 1], [330, 760, .7], [760, 800, .85], [900, 930, 1.1], [840, 690, .6]];
+$('#aves').innerHTML = AVES.map(() => '<path fill="none" stroke="#20242a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>').join('');
+
+window.DUR = 9;
+window.render = (t) => {
+  const t12 = Math.floor(t * 12) / 12;                                     // lo dibujado a mano se mueve a 12 cuadros por segundo
+  // Cámara: avanza siempre, frenando. Al llegar la barra, un golpe de desenfoque de 0,3 s
+  const golpe = Math.sin(Math.PI * P(t, 2.15, .32));
+  $('#escena').style.transform = `scale(${1 + .07 * sale(P(t, 0, 4)) + .03 * P(t, 4, 5)})`; $('#escena').style.filter = golpe > .01 ? `blur(${golpe * 16}px)` : 'none';
+  // Título y tira se descubren de izquierda a derecha
+  const k = sale(P(t, .05, .75)), ti = $('#titulo');
+  ti.style.clipPath = `polygon(0 -20%, ${k * 112}% -20%, ${k * 104}% 120%, 0 120%)`; ti.style.transform = `rotate(-7deg) translateY(${(1 - sale(P(t, 0, 1.2))) * 60}px)`;
+  const corte = sale(P(t, 0, .6)) * 1180, filo = (a) => a.filter(([x]) => x <= corte), r = azar(3 + Math.floor(t * 12));
+  const lado = (y0, y1) => corte < 1120 ? Array.from({ length: 12 }, (_, i) => [corte + r() * 26, lerp(y0, y1, i / 11)]) : [];
+  const tapa = (a, b) => { const A = filo(a), B = filo(b); return A.length && B.length ? poli([...A, ...lado(A.at(-1)[1], B[0][1]), ...B]) : 'inset(100%)'; };
+  $('#tira .papel').style.clipPath = tapa(pa, pb); $('.cielo').style.clipPath = tapa(ca, cb); $('.cielo svg').style.transform = `translateX(${-60 + t * 14}px) scale(1.2)`;
+  $('#suelo').style.transform = `translateY(${(1 - sale(P(t, .1, .9))) * 500}px)`;
+  // Orden 1: el fondo nuevo barre al viejo. 2: un recorte baja y el otro sube. 3: el sol crece detrás
+  $('#azul').style.clipPath = `inset(0 ${(1 - mueve(P(t, 4.05, .4))) * 100}% 0 0)`;
+  const baja = entra(P(t, 5.75, .28)), sube = muelle(t - 5.98, 1.1, 6.5);
+  $('#faro').style.transform = `translateY(${(1 - expo(P(t, .1, 1.7))) * 1000 + baja * 1500}px)`; $('#faro').style.visibility = baja >= 1 ? 'hidden' : 'visible';
+  $('#molino').style.transform = `translateY(${(1 - sube) * 1200}px)`; $('#molino').style.visibility = t < 5.98 ? 'hidden' : 'visible'; $('.gira').setAttribute('transform', `rotate(${12 + (t12 - 6) * 38})`);
+  $('#sol').style.transform = `scale(${muelle(t - 7.25, 1.2, 6)})`;
+  $$('#aves path').forEach((p, i) => { const [x, y, s] = AVES[i], a = Math.sin(t12 * 9 + i * 2) * 26, e = (1 - sale(P(t, .25 + i * .06, .9))) * 700; p.setAttribute('d', `M-56 ${a}Q-28 -34 0 0Q28 -34 56 ${a}`); p.setAttribute('transform', `translate(${x + t12 * 18 + e} ${y - t12 * 7}) scale(${s})`); });
+  // Barra de órdenes
+  const on = sale(P(t, 2.3, .45)) * (1 - entra(P(t, 7.65, .3))), b = $('#barra'), o = ORDENES.findLast((q) => t >= q[0] - .4) || ORDENES[0], [a, z, txt] = o;
+  b.style.opacity = on; b.style.transform = `translateY(${(1 - on) * 50}px) scale(${lerp(.94, 1, on)})`;
+  const letras = Math.min(txt.length, Math.floor(Math.max(0, t - a) * 24)) - Math.floor(Math.max(0, t - z) * 70);
+  $('#barra span').textContent = txt.slice(0, Math.max(0, letras)) + (t % .8 < .5 ? '|' : ' ');
+  const pulso = Math.max(...[4, 5.68, 7.2].map((c) => 1 - Math.abs(t - c) / .1), 0); $('#barra b').style.transform = `scale(${1 - .2 * pulso})`;
+  $('#sub span').textContent = SUBS.findLast((s) => t >= s[0])?.[1] || ''; $('#sub').style.visibility = t < .1 ? 'hidden' : 'visible';
+};
+window.listo = Promise.all([document.fonts.load('470px "Abril Fatface"'), document.fonts.load('500 46px "Inter Tight"'), document.fonts.load('800 50px "Inter Tight"'), document.fonts.ready]);
+</script></body></html>

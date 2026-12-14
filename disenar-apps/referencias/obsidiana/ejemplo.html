@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Ejemplo del estilo Obsidiana. Datos ficticios. En un producto, sirve las fuentes con la app en lugar de Google Fonts. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Obsidiana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --obsidiana: #0e1116; --grafito: #1f2530; --oro: #c9a24a; --oro-claro: #e7c97a; --niebla: #f3f4f6; --gris: #5a6a80; --sale: cubic-bezier(.32, .72, 0, 1); }
+* { box-sizing: border-box; margin: 0; }
+body { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; background: var(--niebla); color: var(--obsidiana); font: 400 15px/1.5 Inter, sans-serif; }
+aside { padding: 28px 16px; background: var(--obsidiana); color: #b4bcc8; }
+.marca { display: flex; align-items: center; gap: 12px; padding: 0 12px 32px; color: #fff; font: 600 18px Sora; }
+aside a { display: block; padding: 11px 14px; border-radius: 10px; color: inherit; text-decoration: none; }
+aside a[aria-current] { background: #c9a24a29; color: var(--oro-claro); }
+main { padding: 40px; display: grid; gap: 24px; align-content: start; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+h1, h2 { font-family: Sora; font-weight: 600; letter-spacing: -.02em; } h1 { font-size: 30px; } h2 { font-size: 17px; margin-bottom: 16px; }
+button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--oro); color: var(--obsidiana); font: 600 15px Inter; cursor: pointer; }
+:focus-visible { outline: 2px solid #7a5c14; outline-offset: 3px; }
+.umbral { display: flex; align-items: center; gap: 32px; padding: 32px 36px; border-radius: 16px; background: var(--obsidiana); color: #fff; }
+.umbral svg { width: 92px; flex: none; } path { fill: none; stroke: var(--oro); stroke-linecap: round; stroke-linejoin: round; stroke-width: 4; stroke-dasharray: 1; animation: traza 1.5s var(--sale) backwards; }
+@keyframes traza { from { stroke-dashoffset: 1; } }
+.ante { font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--oro-claro); }
+.umbral strong { display: block; margin: 8px 0 4px; font: 600 32px/1.15 Sora; letter-spacing: -.02em; } .umbral p:last-child { color: #b4bcc8; }
+.dos { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; }
+section { padding: 24px; border: 1px solid #e2e7ef; border-radius: 16px; background: #fff; }
+li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #e2e7ef; } ul { list-style: none; padding: 0; } li span { color: var(--gris); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+@media (max-width: 800px) { body { display: block; } aside { display: none; } main { padding: 24px 20px; } header { display: grid; gap: 20px; } .dos { grid-template-columns: 1fr; } .umbral { padding: 24px; gap: 20px; } }
+</style></head><body>
+<aside><div class="marca"><svg width="30" viewBox="0 0 64 64"><path pathLength="1" d="M8 56V16h48v40M32 16v40"/></svg>Cancha</div><a href="#" aria-current="page">Hoy</a><a href="#">Agenda</a><a href="#">Equipos</a><a href="#">Cobros</a></aside>
+<main><header><h1>Buenas tardes, Camila</h1><button>Nueva reserva</button></header>
+<div class="umbral"><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M8 56V16h48v40"/><path pathLength="1" d="M24 56V32h16v24"/></svg><div><p class="ante">En la cancha 1</p><strong>Los Tigres</strong><p>Entraron a las 18:00. Salen a las 19:00.</p></div></div>
+<div class="dos"><section><h2>Lo que sigue</h2><ul><li><b>Atlético Norte</b><span>19:00, cancha 2</span></li><li><b>Las Panteras</b><span>20:00, cancha 1</span></li><li><b>Amigos del barrio</b><span>21:00, cancha 3</span></li></ul></section><section><h2>Requiere atención</h2><ul><li><b>Las Panteras</b><span>Debe $80.000</span></li><li><b>Cancha 3</b><span>Sin luz lateral</span></li></ul></section></div></main>
+</body></html>

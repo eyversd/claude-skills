@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Ejemplo del estilo Suizo. Datos ficticios. En un producto, sirve las fuentes con la app en lugar de Google Fonts. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Suizo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62,800&family=Chivo+Mono:wght@400;700&display=swap">
+<style>
+:root { --tinta: #2e2e30; --rojo: #ff2400; --gris: #6e6e73; --linea: #e6e6e6; --curva: cubic-bezier(.65, 0, .35, 1); }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; background: #fff; color: var(--tinta); font: 400 12px/1.5 Chivo Mono, monospace; }
+header { display: flex; justify-content: space-between; padding: 24px; text-transform: uppercase; }
+h1, .n { font: 800 44px/.82 Archivo; font-stretch: 62%; letter-spacing: -.035em; text-transform: uppercase; color: #1d1d1f; }
+.escena { display: flex; justify-content: center; padding: 48px 0 56px; perspective: 700px; }
+.cubo { position: relative; width: 84px; height: 84px; transform-style: preserve-3d; animation: gira 14s linear infinite; }
+.cubo i { position: absolute; inset: 0; } .cubo i:nth-child(1) { background: #ff2400; transform: translateZ(42px); } .cubo i:nth-child(2) { background: #c91c00; transform: rotateY(90deg) translateZ(42px); } .cubo i:nth-child(3) { background: #e62000; transform: rotateY(180deg) translateZ(42px); } .cubo i:nth-child(4) { background: #a81700; transform: rotateY(-90deg) translateZ(42px); } .cubo i:nth-child(5) { background: #ff5a3c; transform: rotateX(90deg) translateZ(42px); } .cubo i:nth-child(6) { background: #8c1400; transform: rotateX(-90deg) translateZ(42px); }
+@keyframes gira { from { transform: rotateX(-24deg) rotateY(32deg); } to { transform: rotateX(-24deg) rotateY(392deg); } }
+main { width: min(620px, 100% - 40px); margin: 0 auto 60px; }
+.fila { border-bottom: 1px solid var(--linea); } .fila > button { display: flex; justify-content: space-between; width: 100%; min-height: 44px; align-items: center; padding: 0; border: 0; background: none; color: inherit; font: 700 12px Chivo Mono; text-transform: uppercase; cursor: pointer; }
+.fila > button span:last-child { font-weight: 400; color: var(--gris); } .fila > button:hover span:first-child, [aria-expanded=true] span:first-child { color: var(--rojo); }
+.panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 450ms var(--curva); } .panel > div { overflow: hidden; visibility: hidden; transition: visibility 450ms; } [aria-expanded=true] + .panel { grid-template-rows: 1fr; } [aria-expanded=true] + .panel > div { visibility: visible; }
+.cifras { display: grid; grid-template-columns: repeat(3, 1fr); padding: 16px 0 24px; text-transform: uppercase; } .n { display: block; font-size: 52px; line-height: .95; margin-bottom: 8px; }
+:focus-visible { outline: 1px solid var(--rojo); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .cubo { transform: rotateX(-24deg) rotateY(32deg); } }
+</style></head><body>
+<header><h1>Cancha</h1><span>Sábado 14</span></header><div class="escena" aria-hidden="true"><div class="cubo"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<main><div class="fila"><button aria-expanded="true"><span>Hoy</span><span>12 reservas</span></button><div class="panel"><div><div class="cifras"><div><span class="n">12</span>Reservas</div><div><span class="n">83%</span>Ocupación</div><div><span class="n">2</span>Horas libres</div></div></div></div></div>
+<div class="fila"><button aria-expanded="false"><span>Los Tigres</span><span>En juego</span></button><div class="panel"><div><p>Cancha 1, de 18:00 a 19:00. Pagada.<br><br></p></div></div></div>
+<div class="fila"><button aria-expanded="false"><span>Atlético Norte</span><span>19:00</span></button><div class="panel"><div><p>Cancha 2, de 19:00 a 20:00. Pagada.<br><br></p></div></div></div>
+<div class="fila"><button aria-expanded="false"><span>Las Panteras</span><span>20:00</span></button><div class="panel"><div><p>Cancha 1, de 20:00 a 21:00. Debe $80.000.<br><br></p></div></div></div></main>
+<script>document.querySelectorAll('.fila > button').forEach(b => b.onclick = () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'));</script>
+</body></html>

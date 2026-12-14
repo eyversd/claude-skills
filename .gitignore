@@ -1,0 +1,5 @@
+__pycache__/
+node_modules/
+diseno-apple/references/hig/*
+!diseno-apple/references/hig/liquid-glass.md
+diseno-apple/references/hig-lookup.md

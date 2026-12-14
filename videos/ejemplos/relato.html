@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Estilo relato. node render.mjs ejemplos/relato.html out.mp4 --size 1080x1920 -->
+<html lang="es"><head><meta charset="utf-8"><title>relato</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=block">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0c; font: 500 84px/1.26 Inter Tight, sans-serif; letter-spacing: -.035em; }
+section { position: absolute; inset: 0; display: none; background: var(--f); color: var(--t); } section > * { position: absolute; left: 90px; right: 90px; }
+.noche { --f: #0b0b0c; --t: #f4f4f1; --c: #19191b; --b: #323236; } .hueso { --f: #e7e8dd; --t: #16170f; --c: #f6f6f0; --b: #c9cabb; } .papel { --f: #ffffff; --t: #111113; --c: #f3f4f6; --b: #d9dbe0; }
+.voz { top: 270px; } .voz .acento { font-weight: 700; } .voz .marco { font: italic 400 104px/.9 Instrument Serif; letter-spacing: -.02em; padding: 4px 18px 12px; margin: 0 4px; outline: 4px solid #2f7bff; background: linear-gradient(#2f7bff, #2f7bff) -9px -9px / 18px 18px no-repeat, #2f7bff1f; } .marco::before, .marco::after { content: ""; position: absolute; width: 18px; height: 18px; background: #fff; border: 4px solid #2f7bff; } .marco::before { left: -11px; top: -11px; } .marco::after { right: -11px; bottom: -11px; } .tz { position: relative; }
+.mono { font: 500 32px/1.3 JetBrains Mono; letter-spacing: -.02em; }
+.horas { top: 860px; display: grid; gap: 22px; } .horas div { display: flex; justify-content: space-between; align-items: center; height: 138px; padding: 0 44px; border-radius: 30px; background: var(--c); border: 2px solid var(--b); font-size: 52px; } .horas .mono { color: #ff8a7a; }
+.iso { top: 1170px; height: 0; perspective: 2600px; } .capa { position: absolute; left: 220px; width: 640px; height: 640px; margin-top: -320px; border-radius: 44px; border: 3px solid var(--b); background: var(--c); } .capa svg { width: 100%; height: 100%; } .rot { left: 0 !important; z-index: 9; right: auto !important; color: #4b4d3c; }
+#rejilla { top: 1010px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 16px; } #rejilla i { aspect-ratio: 1; border-radius: 20px; background: #e6e8ec; } #cuenta { top: 690px; font-size: 240px; font-weight: 700; line-height: 1; letter-spacing: -.06em; font-variant-numeric: tabular-nums; } #cuenta small { font-size: 46px; font-weight: 500; letter-spacing: -.02em; margin-left: 40px; color: #5d616b; }
+.ficha { top: 900px; padding: 56px; border-radius: 48px; background: var(--c); border: 2px solid var(--b); } .ficha h3 { font-size: 84px; } .ficha p { font-size: 46px; color: #b4b4b8; margin-top: 12px; } .ficha b { display: block; margin-top: 54px; padding: 38px; border-radius: 30px; background: #d7f24a; color: #14180a; text-align: center; font-size: 56px; font-weight: 600; }
+#bola { position: absolute; left: 0; top: 0; width: 190px; height: 210px; margin: -210px 0 0 -95px; } #firma { position: absolute; left: 0; right: 0; bottom: 170px; text-align: center; mix-blend-mode: difference; color: #8c8c8c; }
+</style></head><body>
+<section id="s1" class="noche"><p class="voz"></p><div class="horas"></div></section>
+<section id="s2" class="hueso"><p class="voz"></p><div class="iso"></div></section>
+<section id="s3" class="papel"><p class="voz"></p><p id="cuenta"><span></span><small>horas revisadas</small></p><div id="rejilla"></div></section>
+<section id="s4" class="noche"><p class="voz"></p><div class="ficha"><h3>El Muro</h3><p>Pádel, hoy a las 19:00</p><b>Reservar</b></div></section>
+<svg id="bola" viewBox="0 0 12 13" shape-rendering="crispEdges"></svg>
+<p id="firma" class="mono">cancha / historia 01</p>
+<script src="../base.js"></script>
+<script>
+// Guion: [sección, entra, sale, frase, cuándo entra cada palabra]. *firme* en negrita, _marco_ con recuadro.
+// Con locución real, los tiempos salen de la marca de cada palabra.
+const GUION = [
+  ['#s1', 0, 3.3, 'Son las *siete* y tu cancha está _ocupada_', [.15, .35, .5, .95, 1.1, 1.3, 1.6, 1.85]],
+  ['#s2', 3.1, 6.3, 'La app separa _cada_ *capa* de tu tarde', [.3, .45, .65, 1.0, 1.3, 1.65, 1.8, 1.95]],
+  ['#s3', 6.1, 9, 'y mira *todas* las horas _de una vez_', [.3, .45, .65, .95, 1.1, 1.5]],
+  ['#s4', 8.8, 99, 'Queda *una* y es _tuya_', [.3, .6, .95, 1.1, 1.35]]];
+const parte = (f) => f.match(/_[^_]+_|\S+/g).map((p) => `<span class="tz${p[0] === '_' ? ' acento marco' : p[0] === '*' ? ' acento' : ''}">${p.replace(/[*_]/g, '')}</span>`).join(' ');
+GUION.forEach(([s, , , f]) => { $(s + ' .voz').innerHTML = parte(f); });
+$('.horas').innerHTML = ['17:00', '18:00', '19:00', '20:00'].map((h) => `<div>${h}<span class="mono">ocupada</span></div>`).join('');
+const CAPAS = [['clima', '<path d="M150 400a90 90 0 1 1 30-176 120 120 0 0 1 226 20 84 84 0 1 1 24 156z" fill="#9db8d6"/>'], ['amigos', '<g fill="#e0835c"><circle cx="210" cy="250" r="62"/><circle cx="430" cy="250" r="62"/><path d="M110 440a100 100 0 0 1 200 0zM330 440a100 100 0 0 1 200 0z"/></g>'], ['cancha', '<rect x="60" y="60" width="520" height="520" fill="#3f8a5c"/><path d="M110 110H530V530H110zM110 320H530M320 200V440M110 200H530M110 440H530" fill="none" stroke="#fff" stroke-width="9"/>']];
+$('.iso').innerHTML = CAPAS.map((c) => `<div class="capa"><svg viewBox="0 0 640 640">${c[1]}</svg></div>`).join('') + CAPAS.map((c) => `<p class="rot mono" style="position:absolute">${c[0]}</p>`).join('');
+$('#rejilla').innerHTML = '<i></i>'.repeat(48);
+// Mascota propia: una pelota en pixeles. g amarillo, o sombra, w costura, k ojos y patas.
+const BOLA = ['...gggggg...', '..gggggggg..', '.wggggggggw.', 'ggwggggggwgg', 'ggwkggggkwgg', 'ggwkggggkwgg', 'ggwggggggwgg', '.wggggggggw.', '..oooooooo..', '...oooooo...'];
+const TINTA = { g: '#d7f24a', o: '#a9c52a', w: '#ffffff', k: '#16170f' };
+$('#bola').innerHTML = BOLA.map((f, y) => [...f].map((c, x) => TINTA[c] ? `<rect ${c === 'k' ? 'class="ojo"' : ''} x="${x}" y="${y}" width="1.02" height="1.02" fill="${TINTA[c]}"/>` : '').join('')).join('') + '<rect class="pata" x="3" y="10" width="2" height="3" fill="#8ea51f"/><rect class="pata" x="7" y="10" width="2" height="3" fill="#8ea51f"/>';
+const R = azar(4), turno = Array.from({ length: 48 }, () => R());
+// Por dónde va la mascota: [llega, x, y del suelo]. Entre puntos camina; si sube o baja, salta.
+const PASOS = [[0, -140, 852], [.9, 780, 852], [2.2, 780, 852], [2.6, 780, 852], [4, 760, 930], [5.6, 760, 930], [6.6, 890, 1002], [8.4, 890, 1002], [9.4, 800, 892], [10.6, 800, 892], [11, 800, 892]];
+window.DUR = 12;
+window.render = (t) => {
+  GUION.forEach(([s, a, b, , w], i) => {
+    const e = $(s), on = t >= a && t < b, lt = t - a; e.style.display = on ? 'block' : 'none'; if (!on) return;
+    // Cambio de fondo: un círculo que crece desde la mascota, 0,35 s
+    e.style.clipPath = i ? `circle(${mueve(P(lt, 0, .35)) * 2100}px at ${540}px ${1000}px)` : 'none'; dicta(s + ' .voz', lt, w);
+  });
+  $$('.horas div').forEach((d, i) => { const k = sale(P(t, .35 + i * .12, .4)), o = P(t, 1.85 + i * .07, .15); d.style.opacity = k * lerp(1, i === 2 ? 1 : .5, o); d.style.transform = `translateY(${(1 - k) * 60}px)`; $('span', d).style.opacity = o; });
+  // Capas: primero una sola hoja plana; gira a isométrica y se separan
+  const g = mueve(P(t, 3.5, .7)), sep = muelle(t - 4.1, 1, 6);
+  $$('.capa').forEach((c, i) => { c.style.transform = `translateY(${(1 - i) * -230 * sep}px) rotateX(${58 * g}deg) rotateZ(${-45 * g}deg) scale(${lerp(.95, .8, g)})`; c.style.zIndex = 3 - i; c.style.opacity = .95 * P(t, 3.3, .25); });
+  $$('.rot').forEach((r, i) => { const k = sale(P(t, 4.4 + i * .12, .35)); r.style.opacity = k; r.style.transform = `translate(${(1 - k) * -30}px, ${(1 - i) * -230 - 20}px)`; });
+  const n = mueve(P(t, 6.7, 1.5)); $('#cuenta span').textContent = Math.round(48 * n);
+  $$('#rejilla i').forEach((c, i) => { const k = P(n, turno[i] * .94, .06), una = i === 29 ? P(t, 8.3, .2) : 0; c.style.background = una ? `color-mix(in srgb, #8ab800 ${una * 100}%, #24262b)` : `color-mix(in srgb, #24262b ${k * 100}%, #e6e8ec)`; c.style.transform = `scale(${1 - .18 * Math.sin(Math.PI * k) + .18 * una})`; });
+  const f = muelle(t - 9.1, 1, 7); $('.ficha').style.transform = `translateY(${(1 - f) * 500}px)`; $('.ficha b').style.transform = `scale(${1 - .05 * Math.max(0, 1 - Math.abs(t - 10.75) / .14)})`; $('.ficha b').textContent = t > 10.8 ? 'Reservada' : 'Reservar';
+  // Mascota
+  const j = PASOS.findLastIndex((p) => t >= p[0]), A = PASOS[j], B = PASOS[j + 1] || A, k = B === A ? 1 : P(t, A[0], B[0] - A[0]), anda = A[1] !== B[1] && k < 1, salta = A[2] !== B[2] ? P(k, .55, .45) : 0;
+  const x = lerp(A[1], B[1], mueve(k)), y = lerp(A[2], B[2], salta) - Math.sin(Math.PI * salta) * 160, toque = t > 10.45 && t < 10.95 ? Math.sin(Math.PI * P(t, 10.45, .5)) * 70 : 0;
+  $('#bola').style.transform = `translate(${x}px, ${y - toque - (anda && !salta ? Math.abs(Math.sin(t * 16)) * 10 : 0)}px) scaleY(${1 - .03 * (1 + Math.sin(t * 5))})`; $('#bola').style.transformOrigin = '50% 100%';
+  $$('.pata').forEach((p, i) => p.setAttribute('height', anda && Math.floor(t * 9) % 2 === i ? 1.6 : 3)); $$('.ojo').forEach((o) => { o.style.opacity = (t % 2.3) > 2.18 ? 0 : 1; });
+};
+window.listo = Promise.all([document.fonts.load('500 84px "Inter Tight"'), document.fonts.load('italic 104px "Instrument Serif"'), document.fonts.load('500 32px "JetBrains Mono"'), document.fonts.ready]);
+</script></body></html>

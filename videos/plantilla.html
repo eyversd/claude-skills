@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Copia este archivo y base.js junto al proyecto. Cambia :root y T; agrega una <section> por escena. -->
+<html><head><meta charset="utf-8"><title>video</title>
+<style>
+:root { --fondo: #0a0b0d; --texto: #f5f6f8; --suave: #9aa0ab; --acento: #8ea2ff; --luz: #1b32b3; --fuente: Geist, Inter, system-ui, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1920px; height: 1080px; overflow: hidden; background: var(--fondo); color: var(--texto); font-family: var(--fuente); }
+section { position: absolute; inset: 0; display: none; }
+#luz { position: absolute; width: 1500px; height: 1500px; border-radius: 50%; background: radial-gradient(closest-side, var(--luz), transparent); opacity: .5; }
+.centro { position: absolute; left: 0; width: 100%; text-align: center; }
+h1 { font-size: 104px; line-height: 1.06; font-weight: 600; letter-spacing: -.035em; }
+.kick { font-size: 22px; letter-spacing: .24em; text-transform: uppercase; color: var(--suave); }
+.pal { display: inline-block; overflow: hidden; padding: .08em .04em .18em; margin: -.08em -.04em -.18em; vertical-align: top; }
+.pal > i { display: inline-block; font-style: normal; }
+.acento { color: var(--acento); }
+</style></head><body>
+<div id="luz"></div>
+<section id="s1"><h1 class="centro" id="lema" style="top:470px"></h1></section>
+<section id="fin"><h1 class="centro" id="cierre" style="top:440px"></h1><p class="centro kick" id="url" style="top:610px"></p></section>
+<script src="base.js"></script>
+<script>
+const T = { es: { lema: 'Tu lema, *aquí.*', cierre: 'Empieza *hoy.*', url: 'ejemplo.com' }, en: { lema: 'Your tagline, *here.*', cierre: 'Start *today.*', url: 'example.com' } }[LANG];
+$('#lema').innerHTML = partir(T.lema); $('#cierre').innerHTML = partir(T.cierre); $('#url').textContent = T.url;
+window.DUR = 7;
+window.render = (t) => {
+  $('#luz').style.transform = `translate(${700 + Math.sin(t * .35) * 420}px, ${-260 + Math.cos(t * .3) * 260}px)`;
+  let lt = escena('#s1', t, 0, 3.6, { salida: 'desenfoca' });
+  if (lt !== null) palabras('#lema', lt, .3);
+  lt = escena('#fin', t, 3.5, 99);
+  if (lt !== null) { palabras('#cierre', lt, .2); aparece('#url', lt, .9); }
+};
+window.listo = Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]);
+</script></body></html>

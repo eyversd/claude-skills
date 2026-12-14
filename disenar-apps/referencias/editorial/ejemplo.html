@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Ejemplo del estilo Editorial. Datos ficticios. En un producto, sirve las fuentes con la app en lugar de Google Fonts. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Chivo+Mono:wght@400;700&display=swap">
+<style>
+:root { --papel: #f5f5f5; --tinta: #1d1d1f; --noche: #14161f; --turquesa: #19b3a6; --hondo: #08766e; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; background: var(--papel); color: var(--tinta); font: 400 14px/1.55 Chivo Mono, monospace; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid #1d1d1f; }
+.eti { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; } .acento { color: var(--hondo); }
+h1, .hora, .dato b { font-family: Archivo; font-weight: 800; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.03em; }
+.abre { display: grid; grid-template-columns: 1fr 300px; gap: 40px; align-items: end; padding: 48px 40px 40px; }
+h1 { font-size: 76px; line-height: .94; } h1 span { display: block; color: var(--hondo); }
+button { width: 100%; min-height: 52px; margin-top: 20px; border: 0; background: var(--tinta); color: #fff; font: 700 14px Chivo Mono; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
+button:hover { background: var(--hondo); } :focus-visible { outline: 2px solid var(--hondo); outline-offset: 3px; }
+.filas { background: var(--noche); color: #fff; padding: 12px 40px 20px; }
+.fila { display: grid; grid-template-columns: 210px 1fr 140px 170px; align-items: baseline; gap: 16px; padding: 16px 0; border-top: 1px solid #ffffff2e; animation: llega 300ms ease-out backwards; } .fila:first-child { border: 0; }
+.fila:nth-child(2) { animation-delay: 60ms; } .fila:nth-child(3) { animation-delay: 120ms; } .fila:nth-child(4) { animation-delay: 180ms; }
+@keyframes llega { from { opacity: 0; transform: translateX(40px); } }
+.hora { font-size: 46px; line-height: 1; } .fila.ya .hora, .fila.ya .eti { color: var(--turquesa); } .fila .eti:last-child { text-align: right; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+@media (max-width: 800px) { header, .abre, .filas { padding-inline: 20px; } .abre { grid-template-columns: 1fr; } h1 { font-size: 44px; } .fila { grid-template-columns: 130px 1fr; } .hora { font-size: 32px; } }
+</style></head><body>
+<header><span class="eti">Cancha</span><span class="eti acento">Sábado 14</span></header>
+<div class="abre"><h1>Doce partidos.<span>Una agenda.</span></h1><div><p>Quedan dos horas libres hoy, las dos en la cancha 3.</p><button>Nueva reserva</button></div></div>
+<div class="filas"><div class="fila ya"><span class="hora">18:00</span><span>Los Tigres</span><span>Cancha 1</span><span class="eti">En juego</span></div><div class="fila"><span class="hora">19:00</span><span>Atlético Norte</span><span>Cancha 2</span><span class="eti">Pagada</span></div><div class="fila"><span class="hora">20:00</span><span>Las Panteras</span><span>Cancha 1</span><span class="eti">Por cobrar</span></div><div class="fila"><span class="hora">21:00</span><span>Amigos del barrio</span><span>Cancha 3</span><span class="eti">Pagada</span></div></div>
+</body></html>

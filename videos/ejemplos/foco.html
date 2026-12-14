@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Estilo foco. node render.mjs ejemplos/foco.html out.mp4 --fps 60 -->
+<html lang="es"><head><meta charset="utf-8"><title>foco</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=block">
+<style>
+:root { --lima: #9be82a; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1920px; height: 1080px; overflow: hidden; background: #050a05; color: #f3f8ee; font: 600 120px/1.1 Manrope, sans-serif; letter-spacing: -.045em; }
+#luz, section { position: absolute; inset: 0; } section { display: none; } .c { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
+#luz { background: radial-gradient(var(--r) var(--r) at var(--x) var(--y), #8fe31bcc, #4c9a0c88 38%, #16380699 66%, transparent 100%); }
+.logo { display: flex; justify-content: center; align-items: center; gap: 36px; font-size: 170px; font-weight: 700; top: 440px; } .marca { width: 150px; height: 150px; }
+.esc { position: absolute; inset: 0; perspective: 1900px; } #tel { position: absolute; left: 750px; top: 90px; width: 420px; height: 880px; padding: 100px 34px 0; border-radius: 76px; border: 12px solid #20261f; background: #0b120b; box-shadow: 0 0 0 3px #4c5a48, 0 60px 160px #000; transform-origin: 50% 48.75%; } #tel .ic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 26px; } #tel i { aspect-ratio: 1; border-radius: 26px; background: #243024; } #tel i.yo { background: var(--lima); display: grid; place-items: center; } #tel .yo svg { width: 70%; height: auto; } .hora { text-align: center; font-size: 92px; margin-bottom: 44px; }
+.fila { position: absolute; left: 460px; top: 0; width: 1000px; height: 148px; padding: 0 48px; border-radius: 40px; display: flex; align-items: center; justify-content: space-between; background: #142013; border: 2px solid #ffffff1f; font-size: 54px; letter-spacing: -.03em; } .fila span { font-size: 40px; font-weight: 500; color: #b9c8b1; }
+.acento { color: var(--lima); position: relative; } #raya { position: absolute; left: 0; top: 0; height: 12px; border-radius: 6px; background: var(--lima); }
+#aviso { position: absolute; left: 960px; top: 540px; border-radius: 60px; background: #f6faf1; color: #0d150b; overflow: hidden; } #aviso div { position: absolute; left: 50%; top: 50%; width: 1040px; height: 210px; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 36px; padding: 0 46px; font-size: 54px; letter-spacing: -.035em; } #aviso small { display: block; font-size: 38px; font-weight: 500; color: #4c5a45; letter-spacing: -.02em; } #aviso .marca { width: 118px; height: 118px; flex: none; } .eco { position: absolute; left: 960px; top: 540px; border: 3px solid var(--lima); }
+</style></head><body>
+<div id="luz"></div>
+<section id="s1"><div class="c logo"></div></section>
+<section id="s2"><div class="esc"><div id="tel"><p class="hora">18:42</p><div class="ic"></div></div></div></section>
+<section id="s3"></section>
+<section id="s4"><p class="c" id="f1" style="top:400px"></p><p class="c" id="f2" style="top:545px"></p><div id="raya"></div></section>
+<section id="s5"><div class="eco"></div><div class="eco"></div><div id="aviso"><div></div></div></section>
+<section id="s6"><div class="c logo"></div></section>
+<script src="../base.js"></script>
+<script>
+// Marca propia del ejemplo: media cancha dentro de un círculo
+const MARCA = (f, l) => `<svg class="marca" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="${f}"/><path d="M50 8V92M8 50H92M27 27H73V73H27z" fill="none" stroke="${l}" stroke-width="7"/></svg>`;
+$$('.logo').forEach((l) => { l.innerHTML = MARCA('#9be82a', '#0b120b') + '<span>cancha</span>'; });
+$('#tel .ic').innerHTML = Array.from({ length: 12 }, (_, i) => `<i${i === 4 ? ' class="yo"' : ''}>${i === 4 ? MARCA('#0b120b', '#9be82a') : ''}</i>`).join('');
+const FILAS = [['17:00', 'Cancha Norte'], ['18:00', 'La Arcilla'], ['19:00', 'El Muro'], ['20:00', 'La Bodega'], ['21:00', 'El Patio']];
+$('#s3').innerHTML = FILAS.map(([h, n]) => `<div class="fila">${n}<span>${h}</span></div>`).join('');
+$('#f1').innerHTML = trozos('Cuando alguien cancela,', ' '); $('#f2').innerHTML = trozos('tú *entras.*', ' ');
+$('#aviso div').innerHTML = MARCA('#0b120b', '#9be82a') + '<p>Se liberó El Muro<small>Hoy a las 19:00. Toca para entrar.</small></p>';
+// El foco de luz viaja: [llega, x, y, radio]
+const LUZ = [[0, 960, 1300, 500], [.6, 960, 1180, 1000], [1.5, 1500, 200, 1000], [2.9, 960, 540, 1300], [3.5, 300, 900, 900], [5.6, 1700, 900, 900], [6.6, 960, 1250, 1000], [8, 960, 540, 800], [9.5, 960, 1200, 1050], [12, 960, 1180, 1000]];
+const fuerte = curva(.8, 0, .12, 1);
+// Texto que llega corriendo desde la derecha con estela horizontal
+const llega = (sel, lt, a, paso = .07) => $$(sel + ' .tz').forEach((el, i) => { el.style.display = 'inline-block'; el.style.opacity = P(lt, a + i * paso, .12); veloz(el, (s) => [(1 - expo(P(s, a + i * paso, .55))) * 900, 0], lt, { cola: .35 }); });
+window.DUR = 11.2;
+window.render = (t) => {
+  const j = Math.min(LUZ.length - 2, LUZ.findLastIndex((l) => t >= l[0])), A = LUZ[j], B = LUZ[j + 1], q = mueve(P(t, A[0], B[0] - A[0])), L = $('#luz').style;
+  L.setProperty('--x', lerp(A[1], B[1], q) + 'px'); L.setProperty('--y', lerp(A[2], B[2], q) + 'px'); L.setProperty('--r', lerp(A[3], B[3], q) + 'px'); L.opacity = P(t, 0, .5);
+  let lt;
+  // 0 · Logo con barrido
+  if ((lt = escena('#s1', t, 0, 1.6, { fi: .01, salida: 'corta' })) !== null) { const e = $('#s1 .logo'), s = entra(P(lt, 1.25, .35)); veloz(e, (u) => [(1 - expo(P(u, .15, .8))) * -1300 + entra(P(u, 1.25, .35)) * 1500, 0], lt, { cola: .4 }); e.style.opacity = P(lt, .15, .1) * (1 - P(s, .6, .4)); }
+  // 1 · Teléfono: se enciende, gira hacia la cámara y el ícono llena el cuadro
+  if ((lt = escena('#s2', t, 1.45, 3.52, { fi: .01, salida: 'corta' })) !== null) {
+    const k = expo(P(lt, 0, .9)), z = fuerte(P(lt, 1.2, .75)), on = P(lt, .45, .25);
+    $('#tel').style.transform = `translateY(${(1 - k) * 900 + z * 21}px) rotateX(${(1 - k) * 40 + 12 * (1 - z)}deg) rotateY(${lerp(-34, 0, Math.max(k * .55, z))}deg) scale(${lerp(1, 24, z ** 3)})`; $('#tel .yo svg').style.opacity = 1 - P(z, .7, .2);
+    $('.hora').style.opacity = on; $$('#tel i').forEach((i, n) => { i.style.opacity = sale(P(lt, .5 + n * .025, .25)); }); $('#tel').style.background = `color-mix(in srgb, #152313 ${on * 100}%, #050805)`;
+  }
+  // 2 · Lista con profundidad de campo: lo activo crece y lo demás se desenfoca
+  if ((lt = escena('#s3', t, 3.5, 5.75, { fi: .01, fo: .15, salida: 'corta' })) !== null) {
+    const pos = lerp(lerp(0, 1, fuerte(P(lt, .6, .45))), 2, fuerte(P(lt, 1.15, .45)));
+    $$('.fila').forEach((f, i) => { const d = i - pos, cerca = Math.max(0, 1 - Math.abs(d)), e = i ? expo(P(lt, .1 + i * .05, .6)) : 1, nace = i ? 1 : expo(P(lt, 0, .5)), fin = i === 2 ? 0 : entra(P(lt, 1.9, .3)); f.style.transform = `translateY(${466 + d * 190 + (1 - e) * 500}px) scale(${lerp(.86, 1.16, cerca) * lerp(9, 1, nace)})`; f.style.filter = `blur(${(1 - cerca) * Math.min(3, Math.abs(d)) * 3.5 + fin * 14}px)`; f.style.opacity = e * lerp(.6, 1, cerca) * (1 - fin); f.style.background = `color-mix(in srgb, #9be82a ${cerca * 100}%, #142013)`; f.style.color = cerca > .5 ? '#0b120b' : '#f3f8ee'; $('span', f).style.color = cerca > .5 ? '#1d2b12' : '#b9c8b1'; if (!i) { f.style.fontSize = nace < .9 ? '0' : ''; $('span', f).style.opacity = P(nace, .9, .1); } f.style.zIndex = Math.round(cerca * 9); if (i === 2) f.style.transform += ` scaleY(${1 - entra(P(lt, 2.2, .22)) * .96})`; });
+  }
+  // 3 · Frase en estela; al final se aplasta en una barra de luz
+  if ((lt = escena('#s4', t, 5.7, 7.9, { fi: .01, salida: 'corta' })) !== null) {
+    llega('#f1', lt, .05); llega('#f2', lt, .55); const a = $('#f2 .acento'), r = $('#raya'), u = sale(P(lt, 1, .3)), z = entra(P(lt, 1.75, .3));
+    r.style.width = `${a.offsetWidth * u * (1 - z)}px`; r.style.transform = `translate(${a.offsetLeft}px, 685px)`;
+    ['#f1', '#f2'].forEach((s, i) => { $(s).style.transform = `translateY(${z * (i ? -70 : 75)}px) scale(${1 - z * .3}, ${1 - z * .97})`; $(s).style.filter = z ? `brightness(${1 + z * 3}) blur(${z * 6}px)` : 'none'; $(s).style.opacity = 1 - P(z, .85, .15); });
+  }
+  // 4 · La barra se abre en aviso, suelta dos contornos y se recoge en un punto
+  if ((lt = escena('#s5', t, 7.7, 10.05, { fi: .01, salida: 'corta' })) !== null) {
+    const ancho = expo(P(lt, 0, .45)), alto = expo(P(lt, .2, .5)), c = fuerte(P(lt, 1.75, .5)), w = lerp(lerp(60, 1040, ancho), 150, c), h = lerp(lerp(10, 210, alto), 150, c), v = $('#aviso');
+    Object.assign(v.style, { width: w + 'px', height: h + 'px', transform: 'translate(-50%, -50%)', borderRadius: `${lerp(60, 75, c)}px`, background: `color-mix(in srgb, #9be82a ${c * 100}%, #f6faf1)`, boxShadow: `0 0 ${lerp(160, 70, alto)}px #9be82a${alto < 1 ? 'aa' : '66'}` }); $('div', v).style.opacity = P(lt, .35, .2) * (1 - P(lt, 1.75, .15));
+    $$('.eco').forEach((e, i) => { const k = sale(P(lt, .45 + i * .18, .9)); Object.assign(e.style, { width: 1040 + k * 360 + 'px', height: 210 + k * 360 + 'px', transform: 'translate(-50%, -50%)', borderRadius: 60 + k * 120 + 'px', opacity: k ? (1 - k) * .8 : 0 }); });
+  }
+  // 5 · El punto es la marca
+  if ((lt = escena('#s6', t, 9.95, 99, { fi: .01 })) !== null) { const k = expo(P(lt, .05, .6)), l = $('#s6 .logo'), m = $('.marca', l), n = $('span', l), mitad = (n.offsetWidth + 36) / 2; m.style.transform = `translateX(${(1 - k) * mitad}px)`; n.style.opacity = P(k, .4, .5); n.style.clipPath = `inset(-20% ${(1 - k) * 100}% -20% 0)`; $('path', m).style.opacity = P(lt, 0, .15); }
+};
+window.listo = Promise.all([document.fonts.load('700 120px Manrope'), document.fonts.ready]);
+</script></body></html>

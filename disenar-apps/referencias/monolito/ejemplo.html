@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Ejemplo del estilo Monolito. Datos ficticios. En un producto, sirve las fuentes con la app en lugar de Google Fonts. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Monolito</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<style>
+:root { --fondo: #0a0b0d; --capa: #14161a; --linea: #23262c; --texto: #f5f6f8; --gris: #9aa0ab; --acento: #8ea2ff; --sale: cubic-bezier(.32, .72, 0, 1); }
+* { box-sizing: border-box; margin: 0; }
+body { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; background: var(--fondo); color: var(--texto); font: 400 15px/1.5 Geist, sans-serif; letter-spacing: -.01em; }
+aside { padding: 28px 16px; border-right: 1px solid var(--linea); }
+.marca { display: flex; align-items: center; gap: 12px; padding: 0 12px 28px; font-weight: 600; letter-spacing: .14em; }
+aside a { display: block; padding: 10px 14px; border-radius: 999px; color: var(--gris); text-decoration: none; font-weight: 500; }
+aside a[aria-current] { background: var(--capa); color: var(--texto); }
+main { padding: 40px; display: grid; gap: 40px; align-content: start; }
+header { display: flex; justify-content: space-between; align-items: end; }
+.mono { font: 500 12px Geist Mono, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); }
+h1 { margin-top: 8px; font-size: 36px; line-height: 1.1; font-weight: 600; letter-spacing: -.035em; }
+button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--acento); color: #0a0b0d; font: 600 15px Geist; cursor: pointer; transition: transform 150ms var(--sale); }
+button:active { transform: scale(.97); }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+.cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cifras div, table { border: 1px solid var(--linea); border-radius: 18px; background: var(--capa); }
+.cifras div { padding: 22px 24px; color: var(--gris); }
+.cifras b { display: block; margin-top: 8px; color: var(--texto); font-size: 34px; font-weight: 600; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+table { width: 100%; border-spacing: 0; font-variant-numeric: tabular-nums; }
+td, th { padding: 16px 24px; text-align: left; font-weight: 500; }
+td { border-top: 1px solid var(--linea); } td:first-child { color: var(--gris); } th { color: var(--gris); font-size: 13px; }
+td:last-child, th:last-child { text-align: right; } .ya { color: var(--acento); }
+main > * { animation: llega 400ms var(--sale) backwards; } main > :nth-child(2) { animation-delay: 40ms; } main > :nth-child(3) { animation-delay: 80ms; }
+@keyframes llega { from { opacity: 0; transform: translateY(8px); filter: blur(2px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media (max-width: 800px) { body { display: block; } aside { display: none; } main { padding: 24px 20px; } header { display: grid; gap: 24px; } .cifras { grid-template-columns: 1fr; } td, th { padding: 14px 12px; } }
+</style></head><body>
+<aside><div class="marca"><svg width="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16v16H4zM12 4v16"/></svg>CANCHA</div><a href="#" aria-current="page">Hoy</a><a href="#">Agenda</a><a href="#">Equipos</a><a href="#">Cobros</a></aside>
+<main><header><div><p class="mono">Sábado 14</p><h1>Reservas de hoy</h1></div><button>Nueva reserva</button></header>
+<div class="cifras"><div>Reservas<b>12</b></div><div>Ocupación<b>83 %</b></div><div>Por cobrar<b>$160.000</b></div></div>
+<table><tr><th>Hora</th><th>Equipo</th><th>Cancha</th><th>Estado</th></tr><tr><td>18:00</td><td>Los Tigres</td><td>1</td><td class="ya">En juego</td></tr><tr><td>19:00</td><td>Atlético Norte</td><td>2</td><td>Pagada</td></tr><tr><td>20:00</td><td>Las Panteras</td><td>1</td><td>Por cobrar</td></tr><tr><td>21:00</td><td>Amigos del barrio</td><td>3</td><td>Pagada</td></tr></table></main>
+</body></html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Estilo bloque. node render.mjs ejemplos/bloque.html out.mp4 --size 1080x1920 -->
+<html lang="es"><head><meta charset="utf-8"><title>bloque</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..800&display=block">
+<style>
+:root { --azul: #0038e6; --papel: #f8f9fc; --gris: #33373f; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: var(--papel); color: var(--azul); font: 500 54px/1.1 Outfit, sans-serif; letter-spacing: -.02em; text-align: center; }
+section { position: absolute; inset: 0; display: none; } section > * { position: absolute; left: 0; right: 0; margin: auto; }
+.ante { top: 440px; width: max-content; padding: 10px 24px; border-radius: 14px; background: #e3eafd; } .osc { color: #fff; } .osc .ante { background: none; }
+.gran { top: 540px; font-weight: 700; font-size: 250px; line-height: 1; letter-spacing: -.05em; } svg { overflow: visible; }
+.trazo { top: 800px; width: 520px; } .trazo path { fill: none; stroke: #6d90ff; stroke-width: 12; stroke-linecap: round; }
+.tarjeta { top: 920px; width: 780px; height: 400px; padding: 44px; border-radius: 40px; background: #fff; box-shadow: 0 30px 70px #0038e61f; text-align: left; font-size: 40px; color: var(--gris); } .tarjeta > div { display: flex; align-items: center; gap: 22px; font-weight: 600; } .tarjeta i { width: 76px; height: 76px; border-radius: 50%; background: var(--azul); } .tarjeta p { margin: 34px 0; width: max-content; padding: 20px 28px; border-radius: 22px; background: #e3eafd; white-space: pre; min-height: 84px; } .tarjeta b { color: var(--azul); font-size: 56px; letter-spacing: .12em; }
+.ola { position: absolute; left: -15%; width: 130%; height: 2400px; top: 0; background: var(--azul); } #ola1 { background: #7f9dff; }
+.busca { top: 560px; width: 860px; height: 126px; padding: 34px 44px; border-radius: 32px; background: #fff; box-shadow: 0 24px 60px #0038e61f; text-align: left; color: var(--gris); font-size: 48px; white-space: pre; }
+.fotos { top: 740px; width: 860px; display: flex; gap: 24px; } .fotos div { flex: 1; height: 330px; border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 20px 50px #0038e61f; } .fotos svg { width: 100%; height: 250px; display: block; overflow: hidden; } .fotos p { padding: 20px; font-size: 32px; color: var(--gris); }
+.tel { top: 1010px; width: 500px; height: 1000px; padding: 26px 20px; border: 14px solid #1b1e25; border-radius: 74px; background: #fff; overflow: hidden; box-shadow: 0 40px 90px #0038e640; color: var(--azul); } .tel div { height: 134px; margin-bottom: 16px; border-radius: 28px; background: #e3eafd; padding: 44px 30px; font-size: 40px; font-weight: 600; display: flex; justify-content: space-between; } .tel .si { background: var(--azul); color: #fff; }
+.boton { top: 900px; width: 600px; padding: 42px; border-radius: 36px; background: var(--azul); color: #fff; font-weight: 600; font-size: 66px; box-shadow: 0 30px 60px #0038e64d; }
+#dedo { position: absolute; left: 0; top: 0; width: 66px; height: 66px; margin: -33px; border-radius: 50%; background: #8a94ab99; border: 3px solid #fff9; z-index: 4; }
+#s3 { z-index: 2; } #s5 { z-index: 3; }
+</style></head><body>
+<section id="s1"><p class="ante">Tu equipo está</p><p class="gran"></p><svg class="trazo" viewBox="0 0 470 60"><path pathLength="1" d="M8 20Q235 78 462 20"/></svg>
+  <svg class="dibujo" style="top:940px;width:430px" viewBox="0 0 200 180"><path d="M62 10L16 36l18 42 20-9v101h92V69l20 9 18-42-46-26c-8 20-68 20-76 0z" fill="#0038e6"/><path d="M77 22V170M123 22V170" stroke="#fff" stroke-width="5" opacity=".3"/><text x="100" y="122" fill="#fff" font-family="Outfit" font-weight="800" font-size="62" text-anchor="middle">10</text></svg></section>
+<section id="s2"><p class="ante">Tu rival está</p><p class="gran"></p><div class="tarjeta"><div><i></i>Los Tigres</div><p></p><b></b></div></section>
+<section id="s3" class="osc"><p class="ante">La cancha está</p><p class="gran" style="font-size:228px"></p>
+  <svg class="dibujo" style="top:930px;width:640px" viewBox="-160 -90 320 220"><path d="M-150 0L0 75v28L-150 28z" fill="#b9c8f7"/><path d="M150 0L0 75v28L150 28z" fill="#dbe4ff"/><path d="M0-75L150 0 0 75-150 0z" fill="#fff"/><g fill="none" stroke="#0038e6" stroke-width="4"><path d="M0-60L120 0 0 60-120 0zM-60-30L60 30"/><ellipse rx="34" ry="17"/></g></svg></section>
+<section id="s4"><p class="ante" style="background:none;color:#6b7280">Y buscas otra</p><div class="busca"></div><div class="fotos"></div><p class="gran" style="top:1130px;font-size:220px"></p></section>
+<div class="ola" id="ola1"></div><div class="ola" id="ola2"></div>
+<section id="s5" class="osc"><p class="ante" style="top:350px">Con la app</p><p class="gran" style="top:450px"></p><div class="tel"></div></section>
+<section id="s6"><p class="gran" style="top:640px;font-size:170px;color:var(--gris)"></p><div class="boton">Reservar</div></section>
+<div id="dedo"></div>
+<script src="../base.js"></script>
+<script>
+const G = { s1: 'listo', s2: 'listo', s3: 'ocupada.', s4: 'ninguna', s5: 'la ves', s6: 'Juega hoy' };
+for (const s in G) $(`#${s} .gran`).innerHTML = trozos(G[s]);
+const cancha = (a, b) => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="${a}"/><g transform="rotate(24 50 50)"><rect x="20" y="-10" width="60" height="120" fill="${b}"/><path d="M20 50H80M50 24V76M20 24H80M20 76H80M20-10V110M80-10V110" stroke="#fff" stroke-width="2.500" fill="none"/></g></svg>`;
+$('.fotos').innerHTML = [['#2f6b4f', '#d0623c', 'Arcilla'], ['#2c7f8f', '#1f4f9c', 'Dura'], ['#e9a23b', '#d94f2b', 'Techada']].map(([a, b, n]) => `<div>${cancha(a, b)}<p>${n}</p></div>`).join('');
+$('.tel').innerHTML = ['17:00', '18:00', '19:00', '20:00', '21:00'].map((h, i) => `<div class="${i === 2 ? 'si' : ''}"><span>${h}</span><span>${i === 2 ? 'Libre' : ''}</span></div>`).join('');
+// Palabra gigante: las letras suben desde abajo a la izquierda, borrosas, 55 ms entre ellas
+const gran = (s, lt, a) => reparte(`#${s} .gran`, lt, a, .055, .38, (el, k) => { el.style.opacity = k; el.style.transform = `translate(${(1 - k) * -26}px, ${(1 - k) * 46}px) scale(${lerp(.8, 1, k)})`; el.style.filter = k < .98 ? `blur(${(1 - k) * 12}px)` : 'none'; });
+const ante = (s, lt) => aparece(`#${s} .ante`, lt, .05, { dur: .35, y: 18, blur: 8 });
+const brota = (sel, lt, a) => { const k = sale(P(lt, a, .5)), e = $(sel); e.style.opacity = P(k, 0, .4); e.style.transform = `translateY(${(1 - k) * 70}px) scale(${lerp(.6, 1, k)})`; };
+// Ola: dos capas, la pálida 70 ms antes. Una sube y cubre; la otra cuelga desde arriba hasta media pantalla.
+const curvaOla = curva(.5, 0, .1, 1);
+function olas(t) {
+  [['#ola2', .07], ['#ola1', 0]].forEach(([s, tarde]) => {
+    const e = $(s), sube = curvaOla(P(t, 3.05 + tarde, .55)), cae = curvaOla(P(t, 7.0 + tarde, .55));
+    e.style.display = (t > 3.05 && t < 5.05) || (t > 7 && t < 9) ? 'block' : 'none';
+    const r = lerp(14, 0, sube);
+    e.style.borderRadius = t < 6 ? `50% 50% 0 0 / ${r}% ${r}% 0 0` : '0 0 18% 18% / 0 0 5% 5%';
+    e.style.transform = `translateY(${t < 6 ? lerp(1960, -100, sube) : lerp(-2460, -1480, cae)}px)`;
+  });
+}
+window.DUR = 10.6;
+window.render = (t) => {
+  let lt;
+  const F = { fi: .12, fo: .16, salida: 'desenfoca' };
+  if ((lt = escena('#s1', t, 0, 1.6, F)) !== null) { ante('s1', lt); brota('#s1 .dibujo', lt, .2); gran('s1', lt, .5); traza('#s1 .trazo path', mueve(P(lt, .85, .4))); }
+  if ((lt = escena('#s2', t, 1.6, 3.45, F)) !== null) { ante('s2', lt); brota('.tarjeta', lt, .12); $('.tarjeta p').textContent = teclea('¿Hoy a las 19:00?', lt, .3, 34); gran('s2', lt, .6); $('.tarjeta b').textContent = '★'.repeat(Math.floor(5 * P(lt, .95, .4))); }
+  if ((lt = escena('#s3', t, 3.4, 5.05, F)) !== null) { ante('s3', lt); brota('#s3 .dibujo', lt, .15); gran('s3', lt, .45); }
+  if ((lt = escena('#s4', t, 5.0, 7.3, F)) !== null) {
+    ante('s4', lt); brota('.busca', lt, .1); $('.busca').textContent = teclea('cancha libre hoy', lt, .35, 22) + (lt % .5 < .28 ? '|' : '');
+    $$('.fotos div').forEach((e, i) => { const k = sale(P(lt, .6 + i * .1, .4)); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 60}px)`; e.style.filter = `grayscale(${P(lt, 1.15, .2)})`; }); gran('s4', lt, 1.15);
+  }
+  olas(t);
+  if ((lt = escena('#s5', t, 7.15, 9, F)) !== null) {
+    ante('s5', lt); gran('s5', lt, .55); $('.tel').style.transform = `translateY(${(1 - expo(P(lt, .15, .7))) * 900}px)`;
+    $$('.tel div').forEach((e, i) => { const q = sale(P(lt, .45 + i * .06, .35)), f = sale(P(lt, 1.05, .3)); e.style.opacity = q * (i === 2 ? 1 : 1 - .55 * f); e.style.transform = `translateY(${(1 - q) * 40}px) scale(${i === 2 ? 1 + .05 * f : 1})`; });
+  }
+  if ((lt = escena('#s6', t, 9, 99, F)) !== null) { gran('s6', lt, .1); brota('.boton', lt, .35); $('.boton').style.transform += ` scale(${1 - .06 * Math.max(0, 1 - Math.abs(lt - 1) / .12)})`; $('.boton').textContent = lt > 1.02 ? 'Reservada ✓' : 'Reservar'; }
+  ruta('#dedo', t, [[0, 1150, 1500], [1.9, 900, 1480], [2.7, 640, 1290], [3.4, 1150, 1500], [9.2, 1150, 1500], [9.85, 700, 1010, 10.0], [10.6, 800, 1200]], .6);
+  $('#dedo').style.opacity = t < 3.2 || t > 9 ? 1 : 0;
+};
+window.listo = Promise.all([document.fonts.load('700 200px Outfit'), document.fonts.ready]);
+</script></body></html>

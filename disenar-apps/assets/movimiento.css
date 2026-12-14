@@ -1,0 +1,32 @@
+/* Sistema de movimiento. Una familia de curvas para toda la app. */
+:root {
+  --mv-sale: cubic-bezier(.32, .72, 0, 1);      /* lo que entra o responde */
+  --mv-entra: cubic-bezier(.55, 0, 1, .45);     /* lo que se va */
+  --mv-mueve: cubic-bezier(.77, 0, .175, 1);    /* lo que cambia de sitio */
+  --mv-portada: cubic-bezier(.45, 0, .55, 1);   /* apariciones al hacer scroll */
+  --mv-rapido: 150ms;
+  --mv-medio: 350ms;
+}
+
+/* Entrada de vista: los hijos llegan en cadena (los 6 primeros) */
+@keyframes mv-llega { from { opacity: 0; transform: translateY(10px); } }
+.mv-vista > * { animation: mv-llega 400ms var(--mv-sale) backwards; }
+.mv-vista > :nth-child(2) { animation-delay: 40ms; }
+.mv-vista > :nth-child(3) { animation-delay: 80ms; }
+.mv-vista > :nth-child(4) { animation-delay: 120ms; }
+.mv-vista > :nth-child(5) { animation-delay: 160ms; }
+.mv-vista > :nth-child(n + 6) { animation-delay: 200ms; }
+
+/* Portada: sin JavaScript el contenido se ve igual */
+@supports (animation-timeline: view()) {
+  .mv-scroll { animation: mv-sube linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+}
+@keyframes mv-sube { from { opacity: 0; transform: translateY(30px); } }
+
+/* Pulsación */
+.mv-pulsa { transition: transform var(--mv-rapido) var(--mv-sale), background-color var(--mv-rapido) var(--mv-sale); }
+.mv-pulsa:active { transform: scale(.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
