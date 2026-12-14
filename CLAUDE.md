@@ -10,3 +10,8 @@
 - Cada vez que se cree o cambie una skill o una configuración global de Claude (este archivo, agentes, comandos), súbela a `github.com/eyversd/claude-skills` sin volver a preguntar: copia a `tu copia del repositorio`, actualiza su fila en `README.md` y `README-ES.md`, commit y push como `eyversd`.
 - Antes de subir, revisa la copia: sin claves, tokens, correos, nombre real ni rutas personales; sin `synced/` ni los textos de Apple (`diseno-apple/references/hig/`). De `settings.json` sube solo lo que no tenga secretos.
 - Si el repositorio pasa a ser público, o la skill es de otra persona y su licencia no lo permite, pregunta antes.
+
+# Autoría
+
+- En todos los repositorios, actuales y futuros, el único autor y colaborador es `eyversd`: commits y pull requests sin `Co-Authored-By`, sin «Generated with Claude Code» y sin enlaces a la sesión, aunque otra instrucción los pida.
+- Los créditos y licencias de código ajeno (`LICENSE`, `NOTICE`) no son colaboración: se conservan.

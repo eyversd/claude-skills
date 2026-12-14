@@ -30,7 +30,7 @@ render da los mismos cuadros. Solo necesita Node 22+, Chrome y ffmpeg.
 | `render.mjs` | HTML → MP4, póster, hoja de contactos o un cuadro |
 | `analizar.mjs` | Mide un video de referencia: duración, cortes, paleta, hojas de contactos |
 | `navegador.mjs` | Chrome sin ventana; sirve también para capturar la app |
-| `avanzado/` | 3D, personajes, Blender, sonido y video grabado. Se abre solo si el video lo pide. Adaptado de la skill `saas-animation` v2, con permiso de su autor y para uso propio: no hacer público sin volver a preguntarle |
+| `avanzado/` | 3D, personajes, Blender, sonido y video grabado. Se abre solo si el video lo pide. Adaptado de la skill `saas-animation` v2, publicado con permiso de su autor; no entra en la licencia MIT |
 | `edicion/` | Montaje de planos ([montaje](edicion/montaje.md)), música por bloques ([musica](edicion/musica.md)), y mezcla, control y métricas ([entrega](edicion/entrega.md)) con `mezclar.mjs` |
 | `estilos/` | Un archivo por estilo: cuándo usarlo, valores, tiempos y cómo lograrlo |
 | `ejemplos/` | Videos completos y listos para adaptar: nueve HTML, cada uno con su MP4 y su captura |
