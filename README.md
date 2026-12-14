@@ -51,6 +51,9 @@ The six styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a guide
 | [`videos`](videos/SKILL.md) | Product videos in MP4 from an HTML page that draws every second, in twenty-four [styles](videos/estilos). Each one documents its timings, values, how to build it and mistakes to avoid. It also [edits](videos/edicion/montaje.md) recorded or AI shots, picks the [music](videos/edicion/musica.md) and [mixes](videos/edicion/entrega.md) |
 | [`voces`](voces/SKILL.md) | Voiceover or dialogue with ElevenLabs from a single script file: checks timings, generates takes, confirms they say what was written and delivers the track with subtitles. Spends no credits without `--gasta` |
 | [`reanimate`](reanimate/SKILL.md) | Measures and rebuilds animations from a website or a video of any length, then compares the clone frame by frame. Reads the code with REA and writes down what it [learns](reanimate/aprendido.md) |
+| [`real-sfx`](real-sfx/SKILL.md) | Places real recorded sound effects on the exact frame of a video (HyperFrames, screen recordings, any MP4), mixes them and scores the result |
+| [`earshot`](earshot/SKILL.md) | Listens to a render and says whether the sounds land in sync and what to fix; it can also make missing sounds in code |
+| [`sonidos`](sonidos/README.md) | Sound effects for those two, with the license and credit line of every file |
 
 <p align="center">
   <img src="./imagenes/videos.webp" alt="Six video styles: capsula, bloque, relato and pasos; estela and foco" width="900"><br>
@@ -153,6 +156,9 @@ node videos/render.mjs video.html final.mp4 --lang en --poster final.webp --at 2
 | `diseno-apple` | [Peilin Wu](https://github.com/dickwu/apple-design-skill), with `web-motion.md` by eyversd | MIT, see [LICENSE](diseno-apple/LICENSE) and [NOTICE](diseno-apple/NOTICE.md) |
 | `marca` | Fatih Aydost, with `creative-direction.md`, `perception.md`, `fuentes.md` and `proyecto-completo.md` by eyversd | MIT, see [LICENSE](marca/LICENSE) |
 | `reanimate` | [Niaz Morshed](https://github.com/NiazMorshed2007/reanimate), adapted and extended by eyversd | MIT, see [LICENSE](reanimate/LICENSE) and [NOTICE](reanimate/NOTICE.md) |
+| `real-sfx` | [Clipwing](https://github.com/Clipwing/skills) | Scripts MIT, as stated in its [README](real-sfx/README.md); bundled uisfx: code MIT, sounds CC0 |
+| `earshot` | [Leon Lin](https://github.com/Leonxlnx/earshot) | MIT, see [LICENSE](earshot/LICENSE) |
+| `sonidos` | Kenney, Openverse authors, earshot | Per file: CC0, CC BY, CC BY-NC or CC BY-SA, see [sonidos](sonidos/README.md). Not covered by the MIT license |
 | `videos/avanzado` | Adapted from the `saas-animation` v2 skill by eyversd | Published with the author's permission. Not covered by the MIT license |
 | Everything else | [eyversd](https://github.com/eyversd) | MIT, see [LICENSE](LICENSE) |
 
