@@ -15,8 +15,10 @@ Los datos viven fuera de la skill, en `~/Documents/CV por vacante/`: `_perfil/pe
 4. Abre cada oferta y lee los requisitos antes de elegirla; el resumen de la lista no basta.
 5. Entrega una tabla: cargo, empresa, lugar, fecha, salario, qué encaja, qué falta y enlace. «Busca» solo pide la lista; postúlate si el usuario lo pide.
 
-- **Jooble:** es un buscador: muchas ofertas llevan a otro portal. El filtro de lugar mezcla remotas y pueblos vecinos; mira la ubicación de cada tarjeta.
+- **Jooble:** es un buscador: muchas ofertas llevan a otro portal. El filtro de lugar mezcla remotas y pueblos vecinos; mira la ubicación de cada tarjeta. `rgns=Teletrabajo` filtra las remotas. Su formulario «Enviar CV» obliga a marcar dos casillas (recibir ofertas y consejos) y guarda el CV: dilo al final. Los enlaces de Appcast piden verificación humana: sáltalos.
+- **Workable:** `https://jobs.workable.com/search?query=<tema>&location=<país>&workplace=remote`. Se postula sin crear cuenta.
 - Si un sitio pide verificar que no eres un robot, para y pide al usuario que la complete. No la resuelvas, no la esquives ni recargues en bucle.
+- Lee las ofertas una a una y con pausas. Abrir muchas seguidas o leerlas en bloque con scripts hace que Jooble pida verificación y que **LinkedIn restrinja la cuenta** y exija un documento de identidad. Si pasa, para y díselo al usuario.
 - No crees cuentas en otros portales sin permiso.
 
 ## Adaptar el CV
@@ -34,7 +36,8 @@ Trabajo presencial: sin la línea de remoto, resumen operativo y una página. Tr
 - Descarta la vacante si un requisito excluyente no se cumple (título, nivel de inglés, años); no lo maquilles.
 - Años, estudios e idioma reales en los formularios. Pregunta al usuario lo que el CV no dice: familiares en la empresa, discapacidad, procesos anteriores, salario.
 - No aceptes términos ni envíes sin su permiso. Nunca escribas documentos de identidad, contraseñas ni datos bancarios.
-- **Computrabajo:** «Aplicar» envía en un clic, sin revisión, con el PDF predeterminado. Antes, en Hoja de Vida → Documentos adjuntos, sube el PDF adaptado (queda predeterminado al subirlo) o márcalo. La confirmación muestra qué PDF salió. Al terminar, vuelve a marcar el CV general.
+- **Computrabajo:** «Aplicar» envía en un clic, sin revisión, con el PDF predeterminado. Antes, en Hoja de Vida → Documentos adjuntos, sube el PDF adaptado (queda predeterminado al subirlo) o márcalo. La confirmación muestra qué PDF salió. Al terminar, vuelve a marcar el CV general. Admite 10 archivos: pide permiso antes de borrar uno o reutiliza uno parecido.
+- **Workable:** tras rellenar, relee los valores: un campo numérico convierte «2 years (2025)» en 22025. Si piden un audio o video propio, o referencias, no los inventes: prepara la carpeta y avisa.
 - **LinkedIn:** comprueba en la revisión final que el PDF elegido es el de esa vacante; recuerda el último usado.
 - Al final, di a cuáles se envió, con qué CV y qué se respondió en salario, años y preguntas técnicas.
 

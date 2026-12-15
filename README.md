@@ -98,7 +98,7 @@ The eight styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a gui
 | [`memoria`](memoria/SKILL.md) | Keeps errors, decisions and patterns in an Obsidian vault, as linked 3-line notes. Each note records which AI last edited it, and [AGENTS.md](memoria/AGENTS.md) tells Codex, Antigravity, Gemini and others how to read and change the vault and use these skills |
 | [`tareas`](tareas/SKILL.md) | Prepares coursework in Word, Excel or PDF from the instructions in a folder |
 | [`descargar`](descargar/SKILL.md) | Downloads videos, audio, photos or files from one or several links |
-| [`adaptar-cv`](adaptar-cv/SKILL.md) | Searches job openings on Computrabajo, LinkedIn, Jooble or the sites you name, tailors a CV to each one, in Spanish or English, and builds the PDF. Skills still being learned are labelled as such, and a misspelt key stops the build |
+| [`adaptar-cv`](adaptar-cv/SKILL.md) | Searches job openings on Computrabajo, LinkedIn, Jooble, Workable or the sites you name, tailors a CV to each one, in Spanish or English, and builds the PDF. Skills still being learned are labelled as such, and a misspelt key stops the build |
 
 ## Install
 
