@@ -98,6 +98,7 @@ Los ocho estilos viven en [`disenar-apps`](disenar-apps/SKILL.md). Cada uno tien
 | [`memoria`](memoria/SKILL.md) | Guarda errores, decisiones y patrones en una bóveda de Obsidian, en notas de 3 líneas enlazadas. Cada nota dice qué IA la editó por última vez, y [AGENTS.md](memoria/AGENTS.md) explica a Codex, Antigravity, Gemini y otras cómo leer y cambiar la bóveda y usar estas skills |
 | [`tareas`](tareas/SKILL.md) | Resuelve actividades en Word, Excel o PDF a partir de las instrucciones de una carpeta |
 | [`descargar`](descargar/SKILL.md) | Descarga videos, audio, fotos o archivos desde uno o varios enlaces |
+| [`adaptar-cv`](adaptar-cv/SKILL.md) | Adapta un CV a una vacante, en español o inglés, y genera el PDF. Lo que aún se está aprendiendo sale rotulado así, y una clave mal escrita detiene la generación |
 
 ## Instalar
 
@@ -121,6 +122,7 @@ Reemplaza las skills que tengan el mismo nombre. Para una sola, copia su carpeta
 - **`memoria`**: cambia `<RUTA DE TU BÓVEDA>` en su `SKILL.md`. Para que el índice se cargue solo en cada sesión, agrega en `~/.claude/settings.json`: `"hooks": {"SessionStart": [{"hooks": [{"type": "command", "command": "cat \"<BÓVEDA>/_indice.md\""}]}]}`.
 - **[`CLAUDE.md`](CLAUDE.md)**: mis reglas globales. Copia las que quieras a `~/.claude/CLAUDE.md`.
 - **`descargar`**: necesita `python -m pip install --user yt-dlp gallery-dl` y ffmpeg.
+- **`adaptar-cv`**: necesita Node y Chrome. Copia `ejemplo/` a `~/Documents/CV por vacante/` y pon tu perfil; no lo subas a ningún repositorio.
 - **`videos`**: necesita Node 22+, Chrome y ffmpeg.
 - **`voces`**: necesita Node 22+, ffmpeg y tu clave en la variable `ELEVENLABS_API_KEY`. Nunca la escribas en un archivo.
 - **`reanimate`**: necesita Node 24.2+, Chrome y ffmpeg. Una vez: `cd ~/.claude/skills/reanimate/scripts && npm run preparar`.
@@ -144,6 +146,7 @@ Claude las activa solo según lo que pidas. También puedes llamarlas por su nom
 | «Planea el lanzamiento: marca, video y locución» | `marca`, después `videos` y `voces` |
 | «Clona esta animación» y pegas el enlace | `reanimate` |
 | «dl» y uno o varios enlaces | `descargar` |
+| «Adapta mi CV a esta vacante» y el enlace | `adaptar-cv` |
 
 Para un video con la mano:
 

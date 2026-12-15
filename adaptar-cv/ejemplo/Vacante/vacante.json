@@ -1,0 +1,15 @@
+{
+  "vacante": "Desarrollador Junior - Empresa Ejemplo",
+  "idioma": "es",
+  "archivo": "CV-ejemplo.pdf",
+  "titular": "Desarrollador Junior | Python y SQL",
+  "resumen": "Desarrollador con un punto de venta propio y un año de trabajo en bodega.",
+  "competencias": [["Programación", "python", "sql"]],
+  "aprendiendo": "Docker, FastAPI",
+  "proyectos": ["tienda"],
+  "proyectosAntes": true,
+  "experiencia": [["bodega", "conteo"]],
+  "educacion": ["bachiller"],
+  "certificados": ["python"],
+  "condiciones": ["idiomas"]
+}

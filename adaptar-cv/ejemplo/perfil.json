@@ -1,0 +1,17 @@
+{
+  "nombre": "Ana Ejemplo",
+  "es": {
+    "contacto": ["Ciudad, País · github.com/usuario", "ana@example.com · +00 000 000 0000"],
+    "habilidades": { "python": "Python", "sql": "SQL", "inventario": "control de inventario" },
+    "proyectos": { "tienda": "**Tienda:** punto de venta web con inventario y reportes." },
+    "experiencia": {
+      "bodega": {
+        "empresa": "Bodega Ejemplo", "lugar": "Ciudad", "cargo": "Auxiliar", "fechas": "2023 - 2024",
+        "logros": { "conteo": "Conteo semanal de inventario y reporte de diferencias." }
+      }
+    },
+    "educacion": { "bachiller": "**Bachiller**, Colegio Ejemplo, 2020" },
+    "certificados": { "python": "Python básico, 2024" },
+    "condiciones": { "idiomas": "Español nativo; inglés B1." }
+  }
+}

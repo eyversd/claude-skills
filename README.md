@@ -98,6 +98,7 @@ The eight styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a gui
 | [`memoria`](memoria/SKILL.md) | Keeps errors, decisions and patterns in an Obsidian vault, as linked 3-line notes. Each note records which AI last edited it, and [AGENTS.md](memoria/AGENTS.md) tells Codex, Antigravity, Gemini and others how to read and change the vault and use these skills |
 | [`tareas`](tareas/SKILL.md) | Prepares coursework in Word, Excel or PDF from the instructions in a folder |
 | [`descargar`](descargar/SKILL.md) | Downloads videos, audio, photos or files from one or several links |
+| [`adaptar-cv`](adaptar-cv/SKILL.md) | Tailors a CV to one job opening, in Spanish or English, and builds the PDF. Skills still being learned are labelled as such, and a misspelt key stops the build |
 
 ## Install
 
@@ -121,6 +122,7 @@ This replaces skills with the same name. For just one, copy its folder into `~/.
 - **`memoria`**: replace `<RUTA DE TU BÓVEDA>` in its `SKILL.md` with your vault path. To load the index at the start of every session, add this to `~/.claude/settings.json`: `"hooks": {"SessionStart": [{"hooks": [{"type": "command", "command": "cat \"<VAULT>/_indice.md\""}]}]}`.
 - **[`CLAUDE.md`](CLAUDE.md)**: my global rules. Copy the parts you want into `~/.claude/CLAUDE.md`.
 - **`descargar`**: needs `python -m pip install --user yt-dlp gallery-dl` and ffmpeg.
+- **`adaptar-cv`**: needs Node and Chrome. Copy `ejemplo/` to `~/Documents/CV por vacante/` and fill in your own profile; never commit it.
 - **`videos`**: needs Node 22+, Chrome and ffmpeg.
 - **`voces`**: needs Node 22+, ffmpeg and your key in the `ELEVENLABS_API_KEY` variable. Never write it in a file.
 - **`reanimate`**: needs Node 24.2+, Chrome and ffmpeg. Once: `cd ~/.claude/skills/reanimate/scripts && npm run preparar`.
@@ -144,6 +146,7 @@ Claude picks them up from what you ask. You can also call one by name with `/`.
 | "Plan the launch: brand, video and voiceover" | `marca`, then `videos` and `voces` |
 | "Clona esta animación" (clone this animation) and a link | `reanimate` |
 | "dl" and one or more links | `descargar` |
+| "Adapt my CV to this job" and the link | `adaptar-cv` |
 
 To make a video by hand:
 
