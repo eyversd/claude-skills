@@ -36,21 +36,22 @@
   }
  },
  "media-downloader": {
-  "estilo": "editorial",
-  "logo": "media-downloader/marca/logo/imagotipo.svg",
-  "alto": 40,
+  "estilo": "grabo",
+  "logo": "media-downloader/marca/logo/grabo-sin-margen.svg",
+  "alto": 52,
+  "fotos": ["media-downloader/docs/fuente/capturas/video.webp", "media-downloader/docs/fuente/capturas/foto.webp"],
   "textos": {
    "en": [
-    "Everything you see, downloaded.",
-    "Images, GIFs and videos from any web page, starting with what is open on screen."
+    "What you see, on your disk.",
+    "Save the video, photo or GIF you have open on any website, with one button."
    ],
    "es": [
-    "Todo lo que ves, descargado.",
-    "Imágenes, GIF y vídeos de cualquier web, empezando por lo que tienes abierto en pantalla."
+    "Lo que ves, a tu disco.",
+    "Guarda con un botón el vídeo, la foto o el GIF que tienes abierto en cualquier web."
    ],
    "zh": [
-    "看到的一切，直接下载。",
-    "任意网页上的图片、GIF 和视频，先从屏幕上打开的内容开始。"
+    "你所看到的，存进硬盘。",
+    "一键保存你在任意网站上打开的视频、图片或 GIF。"
    ]
   }
  },

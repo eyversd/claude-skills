@@ -3,7 +3,7 @@
 PNG animado (APNG) de 1280×400 que abre cada README, uno por idioma. Es una tarjeta con fondo propio y esquinas redondeadas, así que se lee igual en GitHub claro u oscuro. Pesa entre 0,4 y 2,8 MB.
 
 1. Añade el proyecto a `proyectos.json`:
-   - `estilo`: monolito, obsidiana, editorial, abisal, suizo, tira o noche.
+   - `estilo`: monolito, obsidiana, editorial, abisal, suizo, tira, noche o grabo (este pide también `fotos`, rutas dentro de RAIZ).
    - `escena` (opcional): para usar otro decorado, por ejemplo `ondas`.
    - `logo`: ruta dentro de RAIZ. Si no hay logo, pon `marca` con el nombre en texto.
    - `textos`: por idioma, `[lema, subtítulo]`.

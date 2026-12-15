@@ -6,6 +6,7 @@ aqui = Path(__file__).parent
 raiz, trabajo = Path(sys.argv[1]).resolve(), Path(sys.argv[2])
 trabajo.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(aqui / 'banner.js', trabajo / 'banner.js')
+shutil.copytree(aqui / 'fuentes', trabajo / 'fuentes', dirs_exist_ok=True)
 R = json.load(open(aqui / 'proyectos.json', encoding='utf-8'))
 for r, c in R.items():
     c = dict(c, raiz=raiz.as_uri() + '/')

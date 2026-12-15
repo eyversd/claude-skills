@@ -6,13 +6,15 @@ const [lema, sub] = CFG.textos[lang] || CFG.textos.en;
 const F = CFG.raiz; // file:///<carpeta de proyectos>/, la pone gen.py
 const fuentes = {
   geist: F + 'monad/dist/fuentes/geist.woff2', inter: F + 'al-contado/app/fuentes/inter.woff2',
-  chivo: F + 'media-downloader/fonts/chivo-mono.woff2', archivo: F + 'media-downloader/fonts/archivo-800.woff2',
+  chivo: 'fuentes/chivo-mono.woff2', archivo: 'fuentes/archivo-800.woff2', // copiadas por gen.py
+  bricolage: 'fuentes/bricolage-800.woff2', hanken: 'fuentes/hanken.woff2',
   bodoni: F + 'monad/dist/fuentes/bodoni-moda-italic.woff2', general: F + 'monad/dist/fuentes/general-sans-600.woff2',
 };
 const E = {
   monolito: { fondo: '#0a0b0d', tinta: '#f5f6f8', gris: '#9aa0ab', acento: '#8ea2ff', letra: 'geist', titulo: 'geist' },
   obsidiana: { fondo: '#0b1512', tinta: '#f1f5f2', gris: '#9fb3ab', acento: '#45c49b', letra: 'inter', titulo: 'general' },
   editorial: { fondo: '#f5f5f5', tinta: '#1d1d1f', gris: '#55575c', acento: '#08766e', letra: 'chivo', titulo: 'archivo', borde: 1 },
+  grabo: { fondo: '#f5f2f2', tinta: '#1b1a17', gris: '#5b5351', acento: '#f94a16', letra: 'hanken', titulo: 'bricolage', borde: 1 },
   noche: { fondo: '#14161f', tinta: '#f5f5f5', gris: '#a3a7b3', acento: '#19b3a6', letra: 'chivo', titulo: 'archivo' },
   abisal: { fondo: '#00131f', tinta: '#f1f8fc', gris: '#9fbccd', acento: '#a6d7f0', letra: 'inter', titulo: 'bodoni' },
   suizo: { fondo: '#ffffff', tinta: '#2e2e30', gris: '#6e6e73', acento: '#ff2400', letra: 'chivo', titulo: 'chivo', borde: 1 },
@@ -32,6 +34,7 @@ html,body{width:${W}px;height:${H}px;background:transparent;overflow:hidden}
 .l{font-family:${E.titulo},"Microsoft YaHei",sans-serif;font-size:${CFG.estilo === 'suizo' ? 30 : 40}px;line-height:1.18;letter-spacing:-.015em;font-weight:${E.titulo === 'bodoni' ? 400 : 600}}
 .s{font-size:20px;line-height:1.45;color:${E.gris};max-width:600px}
 .up .l,.up .marca{text-transform:uppercase;font-stretch:125%;letter-spacing:-.03em;font-weight:800}
+.gr .l{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
 .ab .l{font-style:italic}
 .w{display:inline-block;white-space:pre}`;
 document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
@@ -39,7 +42,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
 const el = (tag, attrs = {}, padre) => { const n = document.createElementNS(tag.startsWith('svg:') ? 'http://www.w3.org/2000/svg' : 'http://www.w3.org/1999/xhtml', tag.replace('svg:', '')); for (const [k, v] of Object.entries(attrs)) k === 'text' ? (n.textContent = v) : n.setAttribute(k, v); padre?.append(n); return n; };
 const card = el('div', { class: 'c' }, document.body);
 const decor = el('div', { class: 'd' }, card);
-const txt = el('div', { class: 't ' + ({ editorial: 'up', noche: 'up', abisal: 'ab' }[CFG.estilo] || '') }, card);
+const txt = el('div', { class: 't ' + ({ editorial: 'up', noche: 'up', abisal: 'ab', grabo: 'gr' }[CFG.estilo] || '') }, card);
 const logo = CFG.logo ? el('img', { class: 'logo', src: F + CFG.logo }, txt) : el('div', { class: 'marca', text: CFG.marca }, txt);
 const linea = el('div', { class: 'l' }, txt);
 // Palabras sueltas para entrar escalonadas; en chino, cada carácter.
@@ -101,7 +104,7 @@ const escenas = {
       entrarTexto(t, .5);
     };
   },
-  editorial() { // Media Downloader: bloques planos que entran y una flecha que cae en la bandeja
+  editorial() { // bloques planos que entran y una flecha que cae en la bandeja
     const colores = ['#14161f', '#19b3a6', '#08766e'];
     const bloques = colores.map((c, i) => el('div', { style: `position:absolute;right:0;top:${70 + i * 92}px;height:72px;background:${c}` }, decor));
     const g = el('svg:svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, style: 'position:absolute;inset:0' }, decor);
@@ -111,6 +114,20 @@ const escenas = {
       bloques.forEach((b, i) => { const k = io(p(t, .15 + i * .14, .9)); b.style.width = `${(380 - i * 70) * k}px`; b.style.opacity = o; });
       const k = muelle(p(t, 1.2, 1)); flecha.setAttribute('transform', `translate(${1150} ${110 + k * 50})`); flecha.style.opacity = p(t, 1.2, .2) * o;
       entrarTexto(t, .4, 'mascara');
+    };
+  },
+  grabo() { // Grabo: cae un punto, se abre su ranura y las fotos bajan por ella al disco
+    const d = 320, x = 850, y = 40, u = d / 88, ranura = y + 56 * u, alto = 11 * u; // misma proporción que el símbolo
+    const punto = el('div', { style: `position:absolute;left:${x}px;top:${y}px;width:${d}px;height:${d}px;border-radius:50%;background:${E.acento}` }, decor);
+    const corte = el('div', { style: `position:absolute;left:${x - 4}px;width:${d + 8}px;background:${E.fondo}` }, decor);
+    const caja = el('div', { style: `position:absolute;left:${x - 40}px;top:0;width:${d + 80}px;height:${ranura}px;overflow:hidden` }, decor);
+    const fotos = CFG.fotos.map((f) => el('img', { src: F + f, style: 'position:absolute;left:64px;width:272px;height:153px;object-fit:cover;border-radius:14px;box-shadow:0 10px 26px rgba(27,26,23,.3)' }, caja));
+    return (t) => {
+      const o = fuera(t), k = muelle(p(t, .1, 1.1)), a = alto * sale(p(t, .8, .5));
+      punto.style.transform = `translateY(${(1 - k) * -400}px)`; punto.style.opacity = o;
+      corte.style.top = `${ranura}px`; corte.style.height = `${a}px`;
+      fotos.forEach((f, i) => { const b = 1.4 + i * 1.9; f.style.top = `${-190 + 240 * sale(p(t, b, .7)) + 200 * io(p(t, b + 1.15, .6))}px`; f.style.opacity = o; });
+      entrarTexto(t, .4);
     };
   },
   noche() { // claude-skills: abanico de tarjetas con los nombres de las skills
