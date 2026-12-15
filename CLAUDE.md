@@ -9,7 +9,16 @@
 
 - Cada vez que se cree o cambie una skill o una configuración global de Claude (este archivo, agentes, comandos), súbela a `github.com/eyversd/claude-skills` sin volver a preguntar: copia a `tu copia del repositorio`, actualiza su fila en `README.md` y `README-ES.md`, commit y push como `eyversd`.
 - Antes de subir, revisa la copia: sin claves, tokens, correos, nombre real ni rutas personales; sin `synced/` ni los textos de Apple (`diseno-apple/references/hig/`). De `settings.json` sube solo lo que no tenga secretos.
-- Si el repositorio pasa a ser público, o la skill es de otra persona y su licencia no lo permite, pregunta antes.
+- El repositorio es público. El material ajeno se sube solo si su licencia lo permite, con su licencia y crédito; si no, se queda fuera y se avisa.
+
+# Control de versiones
+
+- Al terminar cualquier cambio en un proyecto o una skill, haz commit y push a su repositorio de `eyversd` sin preguntar: la versión más reciente siempre está en `main` de GitHub. Termina la tarea con `git status` limpio y al día, y di el commit en la respuesta.
+- Antes: `git fetch` (si el remoto avanzó, rebase sin pisar lo ajeno), pruebas del proyecto en verde y revisión de lo que se sube. Solo los archivos de la tarea: lo que otra sesión dejó a medias no se toca.
+- Un commit por tarea, con un mensaje que diga qué cambió. Si el proyecto lleva versión, súbela, crea la etiqueta `vX.Y.Z` y publica la Release con sus archivos y novedades.
+- Proyecto propio sin repositorio: créalo **privado** en `eyversd`.
+- Si algo falla o no se puede subir (pruebas en rojo, secretos, material ajeno sin licencia que lo permita), déjalo fuera, sube el resto y dilo al final, sin detenerte a preguntar.
+- Pregunta solo antes de lo que no se deshace o expone: `push --force`, borrar historial, ramas o repositorios, y hacer público uno privado.
 
 # Autoría
 

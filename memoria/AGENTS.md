@@ -66,4 +66,5 @@ Todo vive en archivos de texto que cualquier herramienta puede leer:
 Las mismas reglas de `CLAUDE.md` valen para todas las IA:
 - El único autor de los commits es `eyversd`: sin `Co-Authored-By` ni firmas de la herramienta.
 - Las skills y la configuración que cambies se suben a `eyversd/claude-skills`, limpias de datos personales.
+- Al terminar cualquier cambio en un proyecto o una skill, commit y push a `main` de su repositorio sin preguntar, con las pruebas en verde y solo los archivos de la tarea. Si lleva versión, también etiqueta y Release. Pregunta solo antes de `push --force`, borrar historial o repositorios, o hacer público uno privado.
 - Las direcciones web van limpias: `/inicio`, sin `.html` ni `#`.
