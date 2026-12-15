@@ -45,7 +45,7 @@ Los ocho estilos viven en [`disenar-apps`](disenar-apps/SKILL.md). Cada uno tien
 | [editorial](disenar-apps/referencias/editorial/guia.md) | Mayúsculas anchas, bloques planos | Utilidades, extensiones | Media Downloader | [HTML](disenar-apps/referencias/editorial/ejemplo.html) |
 | [abisal](disenar-apps/referencias/abisal/guia.md) | Azul profundo, serif con cursiva, vidrio | Lectura, notas, IA | YouTube2MD | [HTML](disenar-apps/referencias/abisal/ejemplo.html) |
 | [suizo](disenar-apps/referencias/suizo/guia.md) | Blanco, mono pequeña, un solo rojo | Portfolios, estudios | eyversd | [HTML](disenar-apps/referencias/suizo/ejemplo.html) |
-| [grabo](disenar-apps/referencias/grabo/guia.md) | Blanco, un punto naranja con ranura, Bricolage en minúsculas | Herramientas de consumo, descargas | Media Downloader (propuesta de marca A) | [HTML](disenar-apps/referencias/grabo/ejemplo.html) |
+| [grabo](disenar-apps/referencias/grabo/guia.md) | Blanco, un punto naranja con ranura, Bricolage en minúsculas | Herramientas de consumo, descargas | Grabo (antes Media Downloader) | [HTML](disenar-apps/referencias/grabo/ejemplo.html) |
 | [toma](disenar-apps/referencias/toma/guia.md) | Sala oscura, lima, Unbounded ancha, esquinas rectas | Vídeo, cine, medios | Media Downloader (propuesta de marca B) | [HTML](disenar-apps/referencias/toma/ejemplo.html) |
 
 ### Video

@@ -1,6 +1,6 @@
 # Editorial
 
-**Referencia:** Media Downloader (`media-downloader`: `ui.css`, `panel.css`, `marca/`).
+**Referencia:** Media Downloader 1.x (`media-downloader`, etiqueta `v1.5.0`: `ui.css`, `panel.css`, `marca/`). Desde la 2.0.0 se llama Grabo y usa el estilo grabo.
 
 **Idea:** la interfaz es una página impresa: titulares enormes, pies en mono y nada que no sea contenido o acción.
 

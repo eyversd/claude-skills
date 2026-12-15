@@ -1,6 +1,6 @@
 # Toma
 
-**Referencia:** propuesta de marca B para Media Downloader (diciembre de 2026). No elegida por ahora.
+**Referencia:** propuesta de marca B para Media Downloader (diciembre de 2026). No elegida: ganó Grabo.
 
 **Idea:** el encuadre de cine. Una franja panorámica recorta el símbolo, ensancha la letra y oscurece el fondo como una sala; el lima marca solo lo que ya está hecho.
 

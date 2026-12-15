@@ -45,7 +45,7 @@ The eight styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a gui
 | [editorial](disenar-apps/referencias/editorial/guia.md) | Wide capitals, flat blocks | Utilities, extensions | Media Downloader | [HTML](disenar-apps/referencias/editorial/ejemplo.html) |
 | [abisal](disenar-apps/referencias/abisal/guia.md) | Deep blue, serif with italics, glass | Reading, notes, AI | YouTube2MD | [HTML](disenar-apps/referencias/abisal/ejemplo.html) |
 | [suizo](disenar-apps/referencias/suizo/guia.md) | White, small mono type, a single red | Portfolios, studios | eyversd | [HTML](disenar-apps/referencias/suizo/ejemplo.html) |
-| [grabo](disenar-apps/referencias/grabo/guia.md) | White, one orange slotted dot, lowercase Bricolage | Consumer tools, downloads | Media Downloader (brand proposal A) | [HTML](disenar-apps/referencias/grabo/ejemplo.html) |
+| [grabo](disenar-apps/referencias/grabo/guia.md) | White, one orange slotted dot, lowercase Bricolage | Consumer tools, downloads | Grabo (formerly Media Downloader) | [HTML](disenar-apps/referencias/grabo/ejemplo.html) |
 | [toma](disenar-apps/referencias/toma/guia.md) | Dark cinema, lime, wide Unbounded, square corners | Video, film, media | Media Downloader (brand proposal B) | [HTML](disenar-apps/referencias/toma/ejemplo.html) |
 
 ### Video

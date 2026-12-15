@@ -1,6 +1,6 @@
 # Grabo
 
-**Referencia:** propuesta de marca A para Media Downloader (diciembre de 2026). Recomendada; el usuario aún no la ha elegido.
+**Referencia:** Grabo, la extensión de descargas (repo `media-downloader`: `ui.css`, `panel.css`, `marca/`, `docs/`). Elegida en diciembre de 2026; antes se llamaba Media Downloader.
 
 **Idea:** el punto de grabar con una ranura. Un círculo naranja macizo, cortado por una línea, es el logo, el acento de la palabra y el único color fuerte de la pantalla.
 
@@ -8,8 +8,8 @@
 |---|---|---|
 | Fondo | `#FFFFFF`, oscuro `#140E0C` | |
 | Tinta | `#1B1A17` | Texto y botones secundarios |
-| Punto | `#FF4F1A` | El botón principal (con texto en tinta), barras de avance, el punto. Como texto sobre blanco no llega a 4,5:1 |
-| Enlace | `#D53C09` | El naranja cuando es texto sobre claro: segunda línea del titular, enlaces |
+| Punto | `#F94A16` | El botón principal (con texto en tinta), barras de avance, el punto. Como texto sobre blanco no llega a 4,5:1 |
+| Enlace | `#D03908` | El naranja cuando es texto sobre claro: segunda línea del titular, enlaces |
 | Papel | `#F5F2F2` | Controles segmentados, miniaturas vacías |
 | Línea | `#E8E5E5` | Separadores de 1 px |
 | Apagado | `#5B5351`; en oscuro `#A6A09E` | Datos secundarios |
@@ -28,12 +28,12 @@
 ## Piezas
 
 ```html
-<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M7.67 62A44 44 0 1 1 92.33 62Z" fill="#FF4F1A"/><path d="M12.49 73L87.51 73A44 44 0 0 1 12.49 73Z" fill="#FF4F1A"/></svg>
+<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M7.67 62A44 44 0 1 1 92.33 62Z" fill="#F94A16"/><path d="M12.49 73L87.51 73A44 44 0 0 1 12.49 73Z" fill="#F94A16"/></svg>
 ```
 
 ```css
-.principal { min-height: 56px; border: 0; border-radius: 28px; background: #ff4f1a; color: #1b1a17; font: 800 20px 'Bricolage Grotesque'; }
-.barra { height: 6px; border-radius: 3px; background: #f5f2f2; overflow: hidden; } .barra i { display: block; height: 100%; background: #ff4f1a; transform-origin: left; }
+.principal { min-height: 56px; border: 0; border-radius: 28px; background: #f94a16; color: #1b1a17; font: 800 20px 'Bricolage Grotesque'; }
+.barra { height: 6px; border-radius: 3px; background: #f5f2f2; overflow: hidden; } .barra i { display: block; height: 100%; background: #f94a16; transform-origin: left; }
 ```
 
 ## Ver
