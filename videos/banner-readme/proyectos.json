@@ -161,5 +161,23 @@
     "Private library. Use in videos only; do not redistribute."
    ]
   }
+ },
+ "al-contado": {
+  "estilo": "tira",
+  "logo": "al-contado/marca/logo.svg",
+  "textos": {
+   "en": [
+    "The till for a neighbourhood shop.",
+    "Scan, charge, hand over the receipt and close the day with the till adding up."
+   ],
+   "es": [
+    "La caja de tu tienda, en el celular.",
+    "Escanea, cobra, entrega el recibo y cierra el día con la caja cuadrada."
+   ],
+   "zh": [
+    "社区小店的收银台，就在你的手机上。",
+    "扫码、收款、出小票，打烊时账目相符。"
+   ]
+  }
  }
 }
