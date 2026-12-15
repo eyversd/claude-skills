@@ -29,13 +29,13 @@ A skill is a folder with a `SKILL.md`: instructions Claude reads only when the t
 
 | Skill | What it does |
 |---|---|
-| [`disenar-apps`](disenar-apps/SKILL.md) | Creates and redesigns apps and sites: clean URLs, spacing, motion, landing page, sign-in, a delivery checklist and six styles |
+| [`disenar-apps`](disenar-apps/SKILL.md) | Creates and redesigns apps and sites: clean URLs, spacing, motion, landing page, sign-in, a delivery checklist and eight styles |
 | [`diseno-apple`](diseno-apple/SKILL.md) | Reviews and builds interfaces with Apple's Human Interface Guidelines. I added [`web-motion.md`](diseno-apple/references/web-motion.md): spacing, curves and scenes for the web |
 | [`marca`](marca/SKILL.md) | Logo, type and palette built together and measured, with a brand manual. I added [campaigns](marca/references/creative-direction.md) and [perception and art direction](marca/references/perception.md), [sources](marca/references/fuentes.md) and the [order of a full project](marca/references/proyecto-completo.md) For an app with no brand, it studies competitors online, asks how many versions to show, presents them in an artifact and saves each one as a style. |
 
 ### Styles
 
-The six styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a guide (colors, type, layout, motion, what to avoid), an example that opens in the browser and a screenshot of the real project.
+The eight styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a guide (colors, type, layout, motion, what to avoid), an example that opens in the browser and a screenshot of the real project.
 
 | Style | You know it by | For | Reference | Example |
 |---|---|---|---|---|
@@ -45,6 +45,8 @@ The six styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a guide
 | [editorial](disenar-apps/referencias/editorial/guia.md) | Wide capitals, flat blocks | Utilities, extensions | Media Downloader | [HTML](disenar-apps/referencias/editorial/ejemplo.html) |
 | [abisal](disenar-apps/referencias/abisal/guia.md) | Deep blue, serif with italics, glass | Reading, notes, AI | YouTube2MD | [HTML](disenar-apps/referencias/abisal/ejemplo.html) |
 | [suizo](disenar-apps/referencias/suizo/guia.md) | White, small mono type, a single red | Portfolios, studios | eyversd | [HTML](disenar-apps/referencias/suizo/ejemplo.html) |
+| [grabo](disenar-apps/referencias/grabo/guia.md) | White, one orange slotted dot, lowercase Bricolage | Consumer tools, downloads | Media Downloader (brand proposal A) | [HTML](disenar-apps/referencias/grabo/ejemplo.html) |
+| [toma](disenar-apps/referencias/toma/guia.md) | Dark cinema, lime, wide Unbounded, square corners | Video, film, media | Media Downloader (brand proposal B) | [HTML](disenar-apps/referencias/toma/ejemplo.html) |
 
 ### Video
 

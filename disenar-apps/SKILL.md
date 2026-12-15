@@ -1,6 +1,6 @@
 ---
 name: disenar-apps
-description: Crea y rediseña apps y webs con acabado premium (espaciado, jerarquía, movimiento, portada comercial, acceso) en uno de seis estilos - tira (claro tipo Apple), monolito (negro y cobalto, como Monad), obsidiana (negro y dorado, como Jano), editorial (mayúsculas y turquesa, como Media Downloader), abisal (azul, serif y vidrio, como YouTube2MD) y suizo (blanco, mono y rojo, como el portfolio). Usar SIEMPRE que se cree una app, web, panel o landing nueva, se pida que algo se vea más premium, profesional, comercial o animado, el usuario nombre un estilo o diga "como Monad", "como Jano" o "como mi portfolio", y para guardar un estilo nuevo.
+description: Crea y rediseña apps y webs con acabado premium (espaciado, jerarquía, movimiento, portada comercial, acceso) en uno de ocho estilos - tira (claro tipo Apple), monolito (negro y cobalto, como Monad), obsidiana (negro y dorado, como Jano), editorial (mayúsculas y turquesa, como Media Downloader), abisal (azul, serif y vidrio, como YouTube2MD), suizo (blanco, mono y rojo, como el portfolio), grabo (blanco y punto naranja) y toma (oscuro y lima, de cine). Usar SIEMPRE que se cree una app, web, panel o landing nueva, se pida que algo se vea más premium, profesional, comercial o animado, el usuario nombre un estilo o diga "como Monad", "como Jano" o "como mi portfolio", y para guardar un estilo nuevo.
 ---
 
 # Diseñar apps
@@ -27,13 +27,15 @@ Elige **uno**. Si el usuario lo nombró, es ese; si no, decide por el producto y
 | editorial | Mayúsculas anchas, bloques planos, turquesa `#08766E`, Archivo | Utilidades, extensiones, código abierto | [guía](referencias/editorial/guia.md) · [HTML](referencias/editorial/ejemplo.html) |
 | abisal | Azul profundo `#00131F`, serif con cursiva, vidrio | Lectura, notas, IA | [guía](referencias/abisal/guia.md) · [HTML](referencias/abisal/ejemplo.html) |
 | suizo | Blanco, mono pequeña, un único rojo `#FF2400` | Portfolios, archivos, estudios | [guía](referencias/suizo/guia.md) · [HTML](referencias/suizo/ejemplo.html) |
+| grabo | Blanco, un punto naranja `#FF4F1A` con ranura, Bricolage Grotesque en minúsculas | Herramientas de consumo, descargas, grabación | [guía](referencias/grabo/guia.md) · [HTML](referencias/grabo/ejemplo.html) |
+| toma | Sala oscura `#0E1015`, lima `#C8F03C`, Unbounded ancha, esquinas rectas | Vídeo, cine, medios | [guía](referencias/toma/guia.md) · [HTML](referencias/toma/ejemplo.html) |
 
 1. Lee `referencias/<estilo>/guia.md` entera: colores, letra, composición, movimiento y lo que no se hace.
 2. Parte de `referencias/<estilo>/ejemplo.html`: copia sus variables y sus piezas, no su contenido.
 3. Un producto usa **un** estilo. Si ya tiene marca, manda la marca: toma la estructura y el movimiento, no los colores.
 4. Busca la firma propia del producto. El recibo, el arco o el cubo son de sus dueños.
 
-Los seis ejemplos resuelven el mismo encargo (una app para reservar canchas) para poder compararlos.
+Los ejemplos resuelven el mismo encargo (una app para reservar canchas) para poder compararlos.
 
 ## 2. Base común
 
