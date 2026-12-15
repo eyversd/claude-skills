@@ -98,7 +98,7 @@ Los ocho estilos viven en [`disenar-apps`](disenar-apps/SKILL.md). Cada uno tien
 | [`memoria`](memoria/SKILL.md) | Guarda errores, decisiones y patrones en una bóveda de Obsidian, en notas de 3 líneas enlazadas. Cada nota dice qué IA la editó por última vez, y [AGENTS.md](memoria/AGENTS.md) explica a Codex, Antigravity, Gemini y otras cómo leer y cambiar la bóveda y usar estas skills |
 | [`tareas`](tareas/SKILL.md) | Resuelve actividades en Word, Excel o PDF a partir de las instrucciones de una carpeta |
 | [`descargar`](descargar/SKILL.md) | Descarga videos, audio, fotos o archivos desde uno o varios enlaces |
-| [`adaptar-cv`](adaptar-cv/SKILL.md) | Adapta un CV a una vacante, en español o inglés, y genera el PDF. Lo que aún se está aprendiendo sale rotulado así, y una clave mal escrita detiene la generación |
+| [`adaptar-cv`](adaptar-cv/SKILL.md) | Busca vacantes en Computrabajo, LinkedIn, Jooble o los sitios que digas, adapta un CV a cada una, en español o inglés, y genera el PDF. Lo que aún se está aprendiendo sale rotulado así, y una clave mal escrita detiene la generación |
 
 ## Instalar
 
@@ -147,6 +147,7 @@ Claude las activa solo según lo que pidas. También puedes llamarlas por su nom
 | «Clona esta animación» y pegas el enlace | `reanimate` |
 | «dl» y uno o varios enlaces | `descargar` |
 | «Adapta mi CV a esta vacante» y el enlace | `adaptar-cv` |
+| «Busca vacantes de IA en remoto de los últimos 7 días» | `adaptar-cv` |
 
 Para un video con la mano:
 

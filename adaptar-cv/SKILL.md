@@ -1,11 +1,25 @@
 ---
 name: adaptar-cv
-description: Adapta el CV del usuario a una vacante concreta (español o inglés) y genera el PDF con palabras clave para los filtros automáticos. Usar al postularse a un empleo, al pedir un CV para un cargo o al buscar vacantes.
+description: Busca vacantes en Computrabajo, LinkedIn, Jooble y las plataformas que se indiquen, adapta el CV a cada una (español o inglés) con palabras clave para los filtros automáticos y ayuda a postularse. Usar SIEMPRE que el usuario mencione vacantes, empleos, buscar trabajo, ofertas laborales, postularse, hoja de vida o CV, aunque no nombre la skill - "busca vacantes de X en los últimos N días", "del último mes", "trabajos remotos de X", "qué hay en mi pueblo", "adapta mi CV a esto".
 ---
 
-# Adaptar CV
+# Vacantes y CV
 
 Los datos viven fuera de la skill, en `~/Documents/CV por vacante/`: `_perfil/perfil.json` y una carpeta por vacante. Para empezar de cero, copia `ejemplo/` (persona ficticia).
+
+## Buscar vacantes
+
+1. Saca del mensaje: tema, plazo, lugar o remoto, cantidad y plataformas. Sin plazo, últimos 7 días y, si hay pocas, el último mes. Sin plataformas, Computrabajo, LinkedIn y Jooble. Sin tema, el perfil.
+2. Busca en el navegador del usuario, con su sesión. Prueba varios nombres del mismo cargo, en español e inglés.
+3. Quita las repetidas: la misma oferta sale en varias plataformas. Compara empresa y cargo con las carpetas de `CV por vacante/`.
+4. Abre cada oferta y lee los requisitos antes de elegirla; el resumen de la lista no basta.
+5. Entrega una tabla: cargo, empresa, lugar, fecha, salario, qué encaja, qué falta y enlace. «Busca» solo pide la lista; postúlate si el usuario lo pide.
+
+- **Jooble:** es un buscador: muchas ofertas llevan a otro portal. El filtro de lugar mezcla remotas y pueblos vecinos; mira la ubicación de cada tarjeta.
+- Si un sitio pide verificar que no eres un robot, para y pide al usuario que la complete. No la resuelvas, no la esquives ni recargues en bucle.
+- No crees cuentas en otros portales sin permiso.
+
+## Adaptar el CV
 
 1. Lee la vacante completa y apunta sus palabras clave exactas.
 2. Busca una vacante parecida y copia su `vacante.json`. Si no hay, créalo: `idioma`, `archivo`, `titular`, `resumen`, `competencias` (`["Título", "clave", ...]`), `proyectos`, `experiencia` (`["clave", "logro", ...]`), `educacion`, `certificados`, `condiciones`, `proyectosAntes`, `aprendiendo`.
